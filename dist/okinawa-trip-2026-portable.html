@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff" id="meta-theme-color">
+  <meta name="theme-color" content="#F3F5F4" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="2026沖繩自駕">
@@ -16,6 +16,11 @@
   <meta property="og:title" content="2026/12 沖繩冬日海風自由行 5天4夜完整行程">
   <meta property="og:description" content="點擊查看完整自駕行程路線、MapCode導航、老饕美食推薦與去趣App專屬連結！">
   <meta property="og:type" content="website">
+
+  <!-- Editorial Fonts (matching okayama-2027) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Google+Sans+Code:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Custom Stylesheet -->
   <style>
@@ -24,71 +29,125 @@
    ========================================================================== */
 
 :root {
-  --primary: #0369a1;
-  --primary-hover: #075985;
-  --primary-light: #f0f9ff;
-  --primary-glow: rgba(3, 105, 161, 0.14);
-  
-  --secondary: #0e7490;
-  --accent: #d97706;
-  --accent-light: #fefce8;
-  --coral: #e11d48;
-  --emerald: #059669;
-  --purple: #6d28d9;
-  
-  --bg-main: #f7f8fa;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.92);
-  --border: #e2e8f0;
-  --border-focus: #0284c7;
-  
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
-  --text-inverse: #ffffff;
-  
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 8px 20px rgba(15, 23, 42, 0.08);
-  --shadow-xl: 0 16px 32px rgba(15, 23, 42, 0.1);
-  --shadow-glow: 0 4px 12px rgba(3, 105, 161, 0.12);
-  
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Okayama-2027 Cool Mineral Mist + Okayama Indigo + Persimmon Editorial System */
+  --paper: #F3F5F4;
+  --surface: #FFFFFF;
+  --surface-soft: #EBF0F2;
+  --ink: #11161A;
+  --ink2: #2C353D;
+  --mute: #4A5560;
+  --hair: #D5DCE0;
+  --accent: #B34722;
+  --accent-text: #8A2E0F;
+  --accent-soft: rgba(179, 71, 34, 0.09);
+  --accent-2: #1E3A5F;
+  --accent-2-soft: rgba(30, 58, 95, 0.08);
+  --ok: #1B5E3A;
+  --ok-soft: rgba(27, 94, 58, 0.09);
+
+  /* Button Solides (WCAG AA+ on white text in both modes) */
+  --btn-indigo-bg: #1E3A5F;
+  --btn-indigo-hover: #152B47;
+  --btn-persimmon-bg: #B34722;
+  --btn-persimmon-hover: #8A2E0F;
+  --btn-sage-bg: #1B5E3A;
+  --btn-sage-hover: #14472B;
+
+  /* Mapped Application Semantic Tokens */
+  --primary: #1E3A5F;
+  --primary-hover: #152B47;
+  --primary-light: rgba(30, 58, 95, 0.08);
+  --primary-glow: rgba(30, 58, 95, 0.14);
+
+  --secondary: #2A6F7B;
+  --accent-light: rgba(179, 71, 34, 0.09);
+  --coral: #B34722;
+  --emerald: #1B5E3A;
+  --purple: #1E3A5F;
+
+  --bg-main: #F3F5F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-subtle: #EBF0F2;
+  --bg-glass: rgba(243, 245, 244, 0.94);
+  --border: #D5DCE0;
+  --border-focus: #1E3A5F;
+
+  --text-main: #11161A;
+  --text-muted: #2C353D;
+  --text-subtle: #4A5560;
+  --text-inverse: #FFFFFF;
+
+  --shadow-sm: 0 1px 2px rgba(17, 22, 26, 0.04);
+  --shadow-md: 0 4px 14px rgba(17, 22, 26, 0.06);
+  --shadow-lg: 0 10px 26px rgba(17, 22, 26, 0.10);
+  --shadow-xl: 0 16px 36px rgba(17, 22, 26, 0.14);
+  --shadow-glow: 0 4px 14px rgba(30, 58, 95, 0.12);
+
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
   --radius-full: 9999px;
-  
+
   --transition-fast: 0.16s ease;
   --transition-normal: 0.24s cubic-bezier(0.4, 0, 0.2, 1);
-  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+  --font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  --font-serif: "Fraunces", "Noto Serif TC", Georgia, serif;
+  --font-mono: "Google Sans Code", "Noto Sans TC", monospace;
 }
 
 [data-theme="dark"] {
-  --primary: #38bdf8;
-  --primary-hover: #7dd3fc;
-  --primary-light: rgba(56, 189, 248, 0.14);
-  --primary-glow: rgba(56, 189, 248, 0.18);
-  
-  --bg-main: #0c111b;
-  --bg-surface: #131b2b;
-  --bg-surface-elevated: #1b2538;
-  --bg-subtle: #182234;
-  --bg-glass: rgba(19, 27, 43, 0.92);
-  --border: #263348;
-  --border-focus: #38bdf8;
-  
-  --text-main: #f1f5f9;
-  --text-muted: #cbd5e1;
-  --text-subtle: #94a3b8;
-  --text-inverse: #0f172a;
-  
+  --paper: #11161A;
+  --surface: #181F25;
+  --surface-soft: #212B33;
+  --ink: #F3F5F4;
+  --ink2: #D4DCE2;
+  --mute: #96A4AF;
+  --hair: #2E3A44;
+  --accent: #E07A52;
+  --accent-text: #F29B76;
+  --accent-soft: rgba(224, 122, 82, 0.16);
+  --accent-2: #7DA8D8;
+  --accent-2-soft: rgba(125, 168, 216, 0.14);
+  --ok: #5CC48B;
+  --ok-soft: rgba(92, 196, 139, 0.16);
+
+  --btn-indigo-bg: #2A5082;
+  --btn-indigo-hover: #35639E;
+  --btn-persimmon-bg: #C8552D;
+  --btn-persimmon-hover: #AD4522;
+  --btn-sage-bg: #1B5E3A;
+  --btn-sage-hover: #237448;
+
+  --primary: #7DA8D8;
+  --primary-hover: #A4C5E8;
+  --primary-light: rgba(125, 168, 216, 0.14);
+  --primary-glow: rgba(125, 168, 216, 0.18);
+
+  --secondary: #5BB0BE;
+  --accent-light: rgba(224, 122, 82, 0.16);
+  --coral: #E07A52;
+  --emerald: #5CC48B;
+  --purple: #7DA8D8;
+
+  --bg-main: #11161A;
+  --bg-surface: #181F25;
+  --bg-surface-elevated: #202932;
+  --bg-subtle: #212B33;
+  --bg-glass: rgba(17, 22, 26, 0.94);
+  --border: #2E3A44;
+  --border-focus: #7DA8D8;
+
+  --text-main: #F3F5F4;
+  --text-muted: #CBD4DA;
+  --text-subtle: #96A4AF;
+  --text-inverse: #11161A;
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.42);
-  --shadow-xl: 0 16px 36px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 4px 14px rgba(56, 189, 248, 0.16);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.44);
+  --shadow-xl: 0 16px 36px rgba(0, 0, 0, 0.52);
+  --shadow-glow: 0 4px 14px rgba(125, 168, 216, 0.16);
 }
 
 /* ==========================================================================
@@ -7158,6 +7217,1005 @@ section[id] {
   }
 }
 
+/* ==========================================================================
+   Okayama-2027 Visual Aesthetic Unification Layer
+   Palette: Cool Mineral Mist (#F3F5F4) · Okayama Indigo (#1E3A5F) · Persimmon (#B34722)
+   Typography: Fraunces / Noto Serif TC · Plus Jakarta Sans / Noto Sans TC · Google Sans Code
+   ========================================================================== */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.72;
+}
+
+.container {
+  max-width: 1280px;
+}
+
+/* Editorial Serif Headings & Key Numbers */
+.logo-text,
+.hero-title,
+.section-title,
+.chictrip-title,
+.day-header-title,
+.card-title,
+.alt-group-title,
+.alt-card-title,
+.toolkit-intro-title,
+#modal-title,
+#flight-modal-title,
+#privacy-modal-title,
+.stat-value,
+.countdown-val,
+.planner-stat-val,
+.weather-temp-huge,
+.conversion-val-big {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Technical Monospace Metadata */
+.hero-eyebrow,
+.section-badge,
+.card-time-badge,
+.day-tab-btn,
+.planner-day-tab-btn,
+.btn-copy-mc-badge,
+.spot-photo-step-badge,
+.photo-strip-time-pill,
+.day-divider-badge,
+.stop-time-chip,
+.countdown-title,
+.alt-time-pill {
+  font-family: var(--font-mono);
+}
+
+/* 1. Frosted Mineral Top Header (.site-header matching okayama-2027 .top-nav) */
+.site-header {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-icon {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 1.15rem;
+}
+
+.logo-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.logo-text span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--text-subtle);
+}
+
+.nav-links {
+  gap: 0.4rem;
+}
+
+.nav-link {
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link::after {
+  display: none;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.btn-privacy-lock,
+[data-theme="dark"] .btn-privacy-lock {
+  background: var(--btn-persimmon-bg);
+  border: 1px solid var(--btn-persimmon-bg);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.btn-privacy-lock:hover,
+[data-theme="dark"] .btn-privacy-lock:hover {
+  background: var(--btn-persimmon-hover);
+  border-color: var(--btn-persimmon-hover);
+  color: #FFFFFF;
+}
+
+.btn-privacy-lock.unlocked,
+[data-theme="dark"] .btn-privacy-lock.unlocked {
+  background: var(--btn-sage-bg);
+  border-color: var(--btn-sage-bg);
+  color: #FFFFFF;
+}
+
+.btn-cta-chictrip {
+  background: var(--btn-indigo-bg);
+  border: 1px solid var(--btn-indigo-bg);
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+
+.btn-cta-chictrip:hover {
+  background: var(--btn-indigo-hover);
+  border-color: var(--btn-indigo-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 2. Flat Mineral Paper Hero + Verdict Strip (matching okayama-2027 Masthead) */
+.hero-section {
+  background: var(--bg-main);
+  background-image: none;
+  border-bottom: none;
+  padding: 1.75rem 0 1.25rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+  margin: 0 0 0.45rem;
+}
+
+.hero-pill {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.hero-pill.flight-pill {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.hero-pill.privacy-pill {
+  background: var(--bg-surface);
+  color: var(--accent-text);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+}
+
+.hero-pill.privacy-pill.unlocked {
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+
+.hero-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  line-height: 1.16;
+  color: var(--text-main);
+  margin-bottom: 0.45rem;
+  text-wrap: balance;
+}
+
+.hero-title .gradient-text {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  color: var(--text-muted);
+  line-height: 1.66;
+}
+
+/* Verdict-Style Metrics Strip */
+.hero-bottom-bar .stats-grid {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  gap: 0.75rem 1.25rem;
+}
+
+.hero-bottom-bar .stat-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  gap: 0;
+}
+
+.hero-bottom-bar .stat-icon {
+  display: none;
+}
+
+.hero-bottom-bar .stat-value {
+  font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+  line-height: 1.2;
+  color: var(--accent-text);
+}
+
+.hero-bottom-bar .stat-label {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+.countdown-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.countdown-box::before {
+  display: none;
+}
+
+.countdown-label .pulse-dot {
+  background: var(--accent);
+}
+
+.countdown-val {
+  color: var(--primary);
+}
+
+.hero-cta-group .btn {
+  border-radius: var(--radius-full);
+}
+
+.btn-primary {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--btn-persimmon-hover);
+  border-color: var(--btn-persimmon-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-chictrip {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+
+.btn-chictrip:hover {
+  background: var(--btn-indigo-hover);
+  border-color: var(--btn-indigo-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  border-color: var(--border);
+  color: var(--text-muted) !important;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--primary);
+  color: var(--text-main) !important;
+}
+
+/* 3. Sticky Dock, Day Tabs & Filter Controls */
+.schedule-sticky-dock {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.itinerary-mode-tabs-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.mode-tab-btn {
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+
+.mode-tab-btn.active {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.day-tab-btn,
+.planner-day-tab-btn {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.day-tab-btn:hover,
+.planner-day-tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.day-tab-btn.active,
+.planner-day-tab-btn.active {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.schedule-control-bar {
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-input {
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.generation-perspective-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+}
+
+.gen-btn {
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+
+.gen-btn.active,
+.gen-btn.active[data-gen="both"] {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.gen-btn.active[data-gen="senior"] {
+  background: var(--btn-sage-bg);
+  border-color: var(--btn-sage-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.gen-btn.active[data-gen="young"] {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.cat-pill {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.cat-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.cat-pill.active {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.active-filters-summary {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(179, 71, 34, 0.24);
+  border-radius: var(--radius-md);
+}
+
+.btn-reset-filters {
+  border-radius: var(--radius-full);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* 4. Timeline Stream, Day Banner & Heritage-Style Spot Cards */
+.day-header-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.timeline-day-divider {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.day-divider-badge {
+  background: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+}
+
+.btn-day-divider-focus {
+  border-radius: var(--radius-full);
+  color: var(--primary);
+}
+
+.timeline-stream::before {
+  background: var(--border);
+  width: 1.5px;
+}
+
+.timeline-node {
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+
+.timeline-card,
+.planner-stop-card,
+.map-card-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.spot-photo-banner,
+.planner-spot-photo-banner {
+  border-radius: 18px;
+  background: var(--bg-subtle);
+}
+
+.spot-photo-step-badge,
+.photo-strip-time-pill,
+.picker-spot-cat-badge,
+.picker-spot-dur-badge {
+  background: rgba(17, 22, 26, 0.82);
+  color: #FFFFFF;
+  border-radius: 999px;
+}
+
+.photo-strip-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.card-time-badge,
+.stop-time-chip {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+.btn-mobile-card-expand {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.btn-mobile-card-expand:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-copy-mc-badge {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--primary);
+}
+
+.btn-copy-mc-badge:hover {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.card-address {
+  color: var(--text-muted);
+}
+
+/* Dual-Generation Callouts inside Cards & Modals */
+.gen-pill-box,
+.modal-gen-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.gen-pill-box.senior,
+.modal-gen-card.senior {
+  border-left: 3.5px solid var(--ok);
+}
+
+.gen-pill-box.young,
+.modal-gen-card.young {
+  border-left: 3.5px solid var(--accent);
+}
+
+.gen-pill-box.harmony,
+.modal-gen-card.harmony {
+  border-left: 3.5px solid var(--primary);
+}
+
+.senior-text,
+.modal-gen-title.senior {
+  color: var(--ok);
+}
+
+.young-text,
+.modal-gen-title.young {
+  color: var(--accent-text);
+}
+
+.harmony-text,
+.modal-gen-title.harmony {
+  color: var(--primary);
+}
+
+.gen-tip-highlight.senior {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.gen-tip-highlight.young,
+.gen-young-badge {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.gen-young-tag {
+  color: var(--accent-text);
+}
+
+.harmony-score-badge {
+  background: var(--primary-light);
+  border: 1px solid rgba(30, 58, 95, 0.22);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .harmony-score-badge {
+  border-color: rgba(125, 168, 216, 0.3);
+  color: var(--primary);
+}
+
+/* Unified Card Action Bar */
+.spot-gmap-actions-bar .btn-gmap-action,
+.spot-gmap-actions-bar .btn-card-action {
+  border-radius: var(--radius-full);
+}
+
+.spot-gmap-actions-bar .btn-gmap-nav {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF !important;
+}
+
+.spot-gmap-actions-bar .btn-gmap-nav:hover {
+  background: var(--btn-indigo-hover);
+  border-color: var(--btn-indigo-hover);
+}
+
+.spot-gmap-actions-bar .btn-gmap-info,
+.spot-gmap-actions-bar .btn-card-action {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.spot-gmap-actions-bar .btn-gmap-info:hover,
+.spot-gmap-actions-bar .btn-card-action:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* 5. Two-Choice Alternative Meal Group */
+.card-alt-group {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.card-alt-group::before {
+  display: none;
+}
+
+.card-alt-group:hover,
+[data-theme="dark"] .card-alt-group {
+  border-color: var(--border);
+  border-left-color: var(--accent);
+  box-shadow: none;
+}
+
+.alt-group-badge {
+  background: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.alt-toggle-pill {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+.alt-toggle-pill.active {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+}
+
+.alt-option-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.alt-option-badge.badge-a,
+.alt-target-audience-pill.senior {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.alt-option-badge.badge-b,
+.alt-target-audience-pill.young {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* 6. Map Sticky Card & Mode Badge */
+.btn-gmaps-primary-nav {
+  background: var(--btn-indigo-bg);
+  border-radius: var(--radius-md);
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+
+.btn-gmaps-primary-nav:hover {
+  background: var(--btn-indigo-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-spots-scroller-wrap {
+  background: var(--bg-main);
+  border-top: 1px solid var(--border);
+}
+
+.map-spot-chip {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.map-spot-chip.active {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+}
+
+.map-mode-badge-subtle {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: transparent;
+}
+
+.map-mode-badge-subtle.is-js-api {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* 7. Planner Studio Editorial Styling */
+.planner-control-card,
+.planner-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.stop-order-badge {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+#stat-senior-load.load-green {
+  color: var(--ok);
+}
+
+#stat-senior-load.load-amber {
+  color: var(--accent-text);
+}
+
+#stat-senior-load.load-red {
+  color: var(--accent-text);
+}
+
+.planner-alert-box.is-warning {
+  background: var(--accent-soft);
+  border: 1px solid rgba(179, 71, 34, 0.28);
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  color: var(--accent-text);
+}
+
+.planner-alert-box.is-ok {
+  background: var(--ok-soft);
+  border: 1px solid rgba(27, 94, 58, 0.25);
+  border-left: 4px solid var(--ok);
+  border-radius: 16px;
+  color: var(--ok);
+}
+
+[data-theme="dark"] .planner-alert-box.is-warning {
+  background: var(--accent-soft);
+  border-color: rgba(224, 122, 82, 0.35);
+  color: var(--accent-text);
+}
+
+[data-theme="dark"] .planner-alert-box.is-ok {
+  background: var(--ok-soft);
+  border-color: rgba(92, 196, 139, 0.35);
+  color: var(--ok);
+}
+
+/* 8. Travel Toolkit & ChicTrip Editorial Sections */
+.travel-toolkit-section {
+  padding: 4.5rem 0 3.75rem;
+  background: var(--bg-main);
+  border-top: 1px solid var(--border);
+}
+
+.section-badge {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+}
+
+.toolkit-tab-btn {
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.toolkit-tab-btn.active {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.toolkit-intro-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 20px;
+}
+
+.toolkit-intro-title {
+  color: var(--text-main);
+}
+
+.driving-rule-card,
+.weather-details-card,
+.checklist-container,
+.converter-card,
+.expenses-list-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+.weather-primary-card {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.checklist-item {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.checklist-checkbox {
+  accent-color: var(--accent);
+}
+
+.progress-bar-fill {
+  background: var(--ok);
+}
+
+.checklist-filter-btn.active {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+.jpy-quick-btn {
+  border-radius: var(--radius-full);
+  background: var(--bg-main);
+}
+
+.conversion-result-box {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+}
+
+.conversion-val-big {
+  color: var(--accent-text);
+}
+
+.chictrip-banner-section {
+  background: var(--bg-main);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.chictrip-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.chictrip-url-pill {
+  background: var(--bg-main);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+}
+
+/* 9. Modals, Vault & Navigation Chrome */
+.modal-overlay {
+  background: rgba(17, 22, 26, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.privacy-pin-input {
+  border-radius: var(--radius-full);
+  background: var(--bg-main);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+.privacy-pin-input:focus {
+  border-color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.vault-info-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.vault-unlocked-banner {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid rgba(27, 94, 58, 0.25);
+  border-radius: 14px;
+}
+
+.mobile-bottom-nav {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-nav-btn.active {
+  color: var(--accent-text);
+}
+
+.back-to-top {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  box-shadow: 0 6px 20px rgba(17, 22, 26, 0.12);
+}
+
+.toast,
+.toast-message {
+  background: rgba(17, 22, 26, 0.94);
+  color: #F3F5F4;
+  border-color: rgba(213, 220, 224, 0.2);
+}
+
+[data-theme="dark"] .toast,
+[data-theme="dark"] .toast-message {
+  background: #202932;
+  color: #F3F5F4;
+  border-color: #2E3A44;
+}
+
+/* Mobile Responsive Refinements for Editorial Verdict Strip & Cards */
+@media (max-width: 640px) {
+  .hero-bottom-bar .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+    padding: 0.7rem 0;
+  }
+
+  .hero-bottom-bar .stat-card {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-bottom-bar .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .hero-bottom-bar .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .timeline-card,
+  .planner-stop-card,
+  .card-alt-group,
+  .map-card-container {
+    border-radius: 20px;
+  }
+}
+
 </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
@@ -7221,6 +8279,8 @@ section[id] {
             </button>
             <span class="hero-pill">12/12 – 12/16 · 5天4夜</span>
           </div>
+
+          <p class="hero-eyebrow">OKINAWA FAMILY ROAD TRIP · 2026/12/12 – 12/16 · 5 天 4 夜自駕導覽</p>
 
           <h1 class="hero-title">
             2026/12 沖繩 <span class="gradient-text">冬日自駕</span>
@@ -7580,11 +8640,11 @@ section[id] {
                 <span>🗺️ 沖繩自駕路線圖</span>
               </div>
               <div class="map-legend">
-                <span><span class="legend-dot" style="background:#ef4444;"></span>美食</span>
-                <span><span class="legend-dot" style="background:#8b5cf6;"></span>購物</span>
-                <span><span class="legend-dot" style="background:#06b6d4;"></span>景點</span>
-                <span><span class="legend-dot" style="background:#10b981;"></span>住宿</span>
-                <span><span class="legend-dot" style="background:#0284c7;"></span>交通</span>
+                <span><span class="legend-dot" style="background:#B34722;"></span>美食</span>
+                <span><span class="legend-dot" style="background:#1E3A5F;"></span>購物</span>
+                <span><span class="legend-dot" style="background:#2A6F7B;"></span>景點</span>
+                <span><span class="legend-dot" style="background:#1B5E3A;"></span>住宿</span>
+                <span><span class="legend-dot" style="background:#4A5560;"></span>交通</span>
               </div>
             </div>
 
@@ -7631,7 +8691,7 @@ section[id] {
   <!-- ==========================================================================
        Travel Toolkit & Companion Section
        ========================================================================== -->
-  <section class="travel-toolkit-section" id="toolkit-section" style="padding: 4.5rem 0 3.5rem; background: var(--bg-surface); border-top: 1px solid var(--border);">
+  <section class="travel-toolkit-section" id="toolkit-section">
     <div class="container">
       <div class="section-heading">
         <span class="section-badge">TRAVEL TOOLKIT</span>
@@ -13346,7 +14406,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateThemeMeta() {
     const metaThemeColor = document.getElementById('meta-theme-color');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#0284c7');
+      metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#11161A' : '#F3F5F4');
     }
   }
 
@@ -15248,8 +16308,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (canvas) canvas.style.display = 'block';
       if (modeBadge) {
         modeBadge.textContent = 'Google Maps JS API 模式';
-        modeBadge.style.background = '#dcfce7';
-        modeBadge.style.color = '#15803d';
+        modeBadge.style.background = '';
+        modeBadge.style.color = '';
+        if (modeBadge.classList && typeof modeBadge.classList.add === 'function') {
+          modeBadge.classList.add('is-js-api');
+        }
       }
       if (trafficBtn) trafficBtn.style.display = 'inline-block';
 
@@ -15265,8 +16328,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (modeBadge) {
         modeBadge.textContent = 'Google Maps 嵌入模式';
-        modeBadge.style.background = '#e0f2fe';
-        modeBadge.style.color = '#0284c7';
+        modeBadge.style.background = '';
+        modeBadge.style.color = '';
+        if (modeBadge.classList && typeof modeBadge.classList.remove === 'function') {
+          modeBadge.classList.remove('is-js-api');
+        }
       }
       if (trafficBtn) trafficBtn.style.display = 'none';
     }
@@ -15311,7 +16377,7 @@ document.addEventListener('DOMContentLoaded', () => {
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
           scale: 14,
-          fillColor: '#0284c7',
+          fillColor: '#1E3A5F',
           fillOpacity: 1,
           strokeColor: '#ffffff',
           strokeWeight: 2
@@ -15321,13 +16387,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const isLockedStop = gLinks.isLocked || (isSensitiveSpot(stop) && !state.privacyUnlocked);
       const infoContent = `
         <div style="font-family:sans-serif; min-width:200px; padding:4px;">
-          <div style="font-weight:800; font-size:14px; margin-bottom:4px; color:#0f172a;">${idx + 1}. ${escapeHtml(nameZh)}</div>
-          <div style="font-size:12px; color:#64748b; margin-bottom:8px;">${stop.time ? `抵達：${stop.time} | ` : ''}MC: ${escapeHtml(stop.mapCode || '無')}</div>
+          <div style="font-weight:800; font-size:14px; margin-bottom:4px; color:#11161A;">${idx + 1}. ${escapeHtml(nameZh)}</div>
+          <div style="font-size:12px; color:#4A5560; margin-bottom:8px;">${stop.time ? `抵達：${stop.time} | ` : ''}MC: ${escapeHtml(stop.mapCode || '無')}</div>
           ${isLockedStop
-            ? `<div style="font-size:12px; font-weight:700; color:#b45309; background:#fef3c7; padding:6px 8px; border-radius:6px;">🔒 民宿導航已鎖定，請點擊右上角 🔒 輸入密碼解鎖</div>`
+            ? `<div style="font-size:12px; font-weight:700; color:#8A2E0F; background:rgba(179, 71, 34, 0.1); padding:6px 8px; border-radius:8px;">🔒 民宿導航已鎖定，請點擊右上角 🔒 輸入密碼解鎖</div>`
             : `<div style="display:flex; flex-direction:column; gap:4px;">
-                 <a href="${gLinks.navUrl}" target="_blank" rel="noopener" style="color:#0284c7; font-size:12px; font-weight:700; text-decoration:none;">📍 即時導航 ↗</a>
-                 <a href="${gLinks.infoUrl}" target="_blank" rel="noopener" style="color:#1d4ed8; font-size:12px; font-weight:700; text-decoration:none;">🔍 地點資訊與評價 ↗</a>
+                 <a href="${gLinks.navUrl}" target="_blank" rel="noopener" style="color:#1E3A5F; font-size:12px; font-weight:700; text-decoration:none;">📍 即時導航 ↗</a>
+                 <a href="${gLinks.infoUrl}" target="_blank" rel="noopener" style="color:#8A2E0F; font-size:12px; font-weight:700; text-decoration:none;">🔍 地點資訊與評價 ↗</a>
                </div>`
           }
         </div>
@@ -15348,8 +16414,8 @@ document.addEventListener('DOMContentLoaded', () => {
       state.googlePolyline = new google.maps.Polyline({
         path: pathCoords,
         geodesic: true,
-        strokeColor: '#0284c7',
-        strokeOpacity: 0.85,
+        strokeColor: '#1E3A5F',
+        strokeOpacity: 0.88,
         strokeWeight: 4
       });
       state.googlePolyline.setMap(state.googleMap);
@@ -15631,9 +16697,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (statSeniorLoad) {
       statSeniorLoad.textContent = timeline.seniorLoadLabel;
-      if (timeline.seniorLoadLabel.startsWith('🟢')) statSeniorLoad.style.color = '#059669';
-      else if (timeline.seniorLoadLabel.startsWith('🟡')) statSeniorLoad.style.color = '#d97706';
-      else statSeniorLoad.style.color = '#ef4444';
+      statSeniorLoad.style.color = '';
+      if (statSeniorLoad.classList && typeof statSeniorLoad.classList.remove === 'function') {
+        statSeniorLoad.classList.remove('load-green', 'load-amber', 'load-red');
+        if (timeline.seniorLoadLabel.startsWith('🟢')) statSeniorLoad.classList.add('load-green');
+        else if (timeline.seniorLoadLabel.startsWith('🟡')) statSeniorLoad.classList.add('load-amber');
+        else statSeniorLoad.classList.add('load-red');
+      }
     }
     if (statYoungScore) statYoungScore.textContent = `${timeline.youngPhotoCount} 處必拍`;
     if (statHarmonyScore) statHarmonyScore.textContent = `${timeline.avgHarmonyScore} / 10`;

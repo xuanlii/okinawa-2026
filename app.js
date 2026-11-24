@@ -1018,7 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateThemeMeta() {
     const metaThemeColor = document.getElementById('meta-theme-color');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#0284c7');
+      metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#11161A' : '#F3F5F4');
     }
   }
 
@@ -2920,8 +2920,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (canvas) canvas.style.display = 'block';
       if (modeBadge) {
         modeBadge.textContent = 'Google Maps JS API 模式';
-        modeBadge.style.background = '#dcfce7';
-        modeBadge.style.color = '#15803d';
+        modeBadge.style.background = '';
+        modeBadge.style.color = '';
+        if (modeBadge.classList && typeof modeBadge.classList.add === 'function') {
+          modeBadge.classList.add('is-js-api');
+        }
       }
       if (trafficBtn) trafficBtn.style.display = 'inline-block';
 
@@ -2937,8 +2940,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (modeBadge) {
         modeBadge.textContent = 'Google Maps 嵌入模式';
-        modeBadge.style.background = '#e0f2fe';
-        modeBadge.style.color = '#0284c7';
+        modeBadge.style.background = '';
+        modeBadge.style.color = '';
+        if (modeBadge.classList && typeof modeBadge.classList.remove === 'function') {
+          modeBadge.classList.remove('is-js-api');
+        }
       }
       if (trafficBtn) trafficBtn.style.display = 'none';
     }
@@ -2983,7 +2989,7 @@ document.addEventListener('DOMContentLoaded', () => {
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
           scale: 14,
-          fillColor: '#0284c7',
+          fillColor: '#1E3A5F',
           fillOpacity: 1,
           strokeColor: '#ffffff',
           strokeWeight: 2
@@ -2993,13 +2999,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const isLockedStop = gLinks.isLocked || (isSensitiveSpot(stop) && !state.privacyUnlocked);
       const infoContent = `
         <div style="font-family:sans-serif; min-width:200px; padding:4px;">
-          <div style="font-weight:800; font-size:14px; margin-bottom:4px; color:#0f172a;">${idx + 1}. ${escapeHtml(nameZh)}</div>
-          <div style="font-size:12px; color:#64748b; margin-bottom:8px;">${stop.time ? `抵達：${stop.time} | ` : ''}MC: ${escapeHtml(stop.mapCode || '無')}</div>
+          <div style="font-weight:800; font-size:14px; margin-bottom:4px; color:#11161A;">${idx + 1}. ${escapeHtml(nameZh)}</div>
+          <div style="font-size:12px; color:#4A5560; margin-bottom:8px;">${stop.time ? `抵達：${stop.time} | ` : ''}MC: ${escapeHtml(stop.mapCode || '無')}</div>
           ${isLockedStop
-            ? `<div style="font-size:12px; font-weight:700; color:#b45309; background:#fef3c7; padding:6px 8px; border-radius:6px;">🔒 民宿導航已鎖定，請點擊右上角 🔒 輸入密碼解鎖</div>`
+            ? `<div style="font-size:12px; font-weight:700; color:#8A2E0F; background:rgba(179, 71, 34, 0.1); padding:6px 8px; border-radius:8px;">🔒 民宿導航已鎖定，請點擊右上角 🔒 輸入密碼解鎖</div>`
             : `<div style="display:flex; flex-direction:column; gap:4px;">
-                 <a href="${gLinks.navUrl}" target="_blank" rel="noopener" style="color:#0284c7; font-size:12px; font-weight:700; text-decoration:none;">📍 即時導航 ↗</a>
-                 <a href="${gLinks.infoUrl}" target="_blank" rel="noopener" style="color:#1d4ed8; font-size:12px; font-weight:700; text-decoration:none;">🔍 地點資訊與評價 ↗</a>
+                 <a href="${gLinks.navUrl}" target="_blank" rel="noopener" style="color:#1E3A5F; font-size:12px; font-weight:700; text-decoration:none;">📍 即時導航 ↗</a>
+                 <a href="${gLinks.infoUrl}" target="_blank" rel="noopener" style="color:#8A2E0F; font-size:12px; font-weight:700; text-decoration:none;">🔍 地點資訊與評價 ↗</a>
                </div>`
           }
         </div>
@@ -3020,8 +3026,8 @@ document.addEventListener('DOMContentLoaded', () => {
       state.googlePolyline = new google.maps.Polyline({
         path: pathCoords,
         geodesic: true,
-        strokeColor: '#0284c7',
-        strokeOpacity: 0.85,
+        strokeColor: '#1E3A5F',
+        strokeOpacity: 0.88,
         strokeWeight: 4
       });
       state.googlePolyline.setMap(state.googleMap);
@@ -3303,9 +3309,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (statSeniorLoad) {
       statSeniorLoad.textContent = timeline.seniorLoadLabel;
-      if (timeline.seniorLoadLabel.startsWith('🟢')) statSeniorLoad.style.color = '#059669';
-      else if (timeline.seniorLoadLabel.startsWith('🟡')) statSeniorLoad.style.color = '#d97706';
-      else statSeniorLoad.style.color = '#ef4444';
+      statSeniorLoad.style.color = '';
+      if (statSeniorLoad.classList && typeof statSeniorLoad.classList.remove === 'function') {
+        statSeniorLoad.classList.remove('load-green', 'load-amber', 'load-red');
+        if (timeline.seniorLoadLabel.startsWith('🟢')) statSeniorLoad.classList.add('load-green');
+        else if (timeline.seniorLoadLabel.startsWith('🟡')) statSeniorLoad.classList.add('load-amber');
+        else statSeniorLoad.classList.add('load-red');
+      }
     }
     if (statYoungScore) statYoungScore.textContent = `${timeline.youngPhotoCount} 處必拍`;
     if (statHarmonyScore) statHarmonyScore.textContent = `${timeline.avgHarmonyScore} / 10`;
