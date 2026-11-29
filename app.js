@@ -1994,7 +1994,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bannerContainer.innerHTML = `
           <div>
             <div class="day-header-title">🌟 5天4夜自駕行程 全景縱覽</div>
-            <div class="day-header-tagline">從南城好市多、北谷煙火、那霸市區到浦添PARCO CITY，40個精彩停留時刻！</div>
+            <div class="day-header-tagline">從北谷美國村、南城好市多、週日國際通、波上宮到浦添PARCO CITY，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
           </div>
           <div class="day-header-meta">
             <span>📍 顯示 ${filtered.length} 處停靠點</span>
@@ -2414,11 +2414,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 以函式宣告提升，避免初始化順序 (TDZ) 問題
   function getSpotMapQueries() { return {
     'spot-toyota': 'トヨタレンタカー 那覇空港店',
+    'spot-depo-island-parking': 'デポアイランド 駐車場 北谷美浜',
     'spot-san-a-shiozaki': 'サンエー しおざきシティ',
     'spot-ocean-tree': null,
     'spot-costco-nanjo': 'コストコ 沖縄南城倉庫店',
     'spot-american-village': '美浜アメリカンビレッジ',
     'spot-itoman-fish': '糸満漁業協同組合 お魚センター',
+    'spot-makishi-market': '第一牧志公設市場',
     'spot-iias-toyosaki': 'iias沖縄豊崎',
     'spot-dmm-aquarium': 'DMMかりゆし水族館',
     'spot-chura-sun-beach': '豊崎美らSUNビーチ',
@@ -3340,7 +3342,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (timeline.stopsCount === 0) {
-        alerts.push(`📍 <strong>目前此日尚未安排景點：</strong> 請點擊上方「➕ 新增景點」瀏覽30處精選景點或新增自訂停靠站！`);
+        alerts.push(`📍 <strong>目前此日尚未安排景點：</strong> 請點擊上方「➕ 新增景點」瀏覽 ${SPOTS_CATALOG.length} 處精選景點或新增自訂停靠站！`);
       }
 
       if (alertBox.classList && typeof alertBox.classList.remove === 'function') {
@@ -3365,7 +3367,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="text-align:center; padding:3.5rem 1.5rem; background:var(--bg-surface); border:2px dashed var(--border); border-radius:var(--radius-lg);">
             <div style="font-size:2.5rem; margin-bottom:0.5rem;">🏖️</div>
             <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.35rem;">第 ${activeDay.day} 天尚未加入任何行程</h3>
-            <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1.25rem;">可直接從 30 處沖繩精選節點挑選，或快速載入經典範本。</p>
+            <p style="color:var(--text-muted); font-size:0.875rem; margin-bottom:1.25rem;">可直接從 ${SPOTS_CATALOG.length} 處沖繩精選節點挑選，或快速載入經典範本。</p>
             <button class="btn btn-primary" onclick="document.getElementById('btn-planner-open-spot-picker').click()">
               ➕ 立即瀏覽景點庫並加入
             </button>

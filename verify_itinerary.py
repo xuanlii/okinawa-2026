@@ -159,24 +159,24 @@ def test_data_js_integrity():
     spots = re.findall(r'\"id\":\s*\"(spot-[^\"]+)\"', data_text)
     unique_spots = set(spots)
     print(f"  Total unique spots in catalog: {len(unique_spots)}")
-    assert len(unique_spots) == 30, f"Expected 30 unique spots, got {len(unique_spots)}"
-    print("  [PASS] Exact 30 spots in catalog verified")
+    assert len(unique_spots) == 32, f"Expected 32 unique spots, got {len(unique_spots)}"
+    print("  [PASS] Exact 32 spots in catalog verified")
 
     # Verify SCHEDULE_ITEMS count
     sched_items = re.findall(r'\bid:\s*["\'](d\d+-\d+)["\']', data_text)
     print(f"  Total schedule items: {len(sched_items)}")
-    assert len(sched_items) == 40, f"Expected 40 schedule items, got {len(sched_items)}"
-    print("  [PASS] Exact 40 schedule items verified")
+    assert len(sched_items) == 36, f"Expected 36 schedule items, got {len(sched_items)}"
+    print("  [PASS] Exact 36 schedule items verified")
 
     # Verify Dual Generation metadata in spots
     senior_matches = data_text.count('"walkingLoad"')
     young_matches = data_text.count('"photoSpot"')
     harmony_matches = data_text.count('"score"')
     print(f"  Generation metadata occurrences: walkingLoad={senior_matches}, photoSpot={young_matches}, harmony={harmony_matches}")
-    assert senior_matches >= 30, "Senior walkingLoad missing in some spots"
-    assert young_matches >= 30, "Young photoSpot missing in some spots"
-    assert harmony_matches >= 30, "Harmony score missing in some spots"
-    print("  [PASS] All 30 spots and 40 schedule items contain complete dual-generation metadata")
+    assert senior_matches >= 32, "Senior walkingLoad missing in some spots"
+    assert young_matches >= 32, "Young photoSpot missing in some spots"
+    assert harmony_matches >= 32, "Harmony score missing in some spots"
+    print("  [PASS] All 32 spots and 36 schedule items contain complete dual-generation metadata")
 
 def test_dom_references():
     print("\n--- Testing DOM IDs in index.html and app.js ---")
@@ -523,7 +523,7 @@ def test_flight_selector_and_sync():
     if (d5_5.time !== "14:30") throw new Error("Custom Day 5 car return expected 14:30, got: " + d5_5.time);
 
     // Verify SCHEDULE_ITEMS length integrity
-    if (SCHEDULE_ITEMS.length !== 40) throw new Error("SCHEDULE_ITEMS length mutated: " + SCHEDULE_ITEMS.length);
+    if (SCHEDULE_ITEMS.length !== 36) throw new Error("SCHEDULE_ITEMS length mutated: " + SCHEDULE_ITEMS.length);
 
     print("ALL FLIGHT TIME SYNC ASSERTIONS PASSED!");
     """
@@ -684,14 +684,14 @@ def test_google_maps_integration():
     print("  [PASS] appFocusOnMap execution, iframe src update & reset button toggle verified")
 
 def test_spot_images_and_mobile_ux():
-    print("\n--- Testing Real Attraction Photos (30 Spots + 40 Schedule Items) & Mobile UX ---")
+    print("\n--- Testing Real Attraction Photos (32 Spots + 36 Schedule Items) & Mobile UX ---")
     import subprocess
     import zipfile
 
     spots_dir = os.path.join(BASE_DIR, 'images', 'spots')
     assert os.path.isdir(spots_dir), "Missing images/spots directory"
     jpg_files = sorted([f for f in os.listdir(spots_dir) if f.endswith('.jpg')])
-    assert len(jpg_files) == 30, f"Expected 30 spot .jpg files in images/spots/, found {len(jpg_files)}"
+    assert len(jpg_files) == 32, f"Expected 32 spot .jpg files in images/spots/, found {len(jpg_files)}"
 
     for jf in jpg_files:
         jpath = os.path.join(spots_dir, jf)
@@ -700,14 +700,14 @@ def test_spot_images_and_mobile_ux():
         with open(jpath, 'rb') as fp:
             magic = fp.read(2)
             assert magic == b'\xff\xd8', f"Spot image {jf} does not have valid JPEG SOI marker"
-    print(f"  [PASS] All 30 real attraction JPEG photos verified in images/spots/ (valid JPEG header & size)")
+    print(f"  [PASS] All 32 real attraction JPEG photos verified in images/spots/ (valid JPEG header & size)")
 
     zip_path = os.path.join(BASE_DIR, 'okinawa-trip-2026.zip')
     with zipfile.ZipFile(zip_path, 'r') as zf:
         znames = set(zf.namelist())
         for jf in jpg_files:
             assert f"images/spots/{jf}" in znames, f"Missing images/spots/{jf} inside okinawa-trip-2026.zip"
-    print("  [PASS] All 30 real attraction photos bundled in okinawa-trip-2026.zip")
+    print("  [PASS] All 32 real attraction photos bundled in okinawa-trip-2026.zip")
 
     with open(os.path.join(BASE_DIR, 'index.html'), 'r', encoding='utf-8') as f:
         html_text = f.read()
@@ -784,8 +784,8 @@ def test_spot_images_and_mobile_ux():
       throw new Error("window.appHandleImgError global handler missing");
     }
 
-    // Check all 30 SPOTS_CATALOG items
-    if (SPOTS_CATALOG.length !== 30) throw new Error("Expected 30 SPOTS_CATALOG items");
+    // Check all 32 SPOTS_CATALOG items
+    if (SPOTS_CATALOG.length !== 32) throw new Error("Expected 32 SPOTS_CATALOG items");
     for (var i = 0; i < SPOTS_CATALOG.length; i++) {
       var sp = SPOTS_CATALOG[i];
       if (!sp.image || sp.image.indexOf("images/spots/spot-") !== 0) {
@@ -807,8 +807,8 @@ def test_spot_images_and_mobile_ux():
       }
     }
 
-    // Check all 40 SCHEDULE_ITEMS
-    if (SCHEDULE_ITEMS.length !== 40) throw new Error("Expected 40 SCHEDULE_ITEMS");
+    // Check all 36 SCHEDULE_ITEMS
+    if (SCHEDULE_ITEMS.length !== 36) throw new Error("Expected 36 SCHEDULE_ITEMS");
     for (var j = 0; j < SCHEDULE_ITEMS.length; j++) {
       var it = SCHEDULE_ITEMS[j];
       if (!it.spotId || !it.image || !it.imageFallback || !it.imageCaption) {

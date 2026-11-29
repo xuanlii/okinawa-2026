@@ -212,17 +212,17 @@ const TRIP_METADATA = {
     lng: 127.6780
   },
   stats: {
-    totalScheduleEvents: 40,
-    uniqueSpots: 31,
-    totalShopping: 12,
-    totalFood: 8,
-    totalAttraction: 7,
-    totalTransitHotel: 13
+    totalScheduleEvents: 36,
+    uniqueSpots: 32,
+    totalShopping: 10,
+    totalFood: 7,
+    totalAttraction: 5,
+    totalTransitHotel: 14
   },
   themeHighlights: [
-    { title: "美式好市多 × 週六美國村煙火", icon: "🎆", desc: "初訪南城全新好市多大採購，夜晚直奔北谷美國村欣賞週六限定璀璨海濱煙火秀。" },
-    { title: "南部海味 × 水族沉浸 × 漁民食堂", icon: "🐟", desc: "糸滿魚市場現剖生魚片大餐、新世代DMM光影水族館、排隊名店奶油香煎魚。" },
-    { title: "市區免稅 × 雙神社參拜 × 瀨長島夕陽", icon: "⛩️", desc: "波上宮海崖絕景、奧武山護國神社求平安、DFS免稅名品、排隊文青沖繩麵EIBUN與小希臘夕陽。" },
+    { title: "北谷美國村 × 南城好市多", icon: "🇺🇸", desc: "一下飛機即直奔北谷美濱美國村漫步海濱商店街，傍晚入住海之樹後前進南城好市多大採購。" },
+    { title: "糸滿魚市場 × 週日國際通與牧志市場 × 漁民食堂", icon: "🐟", desc: "糸滿魚市場現剖生魚片早餐、週日國際通步行街頭表演與第一牧志公設市場、傍晚大啖奶油香煎魚。" },
+    { title: "波上宮 × DFS免稅 × EIBUN麵 × 瀨長島夕陽", icon: "⛩️", desc: "波上宮海崖絕景參拜、DFS免稅名品、排隊文青沖繩麵EIBUN與小希臘夕陽落日。" },
     { title: "PARCO CITY海景巨型商場 × 雙炸豬排", icon: "🛍️", desc: "達磨寺祈求開運不倒翁、敘敘苑海景燒肉、PARCO CITY停留5小時痛快血拼、小やじ與かつ乃屋雙豬排饗宴。" },
     { title: "道之驛小農 × AEON採買 × 通堂拉麵", icon: "🍜", desc: "豐崎道之驛伴手禮、小祿AEON最後補貨、通堂經典男人麵/女人麵為旅途劃下完美句點。" }
   ]
@@ -233,17 +233,17 @@ const DAY_SUMMARIES = [
     day: 1,
     date: "2026/12/12",
     dayOfWeek: "星期六",
-    title: "首日啟程・好市多採購・北谷美國村週末煙火",
-    tagline: "自駕首航！南部好市多狂歡與週六限定美村海濱夜空花火",
+    title: "首日啟程・北谷美國村漫遊・南城好市多採購",
+    tagline: "自駕首航直奔北谷美濱美國村，入住海之樹後前進好市多大採買",
     themeColor: "#0284c7",
-    stopsCount: 7
+    stopsCount: 6
   },
   {
     day: 2,
     date: "2026/12/13",
     dayOfWeek: "星期日",
-    title: "糸滿魚市場海鮮・iias水族館・漁民食堂名店",
-    tagline: "海味爆棚的一天！現剖生魚片海膽、海景巨城與光影水族館",
+    title: "糸滿魚市場・週日國際通與牧志市場・漁民食堂",
+    tagline: "清晨現剖生魚片、週日國際通街頭表演與公設市場，傍晚大啖奶油煎魚",
     themeColor: "#0891b2",
     stopsCount: 7
   },
@@ -251,10 +251,10 @@ const DAY_SUMMARIES = [
     day: 3,
     date: "2026/12/14",
     dayOfWeek: "星期一",
-    title: "雙神社參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽",
-    tagline: "那霸文化與時尚的一日英哩，崖上海景波上宮與小希臘落日",
+    title: "波上宮參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽",
+    tagline: "崖上海景波上宮、那霸路面免稅精品、人氣EIBUN沖繩麵與小希臘落日",
     themeColor: "#2563eb",
-    stopsCount: 11
+    stopsCount: 8
   },
   {
     day: 4,
@@ -301,88 +301,136 @@ const SCHEDULE_ITEMS = [
     mapCode: "33 064 577*55",
     googleQuery: "Toyota Rental Car Naha Airport Branch",
     tags: ["自駕首站", "機場接駁", "右駕手續"],
-        generation: {
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆極低 (<500步)",
-            "walkingScore": "green",
-            "seatingRest": "營業所設有寬敞冷氣候車沙發與茶水機，無需站立等候",
-            "foodHighlights": "備有常溫及冰熱飲水機、周邊有便利商店可買熱茶",
-            "cultureShopping": "提供中文版日本交通規則手冊與右駕注意事項，資訊安心透明",
-            "keyTip": "搭乘免費專屬低底盤接駁車從航廈直達，後車廂寬大免手提大行李，長輩在沙發休息由年輕人辦理交車手續"
+        "walkingLoad": "輕鬆極低 (<500步)",
+        "walkingScore": "green",
+        "seatingRest": "營業所設有寬敞冷氣候車沙發與茶水機，無需站立等候",
+        "foodHighlights": "備有常溫及冰熱飲水機、周邊有便利商店可買熱茶",
+        "cultureShopping": "提供中文版日本交通規則手冊與右駕注意事項，資訊安心透明",
+        "keyTip": "搭乘免費專屬低底盤接駁車從航廈直達，後車廂寬大免手提大行李，長輩在沙發休息由年輕人辦理交車手續"
       },
       "young": {
-            "photoSpot": "嶄新豐田休旅/油電車交車出發合影，記錄沖繩自駕啟程",
-            "trendyFood": "車載手機連線即時導航，準備前往第一站美食",
-            "shoppingNightlife": "免去排隊等待，快速電子化驗車與加購安心全險(NOC)",
-            "vibe": "高科技、高效率、現代化自駕探索起點",
-            "keyTip": "確認車載藍牙連線成功、連接CarPlay/Android Auto，出發前設定首站MapCode"
+        "photoSpot": "嶄新豐田休旅/油電車交車出發合影，記錄沖繩自駕啟程",
+        "trendyFood": "車載手機連線即時導航，準備直接北上北谷美國村",
+        "shoppingNightlife": "免去排隊等待，快速電子化驗車與加購安心全險(NOC)",
+        "vibe": "高科技、高效率、現代化自駕探索起點",
+        "keyTip": "確認車載藍牙連線成功、連接CarPlay/Android Auto，出發前設定好北谷 Depo Island D 停車場 MapCode"
       },
       "harmony": {
-            "score": 9.8,
-            "advice": "年輕人負責櫃台簽約與車況錄影檢查；長輩在候車室安坐歇息喝茶，省去排隊勞頓。",
-            "splitMeetingPoint": "那霸機場營業所一樓冷氣大廳沙發區"
+        "score": 9.8,
+        "advice": "年輕人負責櫃台簽約與車況錄影檢查；長輩在候車室安坐歇息喝茶，省去排隊勞頓。",
+        "splitMeetingPoint": "那霸機場營業所一樓冷氣大廳沙發區"
       }
-},
-    desc: "抵達那霸機場後搭乘豐田專屬免費接駁巴士直達營業所。辦理取車手續、出示台灣駕照正本與日文譯本、確認加保安心免責險(NOC)、詳細檢查車體外觀並熟悉右駕按鍵與車載GPS導航。",
-    tips: "取車時務必繞車一圈錄影或拍照記錄微小刮痕；熟悉右側方向燈撥桿與雨刷位置；設定好首站導航。"
+    },
+    desc: "抵達那霸機場後搭乘豐田專屬免費接駁巴士直達營業所。辦理取車手續、出示台灣駕照正本與日文譯本、確認加保安心免責險(NOC)、詳細檢查車體外觀並熟悉右駕按鍵與車載GPS導航，隨即北上前往北谷美國村。",
+    tips: "取車時務必繞車一圈錄影或拍照記錄微小刮痕；熟悉右側方向燈撥桿與雨刷位置；設定好首站停車場導航。"
   },
   {
     id: "d1-2",
-    spotId: "spot-san-a-shiozaki",
-    image: "images/spots/spot-san-a-shiozaki.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/SAN-A_GINOWAN_CONVENTION_CITY.jpg/960px-SAN-A_GINOWAN_CONVENTION_CITY.jpg",
-    imageCaption: "沖繩在地大型連鎖購物中心 SAN-A 商場外觀實景",
+    spotId: "spot-depo-island-parking",
+    image: "images/spots/spot-depo-island-parking.jpg",
+    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Depot_Island_-_panoramio.jpg/960px-Depot_Island_-_panoramio.jpg",
+    imageCaption: "北谷美濱 Depot Island 商業區與免費公共停車場實景",
     day: 1,
     date: "2026/12/12",
-    time: "12:15",
-    name: "San-A 塩崎",
-    nameZh: "SAN-A 潮崎購物城 (San-A Shiozaki)",
-    nameJa: "サンエー しおざきシティ",
-    duration: "停留 01時00分",
-    durationMinutes: 60,
-    category: "shopping",
-    categoryLabel: "補給採買",
-    icon: "🛒",
-    lat: 26.1305,
-    lng: 127.6710,
-    address: "沖縄県糸満市潮崎町2丁目2",
-    mapCode: "232 425 447*88",
-    googleQuery: "サンエー しおざきシティ",
-    tags: ["南部大型超市", "隨車補給", "日用品食品"],
-        generation: {
+    time: "12:44",
+    name: "Depo Island D Parking Lot",
+    nameZh: "Depo Island D 停車場 (北谷美國村)",
+    nameJa: "デポアイランド D 駐車場",
+    duration: "停留 00時10分",
+    durationMinutes: 10,
+    category: "transport",
+    categoryLabel: "免費停車",
+    icon: "🅿️",
+    lat: 26.315879,
+    lng: 127.754634,
+    address: "沖縄県中頭郡北谷町美浜9-1",
+    mapCode: "33 525 445*72",
+    googleQuery: "Depo Island D Parking Lot Chatan",
+    tags: ["免費停車", "緊鄰美國村", "無障礙直通", "電話098-926-3322"],
+    generation: {
       "senior": {
-            "walkingLoad": "平緩輕鬆 (<1000步)",
-            "walkingScore": "green",
-            "seatingRest": "全平面單層動線無樓梯門檻，附設休息座椅與乾淨洗手間",
-            "foodHighlights": "日本產地直送草莓、青森蜜柑、無糖Sanpin茶、現烤日式米餅",
-            "cultureShopping": "在地沖繩長壽食材、天然海鹽、隨身常備喉糖與健康飲品",
-            "keyTip": "平面超大型免費停車場，下車直接推推車進入，長輩挑選當季水果極為開心"
+        "walkingLoad": "平緩下車點 (<200步直達商圈)",
+        "walkingScore": "green",
+        "seatingRest": "緊鄰海濱廣場與洗手間，停妥車即可平緩進入商圈餐廳歇腳",
+        "foodHighlights": "停車場旁即有海景咖啡座與多國料理餐廳，下船般的度假感馬上就到",
+        "cultureShopping": "免收停車費的寬敞平面停車區，對長輩上下車與開啟車門相當友善",
+        "keyTip": "停好車記得拍照記下停車格位置與周邊建築顏色，回程取車一秒定位不迷路"
       },
       "young": {
-            "photoSpot": "各色日本零食飲料陳列牆、沖繩限定風味餅乾",
-            "trendyFood": "沖繩限定Orion風味微醺沙瓦、限定黑糖洋芋片、冰滴咖啡",
-            "shoppingNightlife": "藥妝採購、隨身防曬噴霧、護唇膏、車用充電小物",
-            "vibe": "道地日本生活感量販、隨車零食採購站",
-            "keyTip": "採買隨車礦泉水、大包裝零食與宵夜飲料，價格比超商便宜30%"
+        "photoSpot": "下車抬頭即是 Depot Island 繽紛美式彩色建築群，瞬間進入沖繩西海岸街拍模式",
+        "trendyFood": "步行 2 分鐘直通海濱早午餐、咖啡館與美式漢堡餐廳",
+        "shoppingNightlife": "位於北谷美國村核心地段，方便隨時回車上放置採購戰利品",
+        "vibe": "便利零費率、美式街區入口、說走就走",
+        "keyTip": "若車機無法辨識個別小區 MapCode，亦可直接輸入北谷町公共免費停車場導航或電話 098-926-3322"
       },
       "harmony": {
-            "score": 9.6,
-            "advice": "自駕首日補給站，長輩挑健康水果與熱茶，年輕人挑潮流零食，30-45分鐘迅速完成全車補給。",
-            "splitMeetingPoint": "商場入口生鮮超市烘焙坊休息區"
+        "score": 9.7,
+        "advice": "自駕首日最貼心的免費大型停靠站，距離海濱商圈僅步行數分鐘，長輩免長途步行即可開始享受美食與海風。",
+        "splitMeetingPoint": "Depo Island D 棟海濱廣場轉角"
       }
-},
-    desc: "沖繩南部在地人最信賴的連鎖大型綜合商場。初抵沖繩立即採購隨車礦泉水、Sanpin香片茶、防曬噴霧、零食、水果及旅程初期隨身生活物資，好逛且價格親民。",
-    tips: "設有超大型平面免費停車場；商場內附設美食街與烘焙坊，亦可簡單點心充飢。"
+    },
+    desc: "自駕直達北谷美濱美國村核心區「Depo Island D 停車場」！提供免費停放空間，停妥車輛後步行數分鐘即可銜接充滿美式海港風情的商店區、海岸步道與咖啡餐廳。",
+    tips: "美國村周邊公共與商城停車場大多免費；週末中午人潮較多，可依現場指示牌彈性停靠鄰近海濱車位。"
   },
   {
     id: "d1-3",
+    spotId: "spot-american-village",
+    image: "images/spots/spot-american-village.jpg",
+    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mihama_Town_Resort_American_Village_20160720.jpg/960px-Mihama_Town_Resort_American_Village_20160720.jpg",
+    imageCaption: "北谷美濱美國村（Mihama American Village）繽紛海濱街景",
+    day: 1,
+    date: "2026/12/12",
+    time: "13:01",
+    name: "美國村",
+    nameZh: "北谷美濱 美國村 (Mihama American Village)",
+    nameJa: "美浜アメリカンビレッジ",
+    duration: "停留 02時00分",
+    durationMinutes: 120,
+    category: "attraction",
+    categoryLabel: "美式海濱商城",
+    icon: "🇺🇸",
+    lat: 26.317376,
+    lng: 127.756969,
+    address: "沖縄県中頭郡北谷町美浜",
+    mapCode: "33 526 452*52",
+    googleQuery: "Mihama American Village Chatan Okinawa",
+    tags: ["美式露天商場", "海濱步道與咖啡廳", "午後逛街美食", "西海岸風光"],
+    generation: {
+      "senior": {
+        "walkingLoad": "平緩街道與海邊步道 (1200~1800步)",
+        "walkingScore": "yellow",
+        "seatingRest": "海濱木棧道與露天中庭設有大量陽傘桌椅，咖啡廳隨時可入座避風吹海風",
+        "foodHighlights": "沖繩豬肉蛋飯糰（PoTama 北谷店）、海景露台手沖咖啡與多國風格輕食午餐",
+        "cultureShopping": "欣賞昔日美軍基地轉型而成的跨文化海濱商業區，感受陽光、棕櫚樹與南國海風",
+        "keyTip": "午後海邊陽光充足且色彩繽紛，建議挑一間海景第一排咖啡廳歇腳看海，年輕人則在周邊逛街拍照"
+      },
+      "young": {
+        "photoSpot": "Depot Island 彩色塗鴉牆、復古美式街牌、Boardwalk 無敵海景木棧道大片",
+        "trendyFood": "PoTama 現做沖繩飯糰、海景早午餐舒芙蕾、Blue Seal 冰淇淋、美式和牛漢堡",
+        "shoppingNightlife": "美式古著服飾、沖繩限定文創潮T、雜貨選物店與海濱咖啡廳探店",
+        "vibe": "加州陽光美式街區、繽紛度假氛圍、攝影拍不停",
+        "keyTip": "停留整整 2 小時最剛好，先吃午餐或飯店飯糰補充體力，再沿著海濱步道逐棟打卡拍照"
+      },
+      "harmony": {
+        "score": 9.6,
+        "advice": "色彩鮮豔好拍又好逛！長輩在海景咖啡廳吹海風品茶休憩，年輕人穿梭美式街區採購美食拍照，午後時光愜意無比。",
+        "splitMeetingPoint": "Depot Island 海濱木棧道中央鐘樓廣場"
+      }
+    },
+    desc: "美式風格的大型露天商場，有許多商店和餐廳進駐，並設有海濱步道與咖啡廳。午後兩小時可悠閒享用午餐美食、沿著西海岸海濱木棧道散步吹海風，並在繽紛街道間盡情拍照尋寶！",
+    tips: "午後海風吹拂體感較涼，記得隨手攜帶薄防風外套；知名飯糰與海景咖啡建議於非整點用餐時間購買較免排隊。"
+  },
+  {
+    id: "d1-4",
     spotId: "spot-ocean-tree",
     image: "images/spots/spot-ocean-tree.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
     imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
     day: 1,
     date: "2026/12/12",
-    time: "13:20",
+    time: "15:49",
     name: "Ocean Tree",
     nameZh: "Ocean Tree (海之樹 旅宿Check-in)",
     nameJa: "オーシャンツリー",
@@ -397,40 +445,40 @@ const SCHEDULE_ITEMS = [
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
     tags: ["行程基地", "海景旅宿", "寄存行李"],
-        generation: {
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
+        "cultureShopping": "清晨與黃昏推開窗欣賞海景、遠離都市喧囂，身心完全放鬆",
+        "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，進房先泡杯熱茶舒緩搭機疲勞"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
+        "trendyFood": "準備稍晚前往好市多採購派對美食與 Orion 生啤酒",
+        "shoppingNightlife": "先卸下大件行李與美國村戰利品，輕裝出門大採購最輕鬆",
+        "vibe": "渡假Villa風、私密自在、極致放鬆",
+        "keyTip": "確認好門鎖密碼與分房安排後，備妥台灣 Costco 會員卡出發前往南城好市多"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "作為每日出發歸營基地，獨立臥室讓長輩安靜休整，客廳空間讓年輕人自在暢聊，世代共融滿分！",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "抵達本次沖繩旅程的核心基地 Ocean Tree！辦理入住登記、寄存大件行李、換穿輕便衣物，推開窗感受南國溫柔海風，稍作休整。",
-    tips: "確認房門密碼鎖及停車位位置；檢查隨身好市多會員卡準備下午採購。"
+    },
+    desc: "結束美國村午後漫遊後南下抵達核心基地 Ocean Tree！辦理入住登記、卸下大件行李、分配房間並換穿輕便衣物，稍作休息後準備前往南城好市多採購。",
+    tips: "確認房門密碼鎖及停車位位置；檢查隨身攜帶台灣好市多實體會員卡。"
   },
   {
-    id: "d1-4",
+    id: "d1-5",
     spotId: "spot-costco-nanjo",
     image: "images/spots/spot-costco-nanjo.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Costco_Kadoma.jpg/960px-Costco_Kadoma.jpg",
     imageCaption: "Costco 好市多沖繩南城倉庫店（附設加油站）實景",
     day: 1,
     date: "2026/12/12",
-    time: "14:50",
+    time: "17:19",
     name: "COSTCO好市多 沖繩店",
     nameZh: "COSTCO 好市多 沖繩南城倉庫店",
     nameJa: "コストコホールセール 沖縄南城倉庫店",
@@ -444,137 +492,41 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県南城市つきしろ1071-1",
     mapCode: "232 509 780*14",
     googleQuery: "Costco Wholesale Okinawa Nanjo",
-    tags: ["沖繩首間好市多", "限定美食", "派對熟食"],
-        generation: {
+    tags: ["沖繩首間好市多", "限定美食", "量販雜貨電器"],
+    generation: {
       "senior": {
-            "walkingLoad": "平緩大空間 (1500~2000步)",
-            "walkingScore": "yellow",
-            "seatingRest": "熟食用餐區設有大量桌椅；全館無任何階梯門檻，推車好推",
-            "foodHighlights": "熟食區招牌熱蛤蜊濃湯（濃郁暖胃）、石垣牛燒肉片、整盒當季日本草莓",
-            "cultureShopping": "沖繩產黑糖特產大包裝、日本產健康養生堅果、深海魚油保健食品",
-            "keyTip": "2024全新南城倉庫店，走道極寬不擁擠；建議長輩先至熟食區喝熱湯休息，避免逛太久"
+        "walkingLoad": "平緩大空間 (1500~2000步)",
+        "walkingScore": "yellow",
+        "seatingRest": "熟食用餐區設有大量桌椅；全館無任何階梯門檻，推車好推",
+        "foodHighlights": "熟食區招牌熱蛤蜊濃湯（濃郁暖胃）、石垣牛燒肉片、整盒當季日本草莓",
+        "cultureShopping": "沖繩產黑糖特產大包裝、日本產健康養生堅果、深海魚油保健食品",
+        "keyTip": "走道寬敞不擁擠；建議長輩挑選好生鮮水果後先至熟食區喝熱湯享用晚餐休息"
       },
       "young": {
-            "photoSpot": "沖繩首間好市多美式巨型貨架背景、巨型泰迪熊、大披薩打卡照",
-            "trendyFood": "沖繩限定口味熟食披薩、特大牛肉捲、吉拿棒、派對特大壽司拼盤",
-            "shoppingNightlife": "超值進口零食、整箱Orion啤酒、露營戶外用品超划算",
-            "vibe": "美式大採購狂歡、社群開箱好物爆棚",
-            "keyTip": "台灣Costco實體會員卡全球通用；熟食區免會員卡亦可由外側自助點餐機購買"
+        "photoSpot": "沖繩首間好市多美式巨型貨架背景、巨型泰迪熊、大披薩打卡照",
+        "trendyFood": "沖繩限定口味熟食披薩、特大牛肉捲、吉拿棒、派對特大壽司拼盤",
+        "shoppingNightlife": "超值進口零食、整箱Orion啤酒、電子產品與露營戶外用品挖寶",
+        "vibe": "美式大採購狂歡、晚餐熟食與宵夜一次補齊",
+        "keyTip": "台灣Costco實體會員卡全球通用；可同時採買未來幾天早餐鮮奶、水果與宵夜派對熟食"
       },
       "harmony": {
-            "score": 9.4,
-            "advice": "年輕人負責推車穿梭快速選購派對食材，長輩在熟食區享用熱騰騰蛤蜊濃湯小憩，互不拖累。",
-            "splitMeetingPoint": "好市多熟食餐飲用餐區（近收銀台處）"
+        "score": 9.4,
+        "advice": "年輕人負責推車穿梭選購雜貨與派對食材，長輩在熟食區享用熱騰騰蛤蜊濃湯與披薩晚餐小憩，互不拖累。",
+        "splitMeetingPoint": "好市多熟食餐飲用餐區（近收銀台處）"
       }
-},
-    desc: "2024年秋季轟動登場的沖繩第一間好市多！佔地遼闊，除各類美式超值商品外，更有沖繩黑糖點心、石垣牛肉排、在地特產，是自駕族群採買派對派對美食與宵夜的大天堂！",
-    tips: "台灣好市多實體會員卡全球通用；熟食部的沖繩限定風味披薩、大熱狗與蛤蜊濃湯不可錯過。"
-  },
-  {
-    id: "d1-5",
-    spotId: "spot-ocean-tree",
-    image: "images/spots/spot-ocean-tree.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
-    imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
-    day: 1,
-    date: "2026/12/12",
-    time: "17:49",
-    name: "Ocean Tree",
-    nameZh: "Ocean Tree (放戰利品・換裝準備出發)",
-    nameJa: "オーシャンツリー",
-    duration: "停留 01時00分",
-    durationMinutes: 60,
-    category: "hotel",
-    categoryLabel: "中途休整",
-    icon: "🏡",
-    lat: 26.1360,
-    lng: 127.6780,
-    address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
-    mapCode: "🔒 密碼保護",
-    googleQuery: "沖縄県糸満市",
-    tags: ["戰利品卸貨", "補水修整", "出發北谷"],
-        generation: {
-      "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
-      },
-      "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
-      },
-      "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
-      }
-},
-    desc: "返回Ocean Tree將好市多採購的冷藏食物與戰利品歸位，稍微盥洗補妝，攜帶防風外套準備北上北谷町觀賞週六專屬的美濱煙火秀。",
-    tips: "沖繩傍晚5點至7點主幹道（58號公路）偶有下班車潮，保留充足行車時間。"
+    },
+    desc: "僅供會員購買商品的倉庫，販售量販雜貨、電子產品等各種商品。身為沖繩首間好市多，除各類美式與日系高CP值好物外，更有沖繩黑糖點心、石垣牛肉排、當季草莓與熟食區熱披薩濃湯，一次買齊旅程補給與首日晚餐宵夜！",
+    tips: "台灣好市多實體會員卡全球通用（需實體卡或驗證）；離場前也可順便在附設好市多加油站確認油價與備油需求。"
   },
   {
     id: "d1-6",
-    spotId: "spot-american-village",
-    image: "images/spots/spot-american-village.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mihama_Town_Resort_American_Village_20160720.jpg/960px-Mihama_Town_Resort_American_Village_20160720.jpg",
-    imageCaption: "北谷美濱美國村（Mihama American Village）繽紛街景",
-    day: 1,
-    date: "2026/12/12",
-    time: "19:38",
-    name: "美國村煙火觀賞點",
-    nameZh: "北谷美國村 週末煙火觀賞點",
-    nameJa: "美浜アメリカンビレッジ 花火ビューポイント",
-    duration: "停留 01時00分",
-    durationMinutes: 60,
-    category: "attraction",
-    categoryLabel: "限定景觀",
-    icon: "🎆",
-    lat: 26.317376,
-    lng: 127.756969,
-    address: "沖縄県中頭郡北谷町美浜 (日落海灘/海濱步道)",
-    mapCode: "33 526 452*52",
-    googleQuery: "American Village Fireworks Chatan Okinawa",
-    tags: ["週六限定煙火", "美式夜景", "浪漫海濱"],
-        generation: {
-      "senior": {
-            "walkingLoad": "平緩海邊步道 (1000~1500步)",
-            "walkingScore": "yellow",
-            "seatingRest": "日落海灘堤防長廊設有大量休閒長椅，海景露天咖啡座避風舒適",
-            "foodHighlights": "溫熱熱可可、香草花茶、海濱餐廳軟嫩牛排與清淡海鮮燉飯",
-            "cultureShopping": "欣賞昔日美軍基地轉型之跨文化海濱商圈，感受南國浪漫晚風",
-            "keyTip": "週六晚間煙火約施放3-5分鐘，在步道長椅坐著抬頭即可清楚觀賞，無需久站"
-      },
-      "young": {
-            "photoSpot": "Depot Island霓虹燈美式復古街景、繽紛彩繪牆、海邊棧道煙火璀璨首排",
-            "trendyFood": "海景餐酒館、精釀啤酒、美式漢堡、網紅Blue Seal冰淇淋",
-            "shoppingNightlife": "美式古著服飾、沖繩特色文創潮T、海濱酒吧夜生活",
-            "vibe": "美式復古浪漫、IG短影片熱門爆款地、週末狂歡夜",
-            "keyTip": "日落海灘（Sunset Beach）堤防或Depot Island Boardwalk為最佳取景點，19:40前就位"
-      },
-      "harmony": {
-            "score": 9.5,
-            "advice": "提前抵達海濱景觀餐廳或堤防長椅就座，長輩喝熱飲吹海風賞景，年輕人漫步美街拍照，20:00共同看煙火。",
-            "splitMeetingPoint": "Depot Island 海濱木棧道中央鐘樓下方"
-      }
-},
-    desc: "北谷美國村每逢週六晚間（約20:00）定期施放燦爛海濱煙火！在充滿美式復古霓虹街景、棕櫚樹與海潮聲中，抬頭欣賞夜空綻放的璀璨光芒，浪漫無比！",
-    tips: "日落海灘（Sunset Beach）堤防或Depot Island Boardwalk海邊棧道是最佳觀賞點；周邊有公共大型免費停車場。"
-  },
-  {
-    id: "d1-7",
     spotId: "spot-ocean-tree",
     image: "images/spots/spot-ocean-tree.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
     imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
     day: 1,
     date: "2026/12/12",
-    time: "21:25",
+    time: "20:18",
     name: "Ocean Tree",
     nameZh: "Ocean Tree (夜宿歸營)",
     nameJa: "オーシャンツリー",
@@ -589,30 +541,30 @@ const SCHEDULE_ITEMS = [
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
     tags: ["首日圓滿", "好市多宵夜", "養精蓄銳"],
-        generation: {
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "具備完整廚房設備，可加熱好市多購買的熟食與沖泡熱茶",
+        "cultureShopping": "夜晚聽著海風聲安心入眠，充分恢復第一天搭機體力",
+        "keyTip": "早些盥洗休息，明早不用奔波，從民宿出發約6分鐘就能到糸滿魚市場吃新鮮早餐"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "好市多戰利品戰果大開箱、客廳歡聚微醺乾杯紀念照",
+        "trendyFood": "好市多派對壽司、牛肉捲、熱濃湯與宵夜 Orion 生啤酒微醺時光",
+        "shoppingNightlife": "寬敞客廳適合整理戰利品、分裝冰鎮飲品與分享當日美照",
+        "vibe": "渡假Villa風、私密自在、極致放鬆",
+        "keyTip": "將生鮮水果與飲品放入民宿冰箱冰鎮；明早準備空腹迎接糸滿魚市場海鮮早餐"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "第一天晚間 20:18 即可回到民宿吃好市多美食慶祝！行程從容不趕夜車，長輩早睡年輕人小酌聊天皆大歡喜。",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "返回Ocean Tree結束精彩的第一天自駕行程。開一罐沖繩Orion啤酒，搭配好市多美食與零嘴，與旅伴暢聊，好好休息為第二天的海鮮魚市場儲備體力。",
-    tips: "設定明晨07:30鬧鐘，準備空腹迎接第二天的現剖海鮮早餐！"
+    },
+    desc: "帶著好市多的滿滿食材與戰利品返回 Ocean Tree！在寬敞客廳享用現成美食與沖繩 Orion 啤酒，放鬆暢聊第一天的精彩回憶，養精蓄銳準備明天造訪糸滿魚市場與週日國際通。",
+    tips: "設定明晨鬧鐘，留好胃口迎接第二天的現剖生魚片與海鮮熱湯！"
   },
 
   // DAY 2 (2026/12/13)
@@ -638,31 +590,31 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
-    tags: ["早安南國", "空腹出發", "海味之旅"],
-        generation: {
+    tags: ["早安南國", "空腹出發", "魚市場與週日國際通"],
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
+        "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
+        "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台晨光打卡",
+        "trendyFood": "準備空腹出發前往糸滿魚市場大啖海鮮早餐",
+        "shoppingNightlife": "整理雙肩背包與純水濕紙巾，準備午後週日限定國際通步行者天國探索",
+        "vibe": "渡假Villa風、私密自在、清晨充電",
+        "keyTip": "今日 12/13（星期日）國際通中午設有週日限定活動，穿著好走鞋款出發"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，早晨大家從容整裝前往僅6分鐘車程的糸滿魚市場！",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "在南國清澈晨光中醒來，品嚐早晨咖啡，欣賞蔚藍海平線，整理相機與隨身裝備，準備迎接南部著名的海鮮早餐！",
-    tips: "空腹出發！留著胃口給魚市場的豪華生魚片與海膽。"
+    },
+    desc: "在南國清澈晨光中醒來，欣賞蔚藍海平線，整理相機與隨身裝備，準備先前往僅需 6 分鐘車程的糸滿魚市場享用豐盛海鮮早餐，隨後北上參加週日限定熱鬧的國際通與第一牧志公設市場！",
+    tips: "空腹出發！留著胃口給魚市場的豪華生魚片、海膽與熱騰騰魚骨味噌湯。"
   },
   {
     id: "d2-2",
@@ -687,40 +639,136 @@ const SCHEDULE_ITEMS = [
     mapCode: "232 484 136*85",
     googleQuery: "糸満漁業協同組合 お魚センター",
     tags: ["現剖生魚片", "焗烤海膽龍蝦", "銅板海鮮", "大生蠔"],
-        generation: {
+    generation: {
       "senior": {
-            "walkingLoad": "平坦短距離 (<600步)",
-            "walkingScore": "green",
-            "seatingRest": "戶外遮陽用餐區設有百餘個長桌木椅，洗手台與衛生設施近在咫尺",
-            "foodHighlights": "產地直送厚切生魚片、清甜魚骨味噌熱湯（300円超暖胃）、現蒸甜蝦、熟食海鮮煎餅",
-            "cultureShopping": "沖繩南部漁港道地風情、隔壁農產物產館可買當季小農蔬果",
-            "keyTip": "全室內單層魚市平整防滑，生魚片每盒僅300-500円，鮮度無敵且高蛋白少油膩，長輩早餐第一名"
+        "walkingLoad": "平坦短距離 (<600步)",
+        "walkingScore": "green",
+        "seatingRest": "戶外遮陽用餐區設有百餘個長桌木椅，洗手台與衛生設施近在咫尺",
+        "foodHighlights": "產地直送厚切生魚片、清甜魚骨味噌熱湯（300円超暖胃）、現蒸甜蝦、熟食海鮮煎餅",
+        "cultureShopping": "沖繩南部漁港道地風情、隔壁農產物產館可買當季小農蔬果",
+        "keyTip": "全室內單層魚市平整防滑，生魚片每盒僅300-500円，鮮度無敵且高蛋白少油膩，長輩早餐第一名"
       },
       "young": {
-            "photoSpot": "滿滿海膽杯、焗烤龍蝦斷面秀、特大海生蠔鮮嫩特寫、海鮮珠寶盒合影",
-            "trendyFood": "超浮誇整隻焗烤明太子海膽龍蝦、大生蠔佐檸檬、海膽鮭魚卵雙拼杯",
-            "shoppingNightlife": "痛風餐拍照發限動吸睛度破表、現點現剖極致性價比",
-            "vibe": "熱鬧喧騰、極致鮮美、在地老饕市集",
-            "keyTip": "建議自備純水濕紙巾；各攤位可使用現金與多數電子支付，各挑一盒拼成豪華海鮮大餐"
+        "photoSpot": "滿滿海膽杯、焗烤龍蝦斷面秀、特大海生蠔鮮嫩特寫、海鮮珠寶盒合影",
+        "trendyFood": "超浮誇整隻焗烤明太子海膽龍蝦、大生蠔佐檸檬、海膽鮭魚卵雙拼杯",
+        "shoppingNightlife": "痛風餐拍照發限動吸睛度破表、現點現剖極致性價比",
+        "vibe": "熱鬧喧騰、極致鮮美、在地老饕市集",
+        "keyTip": "建議自備純水濕紙巾；各攤位可使用現金與多數電子支付，各挑一盒拼成豪華海鮮大餐"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "戶外座位充足，長輩先入座等候；年輕人穿梭各攤位挑選焗烤龍蝦與生魚片，全家同桌享用豐盛海味早餐！",
-            "splitMeetingPoint": "魚市場大門口正對面遮陽木桌用餐區"
+        "score": 9.9,
+        "advice": "戶外座位充足，長輩先入座等候；年輕人穿梭各攤位挑選焗烤龍蝦與生魚片，全家同桌享用豐盛海味早餐！",
+        "splitMeetingPoint": "魚市場大門口正對面遮陽木桌用餐區"
       }
-},
+    },
     desc: "沖繩南部無人不知的海鮮朝聖地！室內一字排開十數間鮮魚攤位，陳列著只要300-500日圓的厚切生魚片、特大生蠔、甜蝦、海膽杯、焗烤海膽龍蝦與酥炸鮪魚排，現點現吃超滿足！",
     tips: "戶外設有遮陽用餐區與洗手台；推薦自備濕紙巾；旁邊還有物產館可買沖繩在地當季水果。"
   },
   {
     id: "d2-3",
+    spotId: "spot-kokusai-dori",
+    image: "images/spots/spot-kokusai-dori.jpg",
+    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kokusai-dori08s3s4440.jpg/960px-Kokusai-dori08s3s4440.jpg",
+    imageCaption: "那霸國際通商店街「奇蹟的一英哩」繁華街景",
+    day: 2,
+    date: "2026/12/13",
+    time: "11:30",
+    name: "那霸國際通商店街",
+    nameZh: "那霸國際通商店街 (週日步行者天國)",
+    nameJa: "那覇国際通り商店街",
+    duration: "停留 03時00分",
+    durationMinutes: 180,
+    category: "shopping",
+    categoryLabel: "週日繁華街區",
+    icon: "🚶",
+    lat: 26.2160,
+    lng: 127.6875,
+    address: "沖縄県那覇市牧志",
+    mapCode: "33 157 382*41",
+    googleQuery: "那覇国際通り商店街 Kokusai Dori",
+    tags: ["週日街頭表演與小吃攤", "奇蹟的一英哩", "步行者天國", "伴手禮街區"],
+    generation: {
+      "senior": {
+        "walkingLoad": "街道漫步 (1500~2200步，可隨時進店休憩)",
+        "walkingScore": "yellow",
+        "seatingRest": "週日部分時段設有行人徒步區座椅與活動看台；平和通與市場周邊皆有室內遮雨拱廊與茶座",
+        "foodHighlights": "御菓子御殿現烤紅芋塔、老字號純手工柴燒黑糖糕、週日街頭特色小吃攤與清涼酸橘飲",
+        "cultureShopping": "琉球傳統漆器、風獅爺手作陶器、三線琴民謠彈唱街頭表演、古法泡盛專賣",
+        "keyTip": "週日限定步行者天國讓車輛淨空（一般為12:00-18:00），馬路寬敞平緩好走、街頭藝文表演熱鬧非凡"
+      },
+      "young": {
+        "photoSpot": "國際通週日封街步行者天國大景、街頭Eisa太鼓舞或三線琴演出、Blue Seal 霓虹招牌",
+        "trendyFood": "Blue Seal 紅芋海鹽冰淇淋、波上宮/牧志街頭飯糰、週日限定路邊小吃攤、串燒與啤酒",
+        "shoppingNightlife": "唐吉訶德驚安殿堂、文青潮牌選物店、Calbee+現炸薯條與屋台村微醺小飲",
+        "vibe": "週日限定活力嘉年華、街頭藝人獻藝、奇蹟一英哩全制霸",
+        "keyTip": "週日封街時間汽車不得駛入國際通主幹道，建議將車停放在國際通外側（如牧志、壺屋或縣廳前）收費停車場再步行逛街"
+      },
+      "harmony": {
+        "score": 9.4,
+        "advice": "剛好遇上 12/13 星期日！長輩欣賞熱鬧的傳統街頭表演與伴手禮試吃，年輕人逛潮店買驚安殿堂，14:30 再一同漫步轉入牧志公設市場。",
+        "splitMeetingPoint": "國際通與平和通商店街拱廊交界處"
+      }
+    },
+    desc: "飯店、商店及餐廳林立的大道，週日會有街頭表演和小吃攤。全長 1.6 公里的「奇蹟的一英哩」匯聚沖繩代表性伴手禮名店、風獅爺手作與潮流選物；行程特別安排在星期日造訪，正逢「步行者天國」封街嘉年華，氛圍格外熱鬧！",
+    tips: "星期日國際通主線會實施行人徒步區交通管制（多為 12:00 起），停車請使用外圍平面或立體收費停車場，步行銜接牧志市場超順路。"
+  },
+  {
+    id: "d2-4",
+    spotId: "spot-makishi-market",
+    image: "images/spots/spot-makishi-market.jpg",
+    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Fish_of_Okinawa_sold_in_Makishi_First_Public_Market.JPG/960px-Fish_of_Okinawa_sold_in_Makishi_First_Public_Market.JPG",
+    imageCaption: "那霸市第一牧志公設市場・沖繩當地鮮魚與食材市集實景",
+    day: 2,
+    date: "2026/12/13",
+    time: "14:36",
+    name: "那霸市第一牧志公設市場",
+    nameZh: "那霸市第一牧志公設市場 (沖繩人的廚房)",
+    nameJa: "第一牧志公設市場",
+    duration: "停留 01時00分",
+    durationMinutes: 60,
+    category: "attraction",
+    categoryLabel: "沖繩廚房市場",
+    icon: "🏮",
+    lat: 26.214689,
+    lng: 127.688207,
+    address: "沖縄県那覇市松尾2丁目10-1",
+    mapCode: "33 157 264*54",
+    googleQuery: "第一牧志公設市場",
+    tags: ["沖繩人的廚房", "全新改建空調館", "代客料理", "沖繩傳統點心"],
+    generation: {
+      "senior": {
+        "walkingLoad": "室內空調寬敞動線 (<700步，備有電梯與無障礙廁所)",
+        "walkingScore": "green",
+        "seatingRest": "2023 年全新重建落成！全棟冷氣恆溫、電梯與手扶梯齊全，2F 美食食堂區設有寬敞座椅",
+        "foodHighlights": "現煮夜光貝與熱炒海菜、阿古豬肉羹湯、沖繩風花生豆腐、溫熱沙翁甜甜圈（開口笑）",
+        "cultureShopping": "近距離認識沖繩特有的彩色鮮魚、阿古豬肉攤、海葡萄與島嶼醃菜文化",
+        "keyTip": "改建後地板乾燥明亮、動線寬大且設有電梯，完全擺脫老市場擁擠陰暗感，長輩逛起來舒適新奇"
+      },
+      "young": {
+        "photoSpot": "七彩繽紛的南洋熱帶鮮魚攤、沖繩阿古豬特色招牌、1樓挑魚2樓現炒體驗",
+        "trendyFood": "一樓現挑「夜光貝、龍蝦或沖繩魚類」由二樓食堂代客烹調（持上げ系統）、道地豬腳與苦瓜炒豆腐",
+        "shoppingNightlife": "市場周邊窄巷藏有多家百年點心與咖啡小店、步出市場即達平和通",
+        "vibe": "在地庶民美食博物館、鮮活熱鬧、體驗沖繩食文化核心",
+        "keyTip": "就在國際通步行轉入的平和通內，無須重新取車；附近也有高人氣肉蛋飯糰與田舍巷弄美食"
+      },
+      "harmony": {
+        "score": 9.7,
+        "advice": "全新落成的牧志公設市場兼具懷舊市集人情味與現代商場無障礙環境！1F 逛攤位看奇魚、2F 吹冷氣坐著吃小點喝茶，老少咸宜。",
+        "splitMeetingPoint": "第一牧志公設市場 1F 中央手扶梯入口"
+      }
+    },
+    desc: "擁有逾七十年歷史的「沖繩人的廚房」，於 2023 年以全新現代化空調建築華麗重生！1 樓聚集沖繩五彩熱帶鮮魚、阿古豬肉、海葡萄、島豆腐與沖繩特色醃漬物攤位；2 樓則提供乾淨明亮的餐廳與休憩區，從國際通步行即可直達。",
+    tips: "市場建築本身不設專屬停車場，承接上一站國際通步行前往最省時方便；若想體驗 1 樓買海鮮 2 樓代客料理（酌收料理費）可留意攤位招牌。"
+  },
+  {
+    id: "d2-5",
     spotId: "spot-ocean-tree",
     image: "images/spots/spot-ocean-tree.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
     imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
     day: 2,
     date: "2026/12/13",
-    time: "11:11",
+    time: "16:05",
     name: "Ocean Tree",
     nameZh: "Ocean Tree (回宿休整)",
     nameJa: "オーシャンツリー",
@@ -734,185 +782,41 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
-    tags: ["小憩放鬆", "避開正午太陽", "換裝出發"],
-        generation: {
+    tags: ["放戰利品", "午後小憩", "迎接海鮮晚餐"],
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "回宿喝杯熱茶歇腳，卸下國際通採購的伴手禮袋",
+        "cultureShopping": "走完國際通與市場 4 小時，中途回到民宿平躺或靠坐休息 1 小時非常貼心",
+        "keyTip": "長輩可在客廳休息片刻後，17:00 精神飽滿出發僅 7 分鐘車程外的糸滿漁民食堂"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "國際通戰利品快速展示、陽台黃昏海天漸層光影",
+        "trendyFood": "為晚餐名店糸滿漁民食堂預留食慾",
+        "shoppingNightlife": "整理戰利品進房間，換穿輕便舒適便服吃晚餐",
+        "vibe": "渡假Villa風、中場充電站、動靜皆宜",
+        "keyTip": "漁民食堂就在附近，17:00 左右出發避開晚間高峰排隊人潮剛剛好"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "逛完市區不直接趕吃晚餐，先回 Ocean Tree 卸貨並休息 1 小時，長輩腳力與精神瞬間回血！",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "在魚市場大快朵頤後，車程僅需數分鐘返回Ocean Tree。稍微放鬆小憩、整理戰利品與防曬，避開正午前最強烈的紫外線。",
-    tips: "補充足夠水分，準備前往豐見城最新的巨型購物城iias。"
-  },
-  {
-    id: "d2-4",
-    spotId: "spot-iias-toyosaki",
-    image: "images/spots/spot-iias-toyosaki.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Iias_Okinawa_Toyosaki_202006.jpg/960px-Iias_Okinawa_Toyosaki_202006.jpg",
-    imageCaption: "iias 沖繩豐崎海濱大型購物中心外觀實景",
-    day: 2,
-    date: "2026/12/13",
-    time: "12:21",
-    name: "iias 沖繩豐崎",
-    nameZh: "iias 沖繩豐崎 (大型海濱休閒商城)",
-    nameJa: "イーアス沖縄豊崎",
-    duration: "停留 03時00分",
-    durationMinutes: 180,
-    category: "shopping",
-    categoryLabel: "海濱商城",
-    icon: "🏬",
-    lat: 26.157467,
-    lng: 127.650595,
-    address: "沖縄県豊見城市字豊崎3-35",
-    mapCode: "232 543 400*25",
-    googleQuery: "イーアス沖縄豊崎 iias Okinawa Toyosaki",
-    tags: ["Uniqlo大型店", "Loft雜貨", "海景露台", "免稅購物"],
-        generation: {
-      "senior": {
-            "walkingLoad": "平緩商場 (<1500步，可隨時休息)",
-            "walkingScore": "green",
-            "seatingRest": "全棟無障礙、電梯多且寬敞，2F海景露台設有超舒適真皮軟沙發",
-            "foodHighlights": "美食街有多家和風定食、烏龍麵熱湯、綠茶甜品、清淡日式便當",
-            "cultureShopping": "Uniqlo/GU超大平價門市買防風機能衣、大國藥妝買長輩痠痛貼布與保健品",
-            "keyTip": "2020年全新落成，空調舒適不悶熱，長輩在海景沙發看海喝咖啡，完全不累"
-      },
-      "young": {
-            "photoSpot": "頂樓恐龍戶外主題海景園區、海景星巴克露天座位、透明無邊際打卡感",
-            "trendyFood": "Eggs 'n Things夏威夷大鬆餅、日式排隊甜點、特色手搖飲",
-            "shoppingNightlife": "Loft文具雜貨、KOJIMA Bic Camera免稅電器、日系流行服裝專櫃",
-            "vibe": "現代時尚海濱巨城、血拼休閒一把抓",
-            "keyTip": "館內各免稅專櫃可合併退稅，服務中心專人辦理；逛街與水族館一站雙享"
-      },
-      "harmony": {
-            "score": 9.7,
-            "advice": "約定於2F海景沙發露台為集合點，長輩看海休憩品茗，年輕人盡情血拼，90分鐘後會合，各得其所。",
-            "splitMeetingPoint": "iias 2F 面海觀景露台（星巴克旁）"
-      }
-},
-    desc: "2020年全新開幕的沖繩南部最大型購物中心！集結Uniqlo、GU大型店、Loft雜貨、KOJIMA電器、超大藥妝店及各大人氣服飾；頂層更設有恐龍主題戶外海景BBQ園區，面海景致極佳。",
-    tips: "館內多數免稅店舖可合併辦理退稅手續；逛累了可到2F海景露台座位喝咖啡看海。"
-  },
-  {
-    id: "d2-5",
-    spotId: "spot-dmm-aquarium",
-    image: "images/spots/spot-dmm-aquarium.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/DMM_Kariyushi_Aquarium_202006.jpg/960px-DMM_Kariyushi_Aquarium_202006.jpg",
-    imageCaption: "DMM Kariyushi 水族館（iias 沖繩豐崎館外實景）",
-    day: 2,
-    date: "2026/12/13",
-    time: "15:28",
-    name: "DMM Kariyushi水族館",
-    nameZh: "DMM Kariyushi水族館 (光影沉浸水族)",
-    nameJa: "DMMかりゆし水族館",
-    duration: "停留 00時30分",
-    durationMinutes: 30,
-    category: "attraction",
-    categoryLabel: "沉浸科技",
-    icon: "🐠",
-    lat: 26.156325,
-    lng: 127.650706,
-    address: "沖縄県豊見城市字豊崎3-35 (iias商場內2F)",
-    mapCode: "232 543 400*25",
-    googleQuery: "DMM Kariyushi Aquarium Okinawa",
-    tags: ["光影水族", "玻璃步道", "近距離企鵝", "數位藝術"],
-        generation: {
-      "senior": {
-            "walkingLoad": "全室內平緩 (<800步)",
-            "walkingScore": "green",
-            "seatingRest": "水母光影展區與大型水槽前設有多處觀景座椅，可坐著靜心觀賞",
-            "foodHighlights": "館內附設海島咖啡吧，提供熱花茶與清爽香檸氣泡水",
-            "cultureShopping": "沉浸式琉球海洋生態，近距離觀察溫馴的熱帶魚與企鵝，節奏安詳療癒",
-            "keyTip": "展館精緻緊湊（全程約30-45分鐘），全館無上下階梯（皆有無障礙坡道/電梯），長輩走起來零負擔"
-      },
-      "young": {
-            "photoSpot": "腳下透明強化玻璃水槽懸空步道（俯視鯊魚魟魚）、夢幻變色水母柱、光影雨林",
-            "trendyFood": "水族館限定海洋藍冰淇淋、企鵝造型點心",
-            "shoppingNightlife": "觸摸池近距離摸海星海參、樹獺與大嘴鳥近距拍攝、數位互動APP集章",
-            "vibe": "光影科技美學、新世代沉浸藝術、IG美拍神館",
-            "keyTip": "腳下玻璃步道需脫鞋入內，手機拍照開啟超廣角俯拍，視覺張力極具未來感"
-      },
-      "harmony": {
-            "score": 9.8,
-            "advice": "場館小巧精美、動線流暢，長輩不會體力透支，年輕人拍出科技感美照，是跨世代滿意度最高景點之一！",
-            "splitMeetingPoint": "水族館出口紀念品旗艦店前休息區"
-      }
-},
-    desc: "緊鄰iias商場的新世代水族館，將尖端投影技術與海洋生態完美結合！步入腳下懸空透明玻璃的水槽步道、觀察自在悠游的魟魚與熱帶魚，還能近距離看到樹獺、大嘴鳥與企鵝！",
-    tips: "場館精緻緊湊、動線流暢，30至45分鐘即可完整體驗精彩展區與光影互動秀。"
+    },
+    desc: "逛完熱鬧的國際通與牧志公設市場後，驅車返回糸滿基地 Ocean Tree！將伴手禮放回房間、補充水分並休息片刻，消除步行疲勞，接著以最佳狀態前往距離僅約 7 分鐘車程的「糸滿漁民食堂」。",
+    tips: "稍微補充水分後，預留時間提早出門，好卡位漁民食堂晚餐第一輪座位。"
   },
   {
     id: "d2-6",
-    spotId: "spot-chura-sun-beach",
-    image: "images/spots/spot-chura-sun-beach.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Toyosaki_Chura-Sun_Beach_and_Toyosaki_Seaside_Park.JPG/960px-Toyosaki_Chura-Sun_Beach_and_Toyosaki_Seaside_Park.JPG",
-    imageCaption: "豐崎美麗SUN海灘（Chura Sun Beach）潔白沙灘與碧海",
-    day: 2,
-    date: "2026/12/13",
-    time: "16:05",
-    name: "美麗SUN海灘",
-    nameZh: "豐崎海濱公園 美麗SUN海灘",
-    nameJa: "豊崎美らSUNビーチ",
-    duration: "停留 00時30分",
-    durationMinutes: 30,
-    category: "attraction",
-    categoryLabel: "絕美海灘",
-    icon: "🏖️",
-    lat: 26.155855,
-    lng: 127.650777,
-    address: "沖縄県豊見城市字豊崎5-1",
-    mapCode: "232 542 328*33",
-    googleQuery: "Toyosaki Seaside Park Chura-SUN Beach",
-    tags: ["全長700米白沙", "看飛機起降", "日落散步", "南部第一灘"],
-        generation: {
-      "senior": {
-            "walkingLoad": "平坦防滑海濱步道 (<800步)",
-            "walkingScore": "green",
-            "seatingRest": "沿岸設有多座遮陽涼亭與木製長椅，坐在亭下遠眺碧海藍天非常愜意",
-            "foodHighlights": "自備保溫瓶熱茶，漫步海邊深呼吸南國清新海風",
-            "cultureShopping": "沖繩南部最大型整建海濱公園，視野極其寬廣，心情豁然開朗",
-            "keyTip": "就在iias商場正前方，車輛可停商場或公園；初冬海風略強，提醒長輩披上防風薄外套"
-      },
-      "young": {
-            "photoSpot": "700米純白細沙灘漫步背影、那霸機場降落客機低空掠過海天的大景攝影",
-            "trendyFood": "海灘咖啡小吧、香檸果汁、夕陽剪影特寫",
-            "shoppingNightlife": "寬闊海景無遮蔽，落日時分粉紫金黃晚霞色彩變幻極美",
-            "vibe": "放鬆純白沙灘、航空迷與攝影迷天堂",
-            "keyTip": "客機每隔5-10分鐘就有一架掠過頭頂降落，手機連拍即可捕捉飛機與海灘同框神作"
-      },
-      "harmony": {
-            "score": 9.6,
-            "advice": "行程時間約30-40分鐘，涼亭下長輩吹風看海聊天，年輕人沙灘走走拍飛機起降，悠閒自在。",
-            "splitMeetingPoint": "美麗SUN海灘中央管理棟前觀景涼亭"
-      }
-},
-    desc: "沖繩南部全長超過700公尺的白砂人工海灘，就在iias商場正前方！可踏著細白沙灘漫步，近距離欣賞那霸機場起降航班掠過碧藍海空的震撼視角，微風徐徐非常治癒。",
-    tips: "冬季海風較大，建議披上薄防風外套；傍晚落日時分天空會染上一層漸層粉紫金黃。"
-  },
-  {
-    id: "d2-7",
     spotId: "spot-itoman-gyomin",
     image: "images/spots/spot-itoman-gyomin.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Fried_Gurukun_at_Yumenoya.jpg/960px-Fried_Gurukun_at_Yumenoya.jpg",
     imageCaption: "沖繩南部經典酥炸雙帶烏尾鮗（グルクン唐揚げ）海鮮料理",
     day: 2,
     date: "2026/12/13",
-    time: "16:43",
+    time: "17:12",
     name: "糸滿漁民食堂",
     nameZh: "糸滿漁民食堂 (神級奶油香煎鮮魚)",
     nameJa: "糸満漁民食堂",
@@ -926,31 +830,79 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県糸満市西崎町4丁目22-7",
     mapCode: "232 484 797*30",
     googleQuery: "糸満漁民食堂 Itoman Gyomin Shokudo",
-    tags: ["鐵板奶油煎魚", "琉球石灰岩建築", "排隊神店", "鮮魚定食"],
-        generation: {
+    tags: ["蒜香奶油煎魚", "石牆木屋裝潢", "島嶼料理", "鮮魚定食"],
+    generation: {
       "senior": {
-            "walkingLoad": "平坦極短 (<200步)",
-            "walkingScore": "green",
-            "seatingRest": "室內日式榻榻米與木質桌椅，環境典雅安靜，排煙除味佳",
-            "foodHighlights": "招牌時令鮮魚定食：肉質細嫩清甜、附濃郁鮮魚味噌湯與3道開胃小菜，營養少油",
-            "cultureShopping": "琉球石灰岩傳統工藝堆砌外觀，極具文化底蘊與建築美感",
-            "keyTip": "鮮魚刺少肉嫩，極為適合長輩牙口；蒜香或海苔奶油可依長輩喜好選擇清淡海苔風味"
+        "walkingLoad": "平坦極短 (<200步)",
+        "walkingScore": "green",
+        "seatingRest": "室內日式榻榻米與木質桌椅，環境典雅安靜，排煙除味佳",
+        "foodHighlights": "招牌時令鮮魚定食：肉質細嫩清甜、附濃郁鮮魚味噌湯與3道開胃小菜，營養少油",
+        "cultureShopping": "石牆與木頭擺設的小木屋裝潢，蘊含琉球匠人傳統質感與溫度",
+        "keyTip": "鮮魚刺少肉嫩，極為適合長輩牙口；蒜香奶油煎魚亦可依口味搭配海苔或清爽風味"
       },
       "young": {
-            "photoSpot": "鐵板端上桌時滋滋作響的熱氣升騰、金黃酥脆鮮魚外皮、石灰岩建築網美打卡",
-            "trendyFood": "神級鐵板奶油香煎魚（魚のバター焼き），外皮酥脆香濃、魚肉多汁爆漿，排隊名店",
-            "shoppingNightlife": "品嚐沖繩在地小農調味料、泡盛調味魚湯、社群狂讚朝聖店",
-            "vibe": "排隊神級美食、職人手作溫暖氛圍",
-            "keyTip": "晚間經常大排長龍，建議17:00前抵達或由年輕人先下車登記候位，長輩在車內等候叫號"
+        "photoSpot": "石牆與木頭裝潢小木屋外觀、鐵板端上桌滋滋作響的奶油香煎鮮魚特寫",
+        "trendyFood": "神級蒜香奶油香煎魚（魚のバター焼き）與各式島嶼特色海味定食，排隊人氣名店",
+        "shoppingNightlife": "品嚐沖繩在地島嶼風味料理與特產調味料，吃飽 6 分鐘就能輕鬆回宿",
+        "vibe": "石牆木屋溫馨氛圍、排隊神級美食",
+        "keyTip": "17:12 抵達時間極佳，趁晚間尖峰前即刻登記入座，享受完美島嶼海味晚餐"
       },
       "harmony": {
-            "score": 9.7,
-            "advice": "熱騰騰現煎鮮魚定食老少咸宜，長輩吃得健康溫暖，年輕人嚐到極品奶油香氣，排隊登記分工更貼心。",
-            "splitMeetingPoint": "糸滿漁民食堂候位門廳"
+        "score": 9.8,
+        "advice": "離民宿超近的人氣餐廳！石牆木屋氣氛佳，熱騰騰鮮魚定食長輩與年輕人都吃得滿意又無負擔。",
+        "splitMeetingPoint": "糸滿漁民食堂候位門廳"
       }
-},
-    desc: "沖繩南部必吃第一名！由當地琉球石灰岩匠人堆砌的優雅外觀，鎮店之寶是鐵盤上滋滋作響的「奶油香煎時令魚（魚のバター焼き）」，可自選蒜味、海苔或辣味奶油，香濃無比，魚肉外酥內嫩汁水飽滿！",
-    tips: "名店經常大排長龍，提早於晚餐開始前抵達登記候位最保險；定食隨附新鮮魚湯與三道小菜極度超值。"
+    },
+    desc: "石牆與木頭擺設的小木屋裝潢餐廳，供應蒜香奶油煎魚等島嶼料理。沖繩南部必吃人氣第一名！鐵盤上滋滋作響的時令奶油香煎鮮魚外皮金黃酥脆、魚肉飽滿多汁，隨餐搭配溫熱鮮魚湯與三品小菜，暖胃又滿足！",
+    tips: "名店高人氣易客滿，17:12 提早開吃策略最聰明；門口備有專屬停車格，餐廳內提供蒜香、海苔等奶油風味可選。"
+  },
+  {
+    id: "d2-7",
+    spotId: "spot-ocean-tree",
+    image: "images/spots/spot-ocean-tree.jpg",
+    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
+    imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
+    day: 2,
+    date: "2026/12/13",
+    time: "18:17",
+    name: "Ocean Tree",
+    nameZh: "Ocean Tree (夜宿歸營)",
+    nameJa: "オーシャンツリー",
+    duration: "停留 01時00分",
+    durationMinutes: 60,
+    category: "hotel",
+    categoryLabel: "旅宿晚安",
+    icon: "🌙",
+    lat: 26.1360,
+    lng: 127.6780,
+    address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
+    mapCode: "🔒 密碼保護",
+    googleQuery: "沖縄県糸満市",
+    tags: ["早早回宿", "慢活夜晚", "準備Day 3"],
+    generation: {
+      "senior": {
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "品嚐白天在國際通或牧志市場買回來的黑糖點心與熱煎茶",
+        "cultureShopping": "晚間 18:17 即早早回到 Villa，享受真正悠閒的家族假期時光",
+        "keyTip": "早歸讓長輩有充裕時間泡澡、看電視、安心熟睡，體力維持在最佳狀態"
+      },
+      "young": {
+        "photoSpot": "國際通與海鮮美食一日戰果整理、客廳宵夜水果酒小酌",
+        "trendyFood": "好市多買的日本草莓、Orion 啤酒與國際通點心宵夜場",
+        "shoppingNightlife": "預習明天 Day 3 那霸波上宮拍照點、DFS 免稅清單與 EIBUN 必吃菜單",
+        "vibe": "渡假Villa風、超早下班、極致鬆弛感",
+        "keyTip": "備好明日前往 DFS 免稅店所需的「回程航班資訊與護照」以便辦理空港提貨"
+      },
+      "harmony": {
+        "score": 9.9,
+        "advice": "吃完漁民食堂只需 6 分鐘就回到民宿！擁有整個寬裕的夜晚在客廳聊天休息，完全不會有趕行程的壓力。",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
+      }
+    },
+    desc: "吃飽喝足後只需數分鐘車程便回到 Ocean Tree，今晚擁有特別寬裕的慢活時光！整理今日於國際通與牧志市場的收穫、泡杯茶配點心話家常，並準備好護照與機票資訊迎接明日的波上宮參拜與 DFS 免稅店。",
+    tips: "記得將明天前往 DFS 路面免稅店必備的「護照」與「回程航班電子機票」準備妥當。"
   },
 
   // DAY 3 (2026/12/14)
@@ -976,94 +928,46 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
-    tags: ["那霸精華日", "神社祈福", "市區免稅"],
-        generation: {
+    tags: ["那霸精華日", "波上宮祈福", "市區免稅", "瀨長島日落"],
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
+        "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
+        "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台晨光打卡",
+        "trendyFood": "準備前往排隊文青麵名店 EIBUN 與瀨長島甜點",
+        "shoppingNightlife": "出門前務必確認攜帶護照與電子機票，方便在 DFS 免稅店登記機場提貨",
+        "vibe": "渡假Villa風、私密自在、節奏充實",
+        "keyTip": "今天動線非常順暢：波上宮 ➔ DFS ➔ EIBUN ➔ Sports Depo ➔ 瀨長島夕陽 ➔ 美思佰樂超市"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，早晨大家從容出發展開那霸文化與購物之旅！",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "旅程第三天將全日造訪沖繩首府那霸市區！早晨悠閒享用早餐，準備走訪神社參拜、市區DFS免稅狂歡、國際通名物與瀨長島日落。",
-    tips: "那霸市區白天車流較多，留意導航路況並備妥零錢停車。"
+    },
+    desc: "旅程第三天將全日造訪那霸市區與豐見城西海岸！早晨悠閒享用早餐整裝出發，今天依序安排了海崖波上宮參拜、DFS路面免稅店採買、人氣文青沖繩麵 EIBUN、Sports Depo 運動裝備、瀨長島日落海濱與美思佰樂超市補貨。",
+    tips: "那霸市區白天車流較多，請留意導航路況；前往 DFS 購物請務必隨身攜帶護照與回程班機資料。"
   },
   {
     id: "d3-2",
-    spotId: "spot-gokoku-shrine",
-    image: "images/spots/spot-gokoku-shrine.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Okinawaken_Gokoku_Shrine_haiden.jpg/960px-Okinawaken_Gokoku_Shrine_haiden.jpg",
-    imageCaption: "奧武山公園・沖繩縣護國神社本殿與開闊參道實景",
-    day: 3,
-    date: "2026/12/14",
-    time: "09:22",
-    name: "沖繩縣護國神社",
-    nameZh: "沖繩縣護國神社",
-    nameJa: "沖縄県護国神社",
-    duration: "停留 00時30分",
-    durationMinutes: 30,
-    category: "attraction",
-    categoryLabel: "神社參拜",
-    icon: "⛩️",
-    lat: 26.203263,
-    lng: 127.675996,
-    address: "沖縄県那覇市奥武山町44",
-    mapCode: "33 126 127*41",
-    googleQuery: "沖繩縣護國神社 Okinawa Gokoku Shrine",
-    tags: ["奧武山公園", "莊嚴清幽", "求闔家平安"],
-        generation: {
-      "senior": {
-            "walkingLoad": "平緩林蔭參道 (<800步)",
-            "walkingScore": "green",
-            "seatingRest": "參道兩旁古木參天，林蔭遮陽，境內設有石椅可歇腳",
-            "foodHighlights": "自備熱茶，在清新綠意森林芬多精中晨行",
-            "cultureShopping": "祈求闔家平安、健康長壽、子孫行車平安御守，莊嚴清幽",
-            "keyTip": "坐落奧武山公園內，參道平坦無陡峭階梯，附設免費平面停車場，下車直通神社"
-      },
-      "young": {
-            "photoSpot": "巨大朱紅鳥居仰角構圖、日系傳統洗手舍（手水舍）淨手特寫、綠蔭石燈籠街道",
-            "trendyFood": "抽特色神籤（御神籤）、收藏精美刺繡御守",
-            "shoppingNightlife": "沉靜日系底片風格街拍，洗滌都市喧囂的心靈角落",
-            "vibe": "莊嚴祥和、日系傳統美學、晨間心靈沉澱",
-            "keyTip": "參拜禮儀為「二禮、二拍手、一禮」；紅色大鳥居前拍攝全家合照視野極佳"
-      },
-      "harmony": {
-            "score": 9.8,
-            "advice": "晨間空氣清新怡人，步調舒緩放鬆，長輩虔誠祈願求平安，年輕人拍攝日系大片，全家同沐神恩。",
-            "splitMeetingPoint": "護國神社本殿前方參道廣場"
-      }
-},
-    desc: "坐落於奧武山公園林蔭綠意中，是沖繩參拜祈願名所。巨大紅色鳥居與開闊參道帶來平靜祥和氛圍，祈求心願成就與旅程平平安安。",
-    tips: "公園內設有專屬免費停車場；神社境內古木參天，早晨散步空氣清新怡人。"
-  },
-  {
-    id: "d3-3",
     spotId: "spot-naminoue-shrine",
     image: "images/spots/spot-naminoue-shrine.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Naha_Naminoue_Beach_%26_Naminoue-gu_33.jpg/960px-Naha_Naminoue_Beach_%26_Naminoue-gu_33.jpg",
     imageCaption: "波上宮・佇立於珊瑚礁斷崖之上的琉球八社之首實景",
     day: 3,
     date: "2026/12/14",
-    time: "10:04",
+    time: "09:23",
     name: "波上宮",
     nameZh: "波上宮 (沖繩總鎮守・懸崖海景神社)",
     nameJa: "波上宮 (なみのうえぐう)",
-    duration: "停留 00時30分",
-    durationMinutes: 30,
+    duration: "停留 01時00分",
+    durationMinutes: 60,
     category: "attraction",
     categoryLabel: "琉球八社之首",
     icon: "⛩️",
@@ -1072,46 +976,46 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県那覇市若狭1丁目25-11",
     mapCode: "33 185 023*22",
     googleQuery: "波上宮 Naminoue Shrine Okinawa",
-    tags: ["琉球八社第一", "珊瑚崖海景", "小學生書包御守", "波之上海灘"],
-        generation: {
+    tags: ["建於1890年", "珊瑚崖海景", "小學生書包御守", "波之上海灘"],
+    generation: {
       "senior": {
-            "walkingLoad": "平緩小斜坡 (<800步)",
-            "walkingScore": "green",
-            "seatingRest": "境內設有遮蔭長椅，洗手間整潔；避開正門石階可走側邊平緩斜坡直達本殿",
-            "foodHighlights": "參拜後至波之上海灘旁茶亭小歇，吹海風品茶",
-            "cultureShopping": "琉球八社之首，沖繩總鎮守！最經典紀念品為精緻紅黑「小學生書包交通御守」，送孫兒首選",
-            "keyTip": "歷史悠久香火鼎盛，長輩祈求家族世代興旺；走側邊斜坡免爬階梯非常輕鬆"
+        "walkingLoad": "平緩小斜坡 (<800步)",
+        "walkingScore": "green",
+        "seatingRest": "境內設有遮蔭長椅，洗手間整潔；避開正門石階可走側邊平緩斜坡直達本殿",
+        "foodHighlights": "參拜後至波之上海灘旁茶亭小歇，吹海風品茶",
+        "cultureShopping": "琉球八社之首，沖繩總鎮守！最經典紀念品為精緻紅黑「小學生書包交通御守」，送孫兒首選",
+        "keyTip": "歷史悠久香火鼎盛，長輩祈求家族世代興旺；走側邊斜坡免爬階梯非常輕鬆"
       },
       "young": {
-            "photoSpot": "波之上臨海大橋回望「矗立在懸崖上的朱紅神社」明信片奇蹟視角、神社朱紅廊柱",
-            "trendyFood": "紅黑兩色超萌小書包御守打卡、祈求戀愛良緣御守",
-            "shoppingNightlife": "懸崖下波之上海灘踏浪、蔚藍大海與神社同框之攝影大景",
-            "vibe": "壯麗海崖神社、沖繩最具代表性地標",
-            "keyTip": "參拜後年輕人步行2分鐘至若狹海濱大橋上，能拍出神社懸空立於崖壁上的震撼全景"
+        "photoSpot": "波之上臨海大橋回望「矗立在懸崖上的朱紅神社」明信片奇蹟視角、神社朱紅廊柱",
+        "trendyFood": "紅黑兩色超萌小書包御守打卡、祈求戀愛良緣御守",
+        "shoppingNightlife": "懸崖下波之上海灘踏浪、蔚藍大海與神社同框之攝影大景",
+        "vibe": "壯麗海崖神社、沖繩最具代表性地標",
+        "keyTip": "停留 1 小時充裕拍照與求御守，可步行至若狹海濱大橋拍下懸崖神社全景大作"
       },
       "harmony": {
-            "score": 9.7,
-            "advice": "長輩由無障礙緩坡至殿前虔誠參拜求御守；年輕人可趁空檔至橋上抓拍懸崖全景照，30分鐘各得所願。",
-            "splitMeetingPoint": "波上宮本殿前右側御守販售處旁長椅"
+        "score": 9.7,
+        "advice": "長輩由無障礙緩坡至殿前虔誠參拜求御守；年輕人可至海濱大橋抓拍懸崖全景照，時間充裕不趕行程。",
+        "splitMeetingPoint": "波上宮本殿前右側御守販售處旁長椅"
       }
-},
-    desc: "佇立於珊瑚礁斷崖之上的琉球第一神社！朱紅色本殿襯著蔚藍晴空與浩瀚太平洋，氣勢非凡。最具代表性的紀念品是紅黑兩色的精緻小學生書包交通安全御守！",
-    tips: "參拜後可步行至一旁的波之上沙灘橋上，回望拍下矗立在斷崖上的神社經典明信片角度。"
+    },
+    desc: "這座神社建於 1890 年，是慶典的舉辦地點，可自懸崖上觀賞風景。佇立於珊瑚礁斷崖之上的琉球第一神社，朱紅色本殿襯著蔚藍晴空與浩瀚海景，氣勢非凡，最具代表性的紀念品是紅黑兩色的小學生書包交通安全御守！",
+    tips: "參拜後可步行至一旁的波之上沙灘與若狹海濱大橋上，回望拍下矗立在斷崖上的神社經典明信片角度。"
   },
   {
-    id: "d3-4",
+    id: "d3-3",
     spotId: "spot-dfs-okinawa",
     image: "images/spots/spot-dfs-okinawa.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/DFS_Galleria_Okinawa_20150316.JPG/960px-DFS_Galleria_Okinawa_20150316.JPG",
     imageCaption: "T 廣場 by DFS 沖繩那霸店・日本唯一路面免稅旗艦店",
     day: 3,
     date: "2026/12/14",
-    time: "10:51",
+    time: "10:40",
     name: "迪斐世 沖繩那霸店",
     nameZh: "T 廣場 by DFS 沖繩那霸店",
     nameJa: "Tギャラリア 沖縄 by DFS",
-    duration: "停留 03時00分",
-    durationMinutes: 180,
+    duration: "停留 02時00分",
+    durationMinutes: 120,
     category: "shopping",
     categoryLabel: "免稅精品",
     icon: "💎",
@@ -1120,145 +1024,41 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県那覇市おもろまち4-1",
     mapCode: "33 188 296*33",
     googleQuery: "T Galleria by DFS Okinawa",
-    tags: ["日本唯一路面免稅", "一線精品全齊", "香氛化妝品", "歌町站"],
-        generation: {
+    tags: ["手提包香水免稅", "日本唯一路面免稅", "一線精品全齊", "歌町站"],
+    generation: {
       "senior": {
-            "walkingLoad": "室內平坦 (1200~1800步)",
-            "walkingScore": "yellow",
-            "seatingRest": "全日本唯一境內路面免稅旗艦，各專櫃設有頂級皮質沙發與VIP休息區",
-            "foodHighlights": "2F美食廣場與精品咖啡座，提供精緻花草茶、養生果汁與點心",
-            "cultureShopping": "頂級專櫃保養品（SK-II、雅詩蘭黛、資生堂）、名牌絲巾、頂級手錶免稅大幅折讓",
-            "keyTip": "購買之免稅品直接於返台當天「那霸機場管制區」提貨，旅途中「完全不用手提重物」，對長輩極大減負！"
+        "walkingLoad": "室內平坦 (1000~1500步)",
+        "walkingScore": "yellow",
+        "seatingRest": "全日本唯一境內路面免稅旗艦，各專櫃設有頂級皮質沙發與VIP休息區",
+        "foodHighlights": "2F美食廣場與精品咖啡座，提供精緻花草茶、養生果汁與點心",
+        "cultureShopping": "頂級專櫃保養品（SK-II、雅詩蘭黛、資生堂）、手提包、香水免稅大幅折讓",
+        "keyTip": "購買之免稅品多數直接於返台當天「那霸機場管制區」提貨，旅途中「完全不用手提重物」，對長輩極大減負！"
       },
       "young": {
-            "photoSpot": "各大國際一線精品旗艦門面奢華造景、時尚都會街拍",
-            "trendyFood": "精品咖啡廳、限定甜品",
-            "shoppingNightlife": "Chanel、LV、Gucci、Celine、Dior一線精品齊聚，日圓匯率優勢+免稅超划算，彩妝香氛天堂",
-            "vibe": "奢華血拼、路面免稅挖寶、機場輕鬆提貨",
-            "keyTip": "記得備妥回程航班代碼與護照，結帳即發送提貨券，最後一天出境直接領取"
+        "photoSpot": "各大國際一線精品旗艦門面奢華造景、時尚都會街拍",
+        "trendyFood": "精品咖啡廳、限定甜品",
+        "shoppingNightlife": "手提包、香水、美妝保養與 Chanel、LV、Gucci、Dior 一線精品齊聚，免稅超划算",
+        "vibe": "奢華血拼、路面免稅挖寶、機場輕鬆提貨",
+        "keyTip": "記得備妥回程航班代碼與護照，結帳即發送提貨券，第 5 天出境直接領取"
       },
       "harmony": {
-            "score": 9.5,
-            "advice": "機場免稅提貨機制讓長輩逛得輕鬆優雅免提袋；館內咖啡沙發舒適，長輩坐沙發品咖啡，年輕人盡情血拼。",
-            "splitMeetingPoint": "DFS 2F 中央精品鐘錶區旁服務台沙發"
+        "score": 9.5,
+        "advice": "機場免稅提貨機制讓長輩逛得輕鬆優雅免提袋；館內咖啡沙發舒適，長輩坐沙發品咖啡，年輕人盡情選購手提包與香水。",
+        "splitMeetingPoint": "DFS 2F 中央精品鐘錶區旁服務台沙發"
       }
-},
-    desc: "全日本唯一的境內路面免稅店旗艦！匯聚Chanel、Louis Vuitton、Gucci、Cartier、Dior及全球各大頂級美妝保養品牌，免稅價極具吸引力，直接憑回程航班資訊於那霸機場管制區輕鬆提貨！",
+    },
+    desc: "販售手提包、香水等多款免稅商品的零售連鎖店，亦是全日本唯一的境內路面免稅旗艦店！匯聚各大國際一線精品、手提包、經典香水與頂級美妝保養品牌，憑回程航班資訊可於最後一天那霸機場管制區輕鬆提貨！",
     tips: "需出示回程航班機票資訊或預約確認信；館內提供大型室內免費停車場。"
   },
   {
-    id: "d3-5",
-    spotId: "spot-kokusai-dori",
-    image: "images/spots/spot-kokusai-dori.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kokusai-dori08s3s4440.jpg/960px-Kokusai-dori08s3s4440.jpg",
-    imageCaption: "那霸國際通商店街「奇蹟的一英哩」繁華街景",
-    day: 3,
-    date: "2026/12/14",
-    time: "14:03",
-    name: "那霸國際通商店街",
-    nameZh: "那霸國際通商店街 (途經抵達)",
-    nameJa: "那覇国際通り商店街",
-    duration: "停留 00時00分",
-    durationMinutes: 0,
-    category: "shopping",
-    categoryLabel: "繁華街區",
-    icon: "🚶",
-    lat: 26.2160,
-    lng: 127.6875,
-    address: "沖縄県那覇市牧志",
-    mapCode: "33 157 382*41",
-    googleQuery: "那覇国際通り商店街 Kokusai Dori",
-    tags: ["奇蹟的一英哩", "街區核心", "步行美食"],
-        generation: {
-      "senior": {
-            "walkingLoad": "街道漫步 (1500~2000步)",
-            "walkingScore": "yellow",
-            "seatingRest": "平和通與公設市場周邊有多處室內遮雨棚拱廊與茶座小店",
-            "foodHighlights": "御菓子御殿現烤紅芋塔、老字號純手工柴燒黑糖糕、清爽酸橘冰",
-            "cultureShopping": "琉球傳統漆器、風獅爺手作陶器、傳統民謠三線琴店、古法泡盛專賣",
-            "keyTip": "全長1.6公里，建議長輩漫步精華前半段或至壺屋陶瓷街漫遊，累了進特產店吹冷氣試吃"
-      },
-      "young": {
-            "photoSpot": "奇蹟的一英哩繁華街景、巨大風獅爺塑像、昭和懷舊巷弄、Blue Seal霓虹招牌",
-            "trendyFood": "Blue Seal紅芋海鹽冰淇淋、排隊沖繩飯糰（波上宮旁本店）、街頭居酒屋串燒",
-            "shoppingNightlife": "唐吉訶德24小時驚安殿堂、文青潮流選物店、搞怪沖繩限定T恤",
-            "vibe": "活力四射、霓虹熱鬧、步行探索核心",
-            "keyTip": "國際通兩側單行道多，建議將車輛停放在周邊大型付費停車場，純步行逛街最愜意"
-      },
-      "harmony": {
-            "score": 9.2,
-            "advice": "長輩重點逛伴手禮名產試吃與傳統工藝，年輕人衝潮店唐吉訶德，約定於平和通拱廊入口集合避開日曬。",
-            "splitMeetingPoint": "國際通與平和通商店街拱廊交界處"
-      }
-},
-    desc: "全長1.6公里的沖繩最繁華主幹道「奇蹟的一英哩」。集合了傳統工藝、風獅爺手作、紫薯塔名店與特色居酒屋，此站作為進入牧志公設市場巷弄美食的起點。",
-    tips: "國際通兩側皆為單行道或易塞車路段，建議將車輛停在周邊收費停車場（如平和通或壺屋周邊）步行進入。"
-  },
-  {
-    id: "d3-6",
-    alternativeGroupId: "d3-lunch-choice",
-    alternativeRole: "planA",
-    alternativeBadge: "方案 A · 經典庶民老店",
-    alternativeGroupTitle: "Day 3 午餐二選一 · 備選推薦方案",
-    spotId: "spot-inaka-soba",
-    image: "images/spots/spot-inaka-soba.jpg",
-    imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Soki_soba_in_Naha.jpg/960px-Soki_soba_in_Naha.jpg",
-    imageCaption: "濃郁柴魚高湯與軟嫩豬軟骨・道地沖繩軟骨麵（ソーキそば）",
-    day: 3,
-    date: "2026/12/14",
-    time: "14:10",
-    name: "소키소바(Inaka Kosetsuichiba Minami-ten)",
-    nameZh: "田舍 沖繩麵 (公設市場南店)",
-    nameJa: "ソーキそば 田舎 公設市場南店",
-    duration: "停留 00時00分",
-    durationMinutes: 0,
-    category: "food",
-    categoryLabel: "庶民傳奇",
-    icon: "🍜",
-    lat: 26.2142,
-    lng: 127.6882,
-    address: "沖縄県那覇市松尾2丁目10-20",
-    mapCode: "33 157 235*11",
-    googleQuery: "ソーキそば 田舎 公設市場南店",
-    tags: ["400円銅板美食", "軟骨入口即化", "巷弄隱藏版", "傳統老味"],
-        generation: {
-      "senior": {
-            "walkingLoad": "平坦短街 (<400步)",
-            "walkingScore": "green",
-            "seatingRest": "室內傳統木桌凳，座位緊湊溫馨，出餐極快免久等",
-            "foodHighlights": "招牌軟骨肉麵僅400円！深褐色豬軟骨燉煮至晶瑩黏糯、入口即化，極易咀嚼，柴魚高湯清甜甘醇",
-            "cultureShopping": "體驗老那霸公設市場窄巷內數十年不變的人情味與庶民老滋味",
-            "keyTip": "牙口不好的長輩也能毫無負擔享受的極致軟嫩軟骨肉，湯頭清甜少油，暖心又暖胃"
-      },
-      "young": {
-            "photoSpot": "400円超狂銅板價招牌、鋪滿晶亮軟骨肉的超值沖繩麵、昭和懷舊窄巷店門",
-            "trendyFood": "那霸傳奇銅板美食對照組、甘甜柴魚豚骨高湯、桌上特製泡盛辣椒（高麗胡椒）微辣過癮",
-            "shoppingNightlife": "巷弄尋寶老店朝聖、與新潮EIBUN形成強烈風格對比",
-            "vibe": "復古昭和感、極致CP值、老饕私藏小吃",
-            "keyTip": "只收日幣現金；翻桌率極快，15分鐘即可完食，可做為雙麵試吃探險的上半場"
-      },
-      "harmony": {
-            "score": 9.4,
-            "advice": "極平價美味小品，軟嫩軟骨深受長輩讚許；若同行年輕人想吃文青EIBUN，兩店相距僅步行4分鐘，極易協調！",
-            "splitMeetingPoint": "田舍沖繩麵店門前巷口"
-      }
-},
-    desc: "隱身於第一牧志公設市場周邊窄巷的超平價傳奇沖繩麵！一碗招牌軟骨肉麵只要400-500日圓，深褐色的豬軟骨燉煮至晶瑩剔透、軟爛如布丁入口即化，濃郁柴魚豚骨高湯超銷魂！",
-    tips: "店內座位精緻、只收現金；若客滿可作為雙麵比拼的對照組，立即步行4分鐘前往文青名店EIBUN。"
-  },
-  {
-    id: "d3-7",
-    alternativeGroupId: "d3-lunch-choice",
-    alternativeRole: "planB",
-    alternativeBadge: "方案 B · 新世代排隊文青 (備選推薦)",
-    alternativeGroupTitle: "Day 3 午餐二選一 · 備選推薦方案",
+    id: "d3-4",
     spotId: "spot-eibun-soba",
     image: "images/spots/spot-eibun-soba.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Okinawa_soba_in_Yamabare_2.jpg/960px-Okinawa_soba_in_Yamabare_2.jpg",
     imageCaption: "鋪滿炙燒三層肉與特製高湯的沖繩麵名物實景",
     day: 3,
     date: "2026/12/14",
-    time: "14:14",
+    time: "12:50",
     name: "沖繩麵 EIBUN",
     nameZh: "沖繩麵 EIBUN (新世代文青話題名店)",
     nameJa: "OKINAWA SOBA EIBUN",
@@ -1272,41 +1072,41 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県那覇市壺屋1丁目5-14",
     mapCode: "33 158 135*00",
     googleQuery: "OKINAWA SOBA EIBUN 那覇",
-    tags: ["法式技藝跨界", "炙燒三層肉", "特選特製麵條", "沖繩第一話題"],
-        generation: {
+    tags: ["溫馨蕎麥湯麵", "肉類主食各式配料", "法式技藝跨界", "沖繩第一話題"],
+    generation: {
       "senior": {
-            "walkingLoad": "平緩短路 (<400步)",
-            "walkingScore": "green",
-            "seatingRest": "文青木質裝潢、室內冷氣舒適；門口採用平板線上抽號，免曬太陽罰站",
-            "foodHighlights": "昆布柴魚慢火高湯清澄回甘、低鈉少負擔，炙燒肉塊酥軟芳香，提供香檬與柚子胡椒增添清爽",
-            "cultureShopping": "鄰近壺屋通陶瓷街，等候期間可帶長輩至兩旁平緩散步賞陶瓷藝品",
-            "keyTip": "平板抽號後有手機簡訊通知，長輩可在隔壁冷氣陶藝店吹冷氣看瓷器，完全不用久站排隊"
+        "walkingLoad": "平緩短路 (<400步)",
+        "walkingScore": "green",
+        "seatingRest": "文青木質裝潢、室內冷氣舒適；門口採用平板線上抽號，免曬太陽罰站",
+        "foodHighlights": "昆布柴魚慢火高湯清澄回甘、蕎麥湯麵搭配軟嫩炙燒肉塊與各式配料，清香不油膩",
+        "cultureShopping": "鄰近壺屋通陶瓷街，等候期間可帶長輩至兩旁平緩散步賞陶瓷藝品",
+        "keyTip": "平板抽號後有手機簡訊通知，長輩可在隔壁冷氣陶藝店吹冷氣看瓷器，完全不用久站排隊"
       },
       "young": {
-            "photoSpot": "當今那霸第一網紅文青麵！法式擺盤特選BUNSOBA、厚切炙燒肉塊特寫、木質現代裝潢",
-            "trendyFood": "法餐主廚跨界研發！特製風味辣油、芥末生拌麵、招牌多重肉品組合、香檸冷麵",
-            "shoppingNightlife": "沖繩當前話題度冠軍、排隊名店打卡炫耀、壺屋文青潮店",
-            "vibe": "文青美學、料理跨界創新、潮流美食天花板",
-            "keyTip": "抵達立即至門口平板登記人數與手機號，留意號碼跳轉，通常需等候30-60分鐘，可順遊壺屋街"
+        "photoSpot": "當今那霸第一網紅文青麵！特選 BUN SOBA 豐富肉類主食與配料擺盤、木質店門打卡",
+        "trendyFood": "專賣精緻蕎麥湯麵，自由搭配炙燒三層肉、豬軟骨、炸牛蒡與多款風味辣油、香檬佐料",
+        "shoppingNightlife": "沖繩當前話題度冠軍、排隊名店打卡炫耀、壺屋文青潮店周邊順遊",
+        "vibe": "溫馨休閒文青、料理跨界創新、潮流美食天花板",
+        "keyTip": "抵達立即至門口平板登記人數，預留 2 小時包含候位與順遊壺屋陶瓷通時間剛剛好"
       },
       "harmony": {
-            "score": 9.6,
-            "advice": "年輕人取號排隊，長輩於隔壁壺屋陶藝老街悠然漫步賞瓷器；顛覆傳統的清爽湯頭長輩也讚不絕口！",
-            "splitMeetingPoint": "EIBUN店門口木質等候長凳"
+        "score": 9.6,
+        "advice": "年輕人取號候位，長輩於隔壁壺屋陶藝老街悠然漫步賞瓷器；清爽高湯搭配豐盛肉類配料老少咸宜！",
+        "splitMeetingPoint": "EIBUN 店門口木質等候長凳"
       }
-},
-    desc: "顛覆傳統沖繩麵的當代排隊第一天王！由曾於法國料理修業的主廚打造，柴魚昆布慢火高湯清冽甘甜，招牌特選BUNSOBA盛滿了厚切炙燒三層肉、特選軟骨與嫩煎肉塊，更有多款風味辣油與柚子胡椒自由調配！",
-    tips: "可使用門口平板登記排隊號碼，等候期間可順遊兩旁的壺屋陶瓷通漫步。"
+    },
+    desc: "溫馨的休閒餐廳，專賣蕎麥湯麵，搭配肉類主食和各式配料。顛覆傳統沖繩麵的當代排隊名店！柴魚昆布慢火高湯清冽甘甜，招牌特選麵款盛滿炙燒三層肉、豬軟骨與特色配菜，還可依個人喜好調配風味辣油與沖繩香檬！",
+    tips: "可使用門口平板登記排隊候位號碼；周邊緊鄰壺屋陶瓷通，候位時可先在巷弄陶瓷小店逛逛。"
   },
   {
-    id: "d3-8",
+    id: "d3-5",
     spotId: "spot-sports-depo",
     image: "images/spots/spot-sports-depo.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Sports_Depo_Barajima_20260607.jpg/960px-Sports_Depo_Barajima_20260607.jpg",
     imageCaption: "Sports Depo 大型運動戶外用品專賣店外觀實景",
     day: 3,
     date: "2026/12/14",
-    time: "16:27",
+    time: "15:03",
     name: "Sports Depo Ameku",
     nameZh: "Sports Depo 天久店 (超大運動用品專賣)",
     nameJa: "スポーツデポ 天久店",
@@ -1321,40 +1121,40 @@ const SCHEDULE_ITEMS = [
     mapCode: "33 218 074*74",
     googleQuery: "Sports Depo Ameku Naha",
     tags: ["露營登山", "球鞋服飾", "Coleman特賣", "免稅退稅"],
-        generation: {
+    generation: {
       "senior": {
-            "walkingLoad": "平緩大賣場 (<1200步)",
-            "walkingScore": "green",
-            "seatingRest": "試鞋區設有大量軟皮試穿長凳，隨時可坐下休息；走道寬平防滑",
-            "foodHighlights": "商場周邊附設平價美食小吃與飲料機",
-            "cultureShopping": "挑選極致減震超輕量健走鞋（Skechers、Hoka、Asics）、長輩防風排汗薄夾克，免稅超值",
-            "keyTip": "全館平面單層，挑雙好走的日本健走鞋，接下來幾天行程腳步輕盈無負擔"
+        "walkingLoad": "平緩大賣場 (<1200步)",
+        "walkingScore": "green",
+        "seatingRest": "試鞋區設有大量軟皮試穿長凳，隨時可坐下休息；走道寬平防滑",
+        "foodHighlights": "商場周邊附設平價美食小吃與飲料機",
+        "cultureShopping": "挑選極致減震超輕量健走鞋（Skechers、Hoka、Asics）、長輩防風排汗薄夾克，免稅超值",
+        "keyTip": "全館平面單層，挑雙好走的日本健走鞋，接下來行程腳步輕盈無負擔"
       },
       "young": {
-            "photoSpot": "超大規模露營帳篷展示區、日線限定球鞋展示牆",
-            "trendyFood": "商場周邊美食",
-            "shoppingNightlife": "The North Face紫標與日線山系服飾、Coleman戶外露營裝備免稅大特賣、限量球鞋",
-            "vibe": "山系Outdoor潮流、裝備控天堂、超大運動賣場",
-            "keyTip": "免稅手續於專屬免稅收銀台統一辦理，戶外露營用品價格約為台灣專櫃6-7折"
+        "photoSpot": "超大規模露營帳篷展示區、日線限定球鞋展示牆",
+        "trendyFood": "商場周邊美食與咖啡",
+        "shoppingNightlife": "The North Face 紫標與日線山系服飾、Coleman 戶外露營裝備免稅特賣、限量球鞋",
+        "vibe": "山系Outdoor潮流、裝備控天堂、超大運動賣場",
+        "keyTip": "免稅手續於專屬免稅收銀台統一辦理，戶外露營用品價格約為台灣專櫃 6-7 折"
       },
       "harmony": {
-            "score": 9.5,
-            "advice": "長輩在舒適鞋區試穿好走慢跑鞋，年輕人探索潮流露營裝備，全家在同一商場各取所需，附免費大型停車場。",
-            "splitMeetingPoint": "Sports Depo 入口服務台旁休息椅"
+        "score": 9.5,
+        "advice": "長輩在舒適鞋區試穿好走慢跑鞋，年輕人探索潮流露營裝備，全家在同一商場各取所需，附免費大型停車場。",
+        "splitMeetingPoint": "Sports Depo 入口服務台旁休息椅"
       }
-},
-    desc: "那霸市區最大規模運動與戶外裝備量販店！齊聚The North Face、Nike、Adidas、Under Armour、Coleman露營裝備等，折扣幅度大且提供免稅服務，運動迷尋寶必逛！",
-    tips: "同商場周邊還有Uniqlo與Best電器，附有超寬敞免費停車場。"
+    },
+    desc: "那霸市區最大規模運動與戶外裝備量販店！齊聚 The North Face、Nike、Adidas、Under Armour、Coleman 露營裝備與各大品牌運動健走鞋，折扣幅度大且提供免稅服務，運動迷尋寶必逛！",
+    tips: "同商場天久樂市周邊還有 Uniqlo、無印良品與生活賣場，附有超寬敞免費停車場。"
   },
   {
-    id: "d3-9",
+    id: "d3-6",
     spotId: "spot-senagajima",
     image: "images/spots/spot-senagajima.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Ryukyu_Onsen_Senagajima_Hotel_02.JPG/960px-Ryukyu_Onsen_Senagajima_Hotel_02.JPG",
     imageCaption: "瀨長島琉球溫泉飯店與蔚藍海岸風光實景",
     day: 3,
     date: "2026/12/14",
-    time: "17:54",
+    time: "16:30",
     name: "瀨長島",
     nameZh: "瀨長島 Umikaji Terrace (沖繩小希臘)",
     nameJa: "瀬長島ウミカジテラス",
@@ -1368,89 +1168,89 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県豊見城市字瀬長174-6",
     mapCode: "33 002 602*06",
     googleQuery: "瀨長島 Umikaji Terrace",
-    tags: ["小希臘純白建築", "飛機近距越頂", "海景夕陽", "幸福鬆餅"],
-        generation: {
+    tags: ["小希臘純白建築", "露台餐廳水果甜點", "飛機近距越頂", "海景夕陽"],
+    generation: {
       "senior": {
-            "walkingLoad": "階梯步道有平緩坡道替代 (800~1200步)",
-            "walkingScore": "yellow",
-            "seatingRest": "地中海純白階梯各層均設有海景露天遮陽陽傘座，底層步道平坦",
-            "foodHighlights": "熱檸檬花草茶、清涼香檸果汁、軟嫩舒芙蕾鬆餅、現烤海鮮串",
-            "cultureShopping": "欣賞夕陽染紅東海海平線，海浪輕拍岸邊，感受極致悠閒度假氛圍",
-            "keyTip": "階梯旁設有無障礙坡道可繞行；若長輩不想爬階梯，坐在最下層海景第一排露天座位視野最開闊"
+        "walkingLoad": "階梯步道有平緩坡道替代 (800~1200步)",
+        "walkingScore": "yellow",
+        "seatingRest": "地中海純白階梯各層均設有海景露天陽傘座位，底層步道平坦開闊",
+        "foodHighlights": "露台餐廳熱花草茶、清涼當地鮮果汁、現烤甜點與舒芙蕾鬆餅",
+        "cultureShopping": "景緻遼闊的海濱地帶，夕陽灑落海面並伴隨飛機降落奇景，極致悠閒放鬆",
+        "keyTip": "階梯旁設有無障礙坡道可繞行；若長輩不想爬階梯，坐在最下層海景第一排露天座位視野最開闊"
       },
       "young": {
-            "photoSpot": "沖繩小希臘純白建築階梯大片、落日時分飛機低空掠頂的震撼特寫、夕陽金黃海面剪影",
-            "trendyFood": "全沖繩最火排隊名店「幸福鬆餅（幸せのパンケーキ）」舒芙蕾、水果聖代、海景精釀啤酒",
-            "shoppingNightlife": "海濱文創露天小店、特色飾品手作、黃昏海景微醺Bar",
-            "vibe": "小希臘地中海風、浪漫日落、航空客機絕景",
-            "keyTip": "日落前1小時抵達為黃金時刻；幸福鬆餅需提早現場登記，戶外座位拍照最美"
+        "photoSpot": "沖繩小希臘純白階梯建築、16:30–17:30 夕陽黃金時刻飛機低空掠頂特寫",
+        "trendyFood": "人氣露台名店「幸福鬆餅（幸せのパンケーキ）」、當地水果冰淇淋聖代與精釀飲品",
+        "shoppingNightlife": "海濱文創露天小店、當地水果與特色甜點商店、黃昏海景微醺時光",
+        "vibe": "小希臘地中海風、浪漫夕陽景觀、航空客機絕景",
+        "keyTip": "16:30 抵達剛好銜接 12 月中旬日落黃昏（約 17:35-17:45），天色從蔚藍轉成粉橘金黃最迷人"
       },
       "harmony": {
-            "score": 9.7,
-            "advice": "日落絕景人人愛！年輕人先去登記幸福鬆餅，長輩在海邊露天陽傘長椅喝茶看夕陽與飛機，共享南國暮色。",
-            "splitMeetingPoint": "Umikaji Terrace 47號店舖旁觀景平台"
+        "score": 9.8,
+        "advice": "趕在夕陽前 16:30 抵達！長輩在露台餐廳坐看海景與飛機起降，年輕人點當地水果甜點與鬆餅拍照，共享暮色絕景。",
+        "splitMeetingPoint": "Umikaji Terrace 下層觀海木平台休息椅"
       }
-},
-    desc: "依傍海島斜坡建起的一整排純白地中海風格階梯建築！傍晚時分金黃夕陽灑滿海面，客機以極近距離自頭頂掠過降落機場，震撼又夢幻。人氣名店「幸福鬆餅」亦座落於此！",
-    tips: "落日時分是全日最美時刻；島上停車位熱門，建議順著道路指示停於防波堤公共免費停車區。"
+    },
+    desc: "景緻遼闊的海濱地帶，有露台餐廳，以及販售當地水果和甜點的商店。依傍海島斜坡建起的一整排純白地中海建築「沖繩小希臘」，16:30 抵達正好欣賞金色夕陽與那霸機場起降客機低空掠過海面的夢幻奇景！",
+    tips: "日落前後海風較強，記得為長輩備上防風外套；島上停車位熱門，建議停於防波堤旁公共免費停車區。"
   },
   {
-    id: "d3-10",
+    id: "d3-7",
     spotId: "spot-maxvalu",
     image: "images/spots/spot-maxvalu.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E6%B2%96%E7%B9%A9_Okinawa_%E6%9D%BE%E5%B1%B1%E9%80%9A_Matsuyama_outdoor_carpark_n_AEON_MaxValu_Store_February_2026_N13P_02.jpg/960px-JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E6%B2%96%E7%B9%A9_Okinawa_%E6%9D%BE%E5%B1%B1%E9%80%9A_Matsuyama_outdoor_carpark_n_AEON_MaxValu_Store_February_2026_N13P_02.jpg",
     imageCaption: "AEON MaxValu 24小時大型超市與平面停車場實景",
     day: 3,
     date: "2026/12/14",
-    time: "19:01",
+    time: "17:37",
     name: "美思佰樂 豐見城店",
     nameZh: "MaxValu 豐見城店 (24小時大型超市)",
     nameJa: "マックスバリュ 豊見城店",
-    duration: "停留 01時00分",
-    durationMinutes: 60,
+    duration: "停留 02時00分",
+    durationMinutes: 120,
     category: "shopping",
-    categoryLabel: "深夜超市",
+    categoryLabel: "大型生鮮超市",
     icon: "🛒",
     lat: 26.1668,
     lng: 127.6710,
     address: "沖縄県豊見城市字田頭155-1",
     mapCode: "33 034 656*33",
     googleQuery: "MaxValu Tomigusuku 豊見城",
-    tags: ["24小時不打烊", "AEON旗下", "水果伴手禮", "熟食特價"],
-        generation: {
+    tags: ["24小時不打烊", "AEON旗下", "水果伴手禮", "生鮮熟食補給"],
+    generation: {
       "senior": {
-            "walkingLoad": "平緩小超市 (<600步)",
-            "walkingScore": "green",
-            "seatingRest": "入口設有休息座椅，推車順手平整",
-            "foodHighlights": "新鮮日本產蜜柑、草莓、低糖高鈣鮮乳、無糖綠茶、長輩睡前安神養生飲品",
-            "cultureShopping": "日本在地永旺集團連鎖生活超市，價格透明平民化，體驗在地生活節奏",
-            "keyTip": "24小時不打烊，回民宿前順路補給，買好隔天早餐水果，省去清晨找早餐的不便"
+        "walkingLoad": "平緩商場超市 (<800步)",
+        "walkingScore": "green",
+        "seatingRest": "入口與周邊商場設有休息座椅，推車順手平整，附設藥妝與百圓店可同區逛逛",
+        "foodHighlights": "新鮮日本產蜜柑、草莓、熱熟食、低糖高鈣鮮乳、無糖綠茶與隔日早餐食材",
+        "cultureShopping": "日本在地永旺集團生活超市，價格透明平民化，輕鬆備妥晚餐、隔夜點心與禮盒",
+        "keyTip": "時間充裕且順路回民宿！若無另外外食計劃，可直接在此挑選生鮮熟食、壽司便當或周邊餐點帶回 Villa"
       },
       "young": {
-            "photoSpot": "晚間熟食特價貼紙專區、琳瑯滿目的沖繩限定泡麵零食牆",
-            "trendyFood": "晚間半價熟食炸物（炸雞、可樂餅、日式炒麵）、限定泡盛Chu-hi調酒、限定甜點",
-            "shoppingNightlife": "宵夜狂歡補給站、整箱伴手禮小點心批發價",
-            "vibe": "在地生活超市、深夜尋寶特價熟食",
-            "keyTip": "晚間19:00後生鮮熟食區貼滿20%~50%特價標籤，便宜又美味"
+        "photoSpot": "晚間熟食折扣專區、琳瑯滿目的沖繩限定泡麵、調味料與零食牆",
+        "trendyFood": "熟食炸物、現捏壽司、限定泡盛 Chu-hi 調酒、季節限定日本布丁甜點",
+        "shoppingNightlife": "生活雜貨、伴手禮小包零食與飲品一站補齊，性價比極高",
+        "vibe": "在地生活超市、傍晚熟食尋寶樂趣",
+        "keyTip": "傍晚 18:00 後生鮮熟食櫃常陸續出現優惠貼紙；距離 Ocean Tree 僅約 10 分鐘車程"
       },
       "harmony": {
-            "score": 9.6,
-            "advice": "回海之樹民宿前的5分鐘快速補給，長輩挑水果牛奶，年輕人挑宵夜炸雞啤酒，15分鐘滿載而歸。",
-            "splitMeetingPoint": "超市收銀台旁服務區"
+        "score": 9.6,
+        "advice": "距離民宿超近的綜合補給站，大家不慌不忙挑選晚餐熟食、水果與隔日早餐，19:50 從容返宿。",
+        "splitMeetingPoint": "超市收銀台旁服務區"
       }
-},
-    desc: "永旺AEON集團旗下24小時不打烊的生活超市！回民宿前的補給好幫手，採購新鮮當季草莓/蜜柑、日本鮮乳、泡盛、各款限定泡麵與宵夜熟食，晚間常有特價貼紙優惠！",
-    tips: "買好隔天早晨的水果與飲料，免去清晨出門買早餐的匆忙。"
+    },
+    desc: "永旺 AEON 集團旗下 24 小時不打烊的大型生活超市！安排整整 2 小時從容採買當季日本草莓與蜜柑、鮮乳、泡盛、沖繩限定泡麵、百圓日雜及豐盛晚餐熟食或零食，距離民宿車程僅約十餘分鐘。",
+    tips: "周邊為複合式生活商場，附大型免費平面停車場，可直接將採購品推至車邊裝箱。"
   },
   {
-    id: "d3-11",
+    id: "d3-8",
     spotId: "spot-ocean-tree",
     image: "images/spots/spot-ocean-tree.jpg",
     imageFallback: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg/960px-Southern_Beach_Hotel_%5E_Resort_-_panoramio.jpg",
     imageCaption: "沖繩南部糸滿海岸線與海濱渡假區蔚藍海景實景",
     day: 3,
     date: "2026/12/14",
-    time: "20:14",
+    time: "19:50",
     name: "Ocean Tree",
     nameZh: "Ocean Tree (夜宿歸營)",
     nameJa: "オーシャンツリー",
@@ -1464,31 +1264,31 @@ const SCHEDULE_ITEMS = [
     address: "沖縄県糸満市（詳細地址已加密，點擊輸入密碼解鎖）",
     mapCode: "🔒 密碼保護",
     googleQuery: "沖縄県糸満市",
-    tags: ["那霸戰利品", "微醺海風", "充飽電力"],
-        generation: {
+    tags: ["那霸戰利品", "微醺海風", "迎接Day 4"],
+    generation: {
       "senior": {
-            "walkingLoad": "輕鬆無負擔",
-            "walkingScore": "green",
-            "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
-            "foodHighlights": "具備完整廚房設備，可燒煮熱水、沖泡日式煎茶或清淡熱湯",
-            "cultureShopping": "清晨推開窗欣賞晨曦海景、遠離都市喧囂，身心完全放鬆",
-            "keyTip": "門口專屬停車位直通玄關免搬運行李爬坡，早起長輩可在陽台享受海風晨運"
+        "walkingLoad": "輕鬆無負擔",
+        "walkingScore": "green",
+        "seatingRest": "海景客廳軟墊沙發、戶外觀海休閒椅、獨立安靜長輩主臥",
+        "foodHighlights": "具備完整廚房設備，可享用剛採買的新鮮日本水果與熱茶",
+        "cultureShopping": "晚間 19:50 返回住宿，整理今日在波上宮求得的平安御守",
+        "keyTip": "早些休息儲備體力，明天 Day 4 將前往達磨寺、敘敘苑燒肉與超大型 PARCO CITY 商場！"
       },
       "young": {
-            "photoSpot": "南國蔚藍海景落地窗大片陽光美照、溫馨客廳自拍、陽台黃昏打卡",
-            "trendyFood": "好市多派對美食開箱、宵夜Orion生啤酒微醺時光",
-            "shoppingNightlife": "寬敞客廳適合夜晚開箱戰利品、投影機看電影或分享當日美照",
-            "vibe": "渡假Villa風、私密自在、極致放鬆",
-            "keyTip": "衛浴分離設備極佳，多人梳洗化妝不排隊；客廳音響連線撥放海島Chill音樂"
+        "photoSpot": "波上宮御守開箱、瀨長島夕陽美照 AirDrop 分享與備份",
+        "trendyFood": "美思佰樂買回來的宵夜熟食與 Orion 啤酒小酌",
+        "shoppingNightlife": "收好 DFS 機場提貨單據與護照，整理 Sports Depo 免稅戰利品",
+        "vibe": "渡假Villa風、私密自在、晚間充飽電力",
+        "keyTip": "行動電源與相機記得充電，明天 PARCO CITY 停留 5 小時將是逛街重頭戲"
       },
       "harmony": {
-            "score": 9.9,
-            "advice": "作為每日出發歸營基地，獨立臥室讓長輩早睡不被干擾，客廳空間讓年輕人自在暢聊，世代共融滿分！",
-            "splitMeetingPoint": "Ocean Tree 海景大客廳"
+        "score": 9.9,
+        "advice": "作為每日出發歸營基地，19:50 準時回到 Ocean Tree，在海風與點心陪伴下養足明日血拼與大啖和牛的電力！",
+        "splitMeetingPoint": "Ocean Tree 海景大客廳"
       }
-},
-    desc: "帶著DFS免稅店提貨單與超市戰利品滿載而歸。在客廳享受沖繩微醺夜晚，迎接明天第四天的超狂PARCO CITY購物與敘敘苑頂級燒肉！",
-    tips: "檢查隨身相機與行動電源充電狀態；整理這兩天累積的發票退稅單據。"
+    },
+    desc: "帶著 DFS 免稅店提貨單、Sports Depo 運動裝備與美思佰樂超市戰利品滿載而歸！在客廳分享波上宮與瀨長島夕陽美照，並備妥體力迎接明天第四天的達磨寺、敘敘苑頂級海景燒肉與 PARCO CITY 狂逛 5 小時！",
+    tips: "整理並妥善收好 DFS 機場提貨券；檢查相機與手機電量，明日著最舒適好走的鞋履出門。"
   },
 
   // DAY 4 (2026/12/15)
@@ -1633,8 +1433,8 @@ const SCHEDULE_ITEMS = [
             "splitMeetingPoint": "7-Eleven 門口停車場"
       }
 },
-    desc: "融入首里琉球城下町古樸風貌的7-Eleven，自駕途中短暫休息，買杯招牌冰咖啡、特色茶飲或限定小點心，準備前往浦添西海岸。",
-    tips: "利用門市洗手間與ATM，車程約20分鐘直達浦添西海岸PARCO CITY。"
+    desc: "融入首里琉球城下町古樸風貌的7-Eleven，自駕途中短暫休息，買杯人氣鮮奶茶、招牌冰咖啡或限定小點心，準備前往浦添西海岸。",
+    tips: "筆記推薦：購買鮮奶茶！亦可順道使用門市洗手間與ATM，車程約20分鐘直達浦添西海岸PARCO CITY。"
   },
   {
     id: "d4-4",
@@ -2257,7 +2057,7 @@ const TRAVEL_TIPS = {
     clothing: "早晚海風大，白天天氣晴朗舒適。推薦「洋蔥式穿法」：短袖或薄長袖內搭，外加一件輕便防風外套，兼顧室內商場暖氣與海邊海風。",
     highlights: [
       "12月是沖繩乾季，降雨天數遠少於夏季颱風季，是自駕旅遊的好時節。",
-      "海風吹拂時體感溫度會稍低3-4度，尤其在美國村海濱、美麗SUN海灘及瀨長島務必穿防風外套。",
+      "海風吹拂時體感溫度會稍低3-4度，尤其在美國村海濱、波上宮海崖及瀨長島務必穿防風外套。",
       "冬季海水偏涼不建議下水游泳，但沙灘漫步與看飛機視野極佳。"
     ]
   },
@@ -2273,7 +2073,7 @@ const TRAVEL_TIPS = {
     ]
   },
   foodBucketList: [
-    { name: "沖繩麵 (ソーキそば)", desc: "傳統甘甜柴魚高湯與入口即化豬軟骨，田舍與EIBUN雙派系必吃", icon: "🍲" },
+    { name: "沖繩麵 EIBUN", desc: "溫馨休閒的當代文青排隊名店，昆布柴魚甘醇高湯搭配炙燒三層肉與各式特色配料", icon: "🍲" },
     { name: "現剖生魚片與焗烤龍蝦", desc: "糸滿魚市場一盒300-500円銅板價，爽吃甜蝦、海膽與現開生蠔", icon: "🍣" },
     { name: "敘敘苑海景午間燒肉", desc: "PARCO CITY落地窗賞西海岸蔚藍海景，頂級牛舌與極品牛五花", icon: "🥩" },
     { name: "奶油香煎時令鮮魚", desc: "糸滿漁民食堂招牌鐵板奶油蒜香煎魚，外皮焦香酥脆、魚肉多汁鮮美", icon: "🐟" },
@@ -2474,45 +2274,45 @@ const SPOTS_CATALOG = [
     "id": "spot-american-village",
     "image": "images/spots/spot-american-village.jpg",
     "imageFallback": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mihama_Town_Resort_American_Village_20160720.jpg/960px-Mihama_Town_Resort_American_Village_20160720.jpg",
-    "imageCaption": "北谷美濱美國村（Mihama American Village）繽紛街景",
+    "imageCaption": "北谷美濱美國村（Mihama American Village）繽紛海濱街景",
     "name": "Mihama American Village",
-    "nameZh": "北谷美國村 週末煙火觀賞點",
-    "nameJa": "美浜アメリカンビレッジ 花火ビューポイント",
+    "nameZh": "北谷美濱 美國村 (Mihama American Village)",
+    "nameJa": "美浜アメリカンビレッジ",
     "category": "attraction",
-    "categoryLabel": "美式海濱煙火",
-    "icon": "🎆",
+    "categoryLabel": "美式海濱商城",
+    "icon": "🇺🇸",
     "lat": 26.317376,
     "lng": 127.756969,
     "address": "沖縄県中頭郡北谷町美浜",
     "mapCode": "33 526 452*52",
-    "defaultDurationMinutes": 90,
+    "defaultDurationMinutes": 120,
     "tags": [
-      "週六限定煙火",
-      "美式復古霓虹",
-      "海濱棧道",
-      "海景酒吧"
+      "美式露天商場",
+      "海濱步道與咖啡廳",
+      "Depot Island街區",
+      "西海岸風景"
     ],
-    "desc": "每週六晚間施放璀璨海濱煙火！在復古美式街道與棕櫚海風中享受浪漫夜空。",
+    "desc": "美式風格的大型露天商場，有許多商店和餐廳進駐，並設有海濱步道與咖啡廳，白天好逛夜拍亦美。",
     "generation": {
       "senior": {
-        "walkingLoad": "平緩海邊步道 (1000~1500步)",
+        "walkingLoad": "平緩街道與海邊步道 (1200~1800步)",
         "walkingScore": "yellow",
-        "seatingRest": "日落海灘堤防長廊設有大量休閒長椅，海景露天咖啡座避風舒適",
-        "foodHighlights": "溫熱熱可可、香草花茶、海濱餐廳軟嫩牛排與清淡海鮮燉飯",
-        "cultureShopping": "欣賞昔日美軍基地轉型之跨文化海濱商圈，感受南國浪漫晚風",
-        "keyTip": "週六晚間煙火約施放3-5分鐘，在步道長椅坐著抬頭即可清楚觀賞，無需久站"
+        "seatingRest": "海濱木棧道與露天中庭設有大量陽傘桌椅，咖啡廳隨時可入座避風吹海風",
+        "foodHighlights": "沖繩豬肉蛋飯糰（PoTama 北谷店）、海景露台手沖咖啡與多國風格輕食午餐",
+        "cultureShopping": "欣賞昔日美軍基地轉型而成的跨文化海濱商業區，感受陽光、棕櫚樹與南國海風",
+        "keyTip": "建議挑一間海景第一排咖啡廳歇腳看海，年輕人則在周邊逛街拍照，節奏自在"
       },
       "young": {
-        "photoSpot": "Depot Island霓虹燈美式復古街景、繽紛彩繪牆、海邊棧道煙火璀璨首排",
-        "trendyFood": "海景餐酒館、精釀啤酒、美式漢堡、網紅Blue Seal冰淇淋",
-        "shoppingNightlife": "美式古著服飾、沖繩特色文創潮T、海濱酒吧夜生活",
-        "vibe": "美式復古浪漫、IG短影片熱門爆款地、週末狂歡夜",
-        "keyTip": "日落海灘（Sunset Beach）堤防或Depot Island Boardwalk為最佳取景點，19:40前就位"
+        "photoSpot": "Depot Island 彩色塗鴉牆、復古美式街牌、Boardwalk 無敵海景木棧道大片",
+        "trendyFood": "PoTama 現做沖繩飯糰、海景早午餐舒芙蕾、Blue Seal 冰淇淋、美式和牛漢堡",
+        "shoppingNightlife": "美式古著服飾、沖繩限定文創潮T、雜貨選物店與海濱咖啡廳探店",
+        "vibe": "加州陽光美式街區、繽紛度假氛圍、攝影拍不停",
+        "keyTip": "可順路停放 Depo Island 免費停車場，先吃飯補充體力再沿著海濱步道拍遍彩色建築"
       },
       "harmony": {
-        "score": 9.5,
-        "advice": "提前抵達海濱景觀餐廳或堤防長椅就座，長輩喝熱飲吹海風賞景，年輕人漫步美街拍照，20:00共同看煙火。",
-        "splitMeetingPoint": "Depot Island 海濱木棧道中央鐘樓下方"
+        "score": 9.6,
+        "advice": "色彩鮮豔好拍又好逛！長輩在海景咖啡廳吹海風品茶休憩，年輕人穿梭美式街區採購美食拍照。",
+        "splitMeetingPoint": "Depot Island 海濱木棧道中央鐘樓廣場"
       }
     }
   },
@@ -3665,6 +3465,98 @@ const SPOTS_CATALOG = [
         "splitMeetingPoint": "那霸機場國際線出發大廳中央服務台"
       }
     }
+  },
+  {
+    "id": "spot-depo-island-parking",
+    "image": "images/spots/spot-depo-island-parking.jpg",
+    "imageFallback": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Depot_Island_-_panoramio.jpg/960px-Depot_Island_-_panoramio.jpg",
+    "imageCaption": "北谷美濱 Depot Island 商業區與免費公共停車場實景",
+    "name": "Depo Island D Parking Lot",
+    "nameZh": "Depo Island D 停車場 (北谷美國村)",
+    "nameJa": "デポアイランド D 駐車場",
+    "category": "transport",
+    "categoryLabel": "免費大型停車",
+    "icon": "🅿️",
+    "lat": 26.315879,
+    "lng": 127.754634,
+    "address": "沖縄県中頭郡北谷町美浜9-1",
+    "mapCode": "33 525 445*72",
+    "defaultDurationMinutes": 10,
+    "tags": [
+      "免費停車",
+      "緊鄰美國村",
+      "平緩下車動線",
+      "海濱入口"
+    ],
+    "desc": "北谷美濱美國村核心免費停車場！下車步行數分鐘即達海濱步道、商店區與多國餐廳。",
+    "generation": {
+      "senior": {
+        "walkingLoad": "平緩下車點 (<200步直達商圈)",
+        "walkingScore": "green",
+        "seatingRest": "緊鄰海濱廣場與洗手間，停妥車即可平緩進入商圈餐廳歇腳",
+        "foodHighlights": "停車場旁即有海景咖啡座與多國料理餐廳，下船般的度假感馬上就到",
+        "cultureShopping": "免收停車費的寬敞平面停車區，對長輩上下車與開啟車門相當友善",
+        "keyTip": "停好車記得拍照記下停車格位置與周邊建築顏色，回程取車一秒定位不迷路"
+      },
+      "young": {
+        "photoSpot": "下車抬頭即是 Depot Island 繽紛美式彩色建築群，瞬間進入沖繩西海岸街拍模式",
+        "trendyFood": "步行 2 分鐘直通海濱早午餐、咖啡館與美式漢堡餐廳",
+        "shoppingNightlife": "位於北谷美國村核心地段，方便隨時回車上放置採購戰利品",
+        "vibe": "便利零費率、美式街區入口、說走就走",
+        "keyTip": "若車機無法辨識個別小區 MapCode，亦可直接輸入北谷町公共免費停車場導航或電話 098-926-3322"
+      },
+      "harmony": {
+        "score": 9.7,
+        "advice": "自駕首日最貼心的免費大型停靠站，距離海濱商圈僅步行數分鐘，長輩免長途步行即可開始享受美食與海風。",
+        "splitMeetingPoint": "Depo Island D 棟海濱廣場轉角"
+      }
+    }
+  },
+  {
+    "id": "spot-makishi-market",
+    "image": "images/spots/spot-makishi-market.jpg",
+    "imageFallback": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Fish_of_Okinawa_sold_in_Makishi_First_Public_Market.JPG/960px-Fish_of_Okinawa_sold_in_Makishi_First_Public_Market.JPG",
+    "imageCaption": "那霸市第一牧志公設市場・沖繩當地鮮魚與食材市集實景",
+    "name": "First Makishi Public Market",
+    "nameZh": "那霸市第一牧志公設市場 (沖繩人的廚房)",
+    "nameJa": "第一牧志公設市場",
+    "category": "attraction",
+    "categoryLabel": "沖繩人的廚房",
+    "icon": "🏮",
+    "lat": 26.214689,
+    "lng": 127.688207,
+    "address": "沖縄県那覇市松尾2丁目10-1",
+    "mapCode": "33 157 264*54",
+    "defaultDurationMinutes": 60,
+    "tags": [
+      "全新改建空調館",
+      "七彩熱帶鮮魚",
+      "2F食堂代客料理",
+      "國際通平和通內"
+    ],
+    "desc": "沖繩人的廚房！2023 年全新落成現代化空調市場，匯聚繽紛熱帶鮮魚、阿古豬肉攤與 2F 食堂。",
+    "generation": {
+      "senior": {
+        "walkingLoad": "室內空調寬敞動線 (<700步，備有電梯與無障礙廁所)",
+        "walkingScore": "green",
+        "seatingRest": "2023 年全新重建落成！全棟冷氣恆溫、電梯與手扶梯齊全，2F 美食食堂區設有寬敞座椅",
+        "foodHighlights": "現煮夜光貝與熱炒海菜、阿古豬肉羹湯、沖繩風花生豆腐、溫熱沙翁甜甜圈（開口笑）",
+        "cultureShopping": "近距離認識沖繩特有的彩色鮮魚、阿古豬肉攤、海葡萄與島嶼醃菜文化",
+        "keyTip": "改建後地板乾燥明亮、動線寬大且設有電梯，完全擺脫老市場擁擠陰暗感，長輩逛起來舒適新奇"
+      },
+      "young": {
+        "photoSpot": "七彩繽紛的南洋熱帶鮮魚攤、沖繩阿古豬特色招牌、1樓挑魚2樓現炒體驗",
+        "trendyFood": "一樓現挑「夜光貝、龍蝦或沖繩魚類」由二樓食堂代客烹調（持上げ系統）、道地豬腳與苦瓜炒豆腐",
+        "shoppingNightlife": "市場周邊窄巷藏有多家百年點心與咖啡小店、步出市場即達平和通",
+        "vibe": "在地庶民美食博物館、鮮活熱鬧、體驗沖繩食文化核心",
+        "keyTip": "就在國際通步行轉入的平和通內，無須重新取車；附近也有高人氣肉蛋飯糰與田舍巷弄美食"
+      },
+      "harmony": {
+        "score": 9.7,
+        "advice": "全新落成的牧志公設市場兼具懷舊市集人情味與現代商場無障礙環境！1F 逛攤位看奇魚、2F 吹冷氣坐著吃小點喝茶，老少咸宜。",
+        "splitMeetingPoint": "第一牧志公設市場 1F 中央手扶梯入口"
+      }
+    }
   }
 ];
 
@@ -3674,48 +3566,44 @@ const SPOTS_CATALOG = [
 const PRESET_ITINERARIES = {
   "official_5d": {
     "title": "官方推薦 5天4夜自駕經典",
-    "subtitle": "去趣 ChicTrip 完整 40 個停留時刻，經典自駕全景走透透",
+    "subtitle": "去趣 ChicTrip 最新版完整 36 個停留時刻，經典自駕全景走透透",
     "badge": "官方精選",
     "days": [
       {
         "day": 1,
-        "title": "首日啟程・好市多採購・北谷美國村煙火",
+        "title": "首日啟程・北谷美國村漫遊・南城好市多採購",
         "startTime": "11:00",
         "spotIds": [
           "spot-toyota",
-          "spot-san-a-shiozaki",
+          "spot-depo-island-parking",
+          "spot-american-village",
           "spot-ocean-tree",
           "spot-costco-nanjo",
-          "spot-ocean-tree",
-          "spot-american-village",
           "spot-ocean-tree"
         ]
       },
       {
         "day": 2,
-        "title": "南部海味・光影水族館・漁民食堂煎魚",
-        "startTime": "08:30",
+        "title": "糸滿魚市場・週日國際通與牧志市場・漁民食堂",
+        "startTime": "08:00",
         "spotIds": [
           "spot-ocean-tree",
           "spot-itoman-fish",
+          "spot-kokusai-dori",
+          "spot-makishi-market",
           "spot-ocean-tree",
-          "spot-iias-toyosaki",
-          "spot-dmm-aquarium",
-          "spot-chura-sun-beach",
-          "spot-itoman-gyomin"
+          "spot-itoman-gyomin",
+          "spot-ocean-tree"
         ]
       },
       {
         "day": 3,
-        "title": "雙神社參拜・DFS免稅・文青EIBUN・瀨長島落日",
-        "startTime": "08:30",
+        "title": "波上宮參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽",
+        "startTime": "08:00",
         "spotIds": [
           "spot-ocean-tree",
-          "spot-gokoku-shrine",
           "spot-naminoue-shrine",
           "spot-dfs-okinawa",
-          "spot-kokusai-dori",
-          "spot-inaka-soba",
           "spot-eibun-soba",
           "spot-sports-depo",
           "spot-senagajima",
