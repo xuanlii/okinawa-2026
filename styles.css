@@ -8189,3 +8189,586 @@ body {
     border-radius: 20px;
   }
 }
+
+/* ==========================================================================
+   Lazy At-a-Glance Streamlining Layer
+   ========================================================================== */
+
+/* 1. Ultra-Compact Masthead Hero & Inline Countdown Chip */
+.hero-section {
+  padding: 0.65rem 0 0.55rem;
+}
+
+.hero-top-row {
+  gap: 0.55rem;
+  margin-bottom: 0;
+}
+
+.hero-badge-group {
+  gap: 0.4rem;
+  margin-bottom: 0.28rem;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.18rem;
+}
+
+.hero-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  line-height: 1.12;
+  margin-bottom: 0.16rem;
+}
+
+.hero-subtitle {
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+.countdown-box.countdown-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  background: var(--bg-surface);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  min-width: 0;
+  width: auto;
+}
+
+.countdown-inline-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.countdown-inline-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.18rem;
+  font-family: var(--font-mono);
+}
+
+.countdown-inline-pill .countdown-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: auto;
+}
+
+.countdown-inline-pill .countdown-title {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  margin-right: 0.18rem;
+}
+
+.hero-meta-strip-collapsed {
+  display: none !important;
+}
+
+/* 2. 5-Day At-a-Glance Lazy Overview Board */
+.trip-overview-section {
+  background: var(--bg-main);
+  padding: 0.2rem 0 0.55rem;
+}
+
+.trip-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.trip-overview-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.overview-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.trip-overview-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.trip-overview-hint {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.btn-overview-toggle {
+  min-height: 44px;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-overview-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.trip-overview-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.trip-overview-board.is-collapsed {
+  display: none;
+}
+
+.overview-day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.42rem 0.52rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.overview-day-card:hover {
+  border-color: var(--primary);
+}
+
+.overview-day-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.overview-day-card.is-all-mode {
+  border-color: rgba(30, 58, 95, 0.38);
+}
+
+.overview-day-head {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding: 0.14rem 0.22rem 0.3rem;
+  margin-bottom: 0.22rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+}
+
+.overview-day-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.overview-day-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-main);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.overview-day-card.is-active .overview-day-badge {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+}
+
+.overview-day-date {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-subtle);
+}
+
+.overview-day-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.overview-day-theme {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+}
+
+.overview-stop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.overview-stop-row {
+  width: 100%;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.08rem 0.26rem;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.overview-stop-row:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.ov-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.ov-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .trip-overview-section {
+    padding: 0.35rem 0 0.75rem;
+  }
+
+  .trip-overview-hint {
+    display: none;
+  }
+
+  .trip-overview-board {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.6rem;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+
+  .trip-overview-board::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-day-card {
+    flex: 0 0 256px;
+    scroll-snap-align: start;
+  }
+}
+
+/* 3. Always-Collapsible Filter Toolbar (Desktop & Mobile) */
+.btn-toggle-filters {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+}
+
+.schedule-control-bar {
+  border-bottom: none;
+}
+
+.official-filter-controls {
+  display: none;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.official-filter-controls.filters-open {
+  display: block;
+}
+
+/* 4. Compact Sticky Dock, Main Padding, Day Banner & Density Toggle */
+.schedule-dock-inner {
+  padding-top: 0.22rem;
+  padding-bottom: 0.22rem;
+}
+
+.main-layout-section {
+  padding: 0.65rem 0 2.25rem;
+}
+
+.day-header-banner {
+  padding: 0.52rem 0.85rem;
+  margin-bottom: 0.55rem;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.day-header-banner > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.day-header-title {
+  font-size: 1rem;
+  margin-bottom: 0.08rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-header-tagline {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+  .day-header-banner {
+    flex-wrap: wrap;
+  }
+
+  .day-header-title,
+  .day-header-tagline {
+    white-space: normal;
+  }
+}
+
+.day-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn-density-toggle {
+  min-height: 44px;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-density-toggle:hover {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+/* 5. Lazy Compact Timeline Cards */
+.timeline-item.is-lazy-item {
+  margin-bottom: 0.35rem;
+}
+
+.timeline-card.is-lazy-card {
+  display: grid;
+  grid-template-columns: 84px auto minmax(0, 1fr);
+  grid-template-areas:
+    "thumb top top"
+    "thumb title title"
+    "thumb desc desc"
+    "thumb mc actions";
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 18px;
+  align-items: center;
+}
+
+.timeline-card.is-lazy-card .spot-photo-banner {
+  grid-area: thumb;
+  align-self: start;
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+}
+
+.timeline-card.is-lazy-card .spot-photo-top-badges,
+.timeline-card.is-lazy-card .spot-photo-caption-bar {
+  display: none;
+}
+
+.timeline-card.is-lazy-card .card-top {
+  grid-area: top;
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.timeline-card.is-lazy-card .card-title-group {
+  grid-area: title;
+  margin-bottom: 0;
+}
+
+.timeline-card.is-lazy-card .card-title {
+  font-size: 1.05rem;
+  line-height: 1.32;
+  cursor: pointer;
+}
+
+.timeline-card.is-lazy-card .card-title:hover {
+  color: var(--primary);
+}
+
+.timeline-card.is-lazy-card .card-subtitle,
+.timeline-card.is-lazy-card .btn-mobile-card-expand,
+.timeline-card.is-lazy-card .card-collapsible-detail,
+.timeline-card.is-lazy-card .card-address,
+.timeline-card.is-lazy-card .card-address-locked-btn {
+  display: none !important;
+}
+
+.timeline-card.is-lazy-card .card-desc {
+  grid-area: desc;
+  margin: 0.1rem 0 0.25rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-muted);
+}
+
+.timeline-card.is-lazy-card .card-footer {
+  grid-area: mc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+
+.timeline-card.is-lazy-card .card-location-row {
+  width: auto;
+  margin: 0;
+}
+
+.timeline-card.is-lazy-card .spot-gmap-actions-bar {
+  grid-area: actions;
+  justify-self: end;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+
+.timeline-card.is-lazy-card .btn-gmap-action,
+.timeline-card.is-lazy-card .btn-card-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.timeline-card.is-lazy-card .btn-gmap-info,
+.timeline-card.is-lazy-card [data-action="locate"],
+.timeline-card.is-lazy-card [data-action="add-to-custom"] {
+  display: none !important;
+}
+
+.transit-connector.is-lazy-transit {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  margin: 0.3rem 0 0.45rem 0.5rem;
+  width: fit-content;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 0.85rem 0 0.65rem;
+  }
+
+  .countdown-box.countdown-inline-pill {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  .timeline-card.is-lazy-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb top"
+      "thumb title"
+      "desc desc"
+      "mc mc"
+      "actions actions";
+    column-gap: 0.7rem;
+    padding: 0.75rem 0.82rem;
+  }
+
+  .timeline-card.is-lazy-card .spot-photo-banner {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+  }
+
+  .timeline-card.is-lazy-card .spot-gmap-actions-bar {
+    justify-self: start;
+    width: 100%;
+    margin-top: 0.15rem;
+  }
+}
+
+/* 6. Tighter Lower Sections */
+.travel-toolkit-section {
+  padding: 2.25rem 0;
+}
+
+.chictrip-banner-section {
+  padding: 1.75rem 0;
+}

@@ -73,7 +73,7 @@
   </header>
 
   <!-- ==========================================================================
-       Hero Section (Compact Trip Command Header)
+       Hero Section (Streamlined Masthead Header)
        ========================================================================== -->
   <section class="hero-section">
     <div class="container">
@@ -84,10 +84,19 @@
             <button type="button" class="hero-pill privacy-pill" id="hero-privacy-pill" title="點擊輸入密碼解鎖或檢視民宿地址與敏感資訊">
               🔒 民宿已加密 · 點擊解鎖
             </button>
-            <span class="hero-pill">12/12 – 12/16 · 5天4夜</span>
+            <div class="countdown-box countdown-inline-pill" id="countdown-wrap">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="countdown-inline-label">啟程倒數</span>
+              <span class="countdown-inline-row">
+                <strong class="countdown-val" id="cd-days">--</strong><span class="countdown-title">天</span>
+                <strong class="countdown-val" id="cd-hours">--</strong><span class="countdown-title">時</span>
+                <strong class="countdown-val" id="cd-mins">--</strong><span class="countdown-title">分</span>
+                <strong class="countdown-val" id="cd-secs">--</strong><span class="countdown-title">秒</span>
+              </span>
+            </div>
           </div>
 
-          <p class="hero-eyebrow">OKINAWA FAMILY ROAD TRIP · 2026/12/12 – 12/16 · 5 天 4 夜自駕導覽</p>
+          <p class="hero-eyebrow">2026/12/12 – 12/16 · 5 天 4 夜 · 36 處行程 · 10 大採購 · 7 處美食</p>
 
           <h1 class="hero-title">
             2026/12 沖繩 <span class="gradient-text">冬日自駕</span>
@@ -97,39 +106,10 @@
             北谷美國村 × 南部漁港 × 週日國際通 × PARCO CITY 海景慢活路線
           </p>
         </div>
-
-        <!-- Compact Countdown Banner -->
-        <div class="countdown-box" id="countdown-wrap">
-          <div class="countdown-label">
-            <span class="pulse-dot"></span>
-            <span>啟程倒數</span>
-          </div>
-          <div class="countdown-grid">
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-days">--</div>
-              <div class="countdown-title">天</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-hours">--</div>
-              <div class="countdown-title">時</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-mins">--</div>
-              <div class="countdown-title">分</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-secs">--</div>
-              <div class="countdown-title">秒</div>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="hero-meta-strip hero-bottom-bar">
-        <!-- Stats Grid -->
+      <div class="hero-meta-strip hero-bottom-bar hero-meta-strip-collapsed" aria-hidden="true">
+        <!-- Stats Grid (retained for backward compatibility) -->
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon">🗓️</div>
@@ -179,6 +159,27 @@
             <span>列印</span>
           </button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       At-a-Glance 5-Day Lazy Overview Board
+       ========================================================================== -->
+  <section class="trip-overview-section" id="trip-overview-section" aria-label="5天行程懶人總覽">
+    <div class="container">
+      <div class="trip-overview-header">
+        <div class="trip-overview-heading">
+          <span class="overview-kicker">AT A GLANCE</span>
+          <h2 class="trip-overview-title">5 天行程懶人總覽</h2>
+          <span class="trip-overview-hint">點擊任一天切換詳細與地圖 · 點擊景點看攻略</span>
+        </div>
+        <button type="button" id="btn-toggle-overview-board" class="btn-overview-toggle" aria-expanded="true" aria-controls="trip-overview-board">
+          收合總覽 ▴
+        </button>
+      </div>
+      <div class="trip-overview-board" id="trip-overview-board">
+        <!-- Populated dynamically by app.js -->
       </div>
     </div>
   </section>

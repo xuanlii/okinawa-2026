@@ -8216,6 +8216,589 @@ body {
   }
 }
 
+/* ==========================================================================
+   Lazy At-a-Glance Streamlining Layer
+   ========================================================================== */
+
+/* 1. Ultra-Compact Masthead Hero & Inline Countdown Chip */
+.hero-section {
+  padding: 0.65rem 0 0.55rem;
+}
+
+.hero-top-row {
+  gap: 0.55rem;
+  margin-bottom: 0;
+}
+
+.hero-badge-group {
+  gap: 0.4rem;
+  margin-bottom: 0.28rem;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.18rem;
+}
+
+.hero-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  line-height: 1.12;
+  margin-bottom: 0.16rem;
+}
+
+.hero-subtitle {
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+.countdown-box.countdown-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  background: var(--bg-surface);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  min-width: 0;
+  width: auto;
+}
+
+.countdown-inline-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.countdown-inline-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.18rem;
+  font-family: var(--font-mono);
+}
+
+.countdown-inline-pill .countdown-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: auto;
+}
+
+.countdown-inline-pill .countdown-title {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  margin-right: 0.18rem;
+}
+
+.hero-meta-strip-collapsed {
+  display: none !important;
+}
+
+/* 2. 5-Day At-a-Glance Lazy Overview Board */
+.trip-overview-section {
+  background: var(--bg-main);
+  padding: 0.2rem 0 0.55rem;
+}
+
+.trip-overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.trip-overview-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.overview-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.trip-overview-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.trip-overview-hint {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.btn-overview-toggle {
+  min-height: 44px;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-overview-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.trip-overview-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.trip-overview-board.is-collapsed {
+  display: none;
+}
+
+.overview-day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.42rem 0.52rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.overview-day-card:hover {
+  border-color: var(--primary);
+}
+
+.overview-day-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.overview-day-card.is-all-mode {
+  border-color: rgba(30, 58, 95, 0.38);
+}
+
+.overview-day-head {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding: 0.14rem 0.22rem 0.3rem;
+  margin-bottom: 0.22rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+}
+
+.overview-day-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.overview-day-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-main);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.overview-day-card.is-active .overview-day-badge {
+  background: var(--btn-persimmon-bg);
+  border-color: var(--btn-persimmon-bg);
+  color: #FFFFFF;
+}
+
+.overview-day-date {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-subtle);
+}
+
+.overview-day-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.overview-day-theme {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+}
+
+.overview-stop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.overview-stop-row {
+  width: 100%;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.08rem 0.26rem;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.overview-stop-row:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.ov-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.ov-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .trip-overview-section {
+    padding: 0.35rem 0 0.75rem;
+  }
+
+  .trip-overview-hint {
+    display: none;
+  }
+
+  .trip-overview-board {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.6rem;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+
+  .trip-overview-board::-webkit-scrollbar {
+    display: none;
+  }
+
+  .overview-day-card {
+    flex: 0 0 256px;
+    scroll-snap-align: start;
+  }
+}
+
+/* 3. Always-Collapsible Filter Toolbar (Desktop & Mobile) */
+.btn-toggle-filters {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+}
+
+.schedule-control-bar {
+  border-bottom: none;
+}
+
+.official-filter-controls {
+  display: none;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.official-filter-controls.filters-open {
+  display: block;
+}
+
+/* 4. Compact Sticky Dock, Main Padding, Day Banner & Density Toggle */
+.schedule-dock-inner {
+  padding-top: 0.22rem;
+  padding-bottom: 0.22rem;
+}
+
+.main-layout-section {
+  padding: 0.65rem 0 2.25rem;
+}
+
+.day-header-banner {
+  padding: 0.52rem 0.85rem;
+  margin-bottom: 0.55rem;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.day-header-banner > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.day-header-title {
+  font-size: 1rem;
+  margin-bottom: 0.08rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-header-tagline {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+  .day-header-banner {
+    flex-wrap: wrap;
+  }
+
+  .day-header-title,
+  .day-header-tagline {
+    white-space: normal;
+  }
+}
+
+.day-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn-density-toggle {
+  min-height: 44px;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-density-toggle:hover {
+  background: var(--btn-indigo-bg);
+  border-color: var(--btn-indigo-bg);
+  color: #FFFFFF;
+}
+
+/* 5. Lazy Compact Timeline Cards */
+.timeline-item.is-lazy-item {
+  margin-bottom: 0.35rem;
+}
+
+.timeline-card.is-lazy-card {
+  display: grid;
+  grid-template-columns: 84px auto minmax(0, 1fr);
+  grid-template-areas:
+    "thumb top top"
+    "thumb title title"
+    "thumb desc desc"
+    "thumb mc actions";
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 18px;
+  align-items: center;
+}
+
+.timeline-card.is-lazy-card .spot-photo-banner {
+  grid-area: thumb;
+  align-self: start;
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+}
+
+.timeline-card.is-lazy-card .spot-photo-top-badges,
+.timeline-card.is-lazy-card .spot-photo-caption-bar {
+  display: none;
+}
+
+.timeline-card.is-lazy-card .card-top {
+  grid-area: top;
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.timeline-card.is-lazy-card .card-title-group {
+  grid-area: title;
+  margin-bottom: 0;
+}
+
+.timeline-card.is-lazy-card .card-title {
+  font-size: 1.05rem;
+  line-height: 1.32;
+  cursor: pointer;
+}
+
+.timeline-card.is-lazy-card .card-title:hover {
+  color: var(--primary);
+}
+
+.timeline-card.is-lazy-card .card-subtitle,
+.timeline-card.is-lazy-card .btn-mobile-card-expand,
+.timeline-card.is-lazy-card .card-collapsible-detail,
+.timeline-card.is-lazy-card .card-address,
+.timeline-card.is-lazy-card .card-address-locked-btn {
+  display: none !important;
+}
+
+.timeline-card.is-lazy-card .card-desc {
+  grid-area: desc;
+  margin: 0.1rem 0 0.25rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-muted);
+}
+
+.timeline-card.is-lazy-card .card-footer {
+  grid-area: mc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+
+.timeline-card.is-lazy-card .card-location-row {
+  width: auto;
+  margin: 0;
+}
+
+.timeline-card.is-lazy-card .spot-gmap-actions-bar {
+  grid-area: actions;
+  justify-self: end;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+
+.timeline-card.is-lazy-card .btn-gmap-action,
+.timeline-card.is-lazy-card .btn-card-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.timeline-card.is-lazy-card .btn-gmap-info,
+.timeline-card.is-lazy-card [data-action="locate"],
+.timeline-card.is-lazy-card [data-action="add-to-custom"] {
+  display: none !important;
+}
+
+.transit-connector.is-lazy-transit {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  margin: 0.3rem 0 0.45rem 0.5rem;
+  width: fit-content;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 0.85rem 0 0.65rem;
+  }
+
+  .countdown-box.countdown-inline-pill {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  .timeline-card.is-lazy-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb top"
+      "thumb title"
+      "desc desc"
+      "mc mc"
+      "actions actions";
+    column-gap: 0.7rem;
+    padding: 0.75rem 0.82rem;
+  }
+
+  .timeline-card.is-lazy-card .spot-photo-banner {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+  }
+
+  .timeline-card.is-lazy-card .spot-gmap-actions-bar {
+    justify-self: start;
+    width: 100%;
+    margin-top: 0.15rem;
+  }
+}
+
+/* 6. Tighter Lower Sections */
+.travel-toolkit-section {
+  padding: 2.25rem 0;
+}
+
+.chictrip-banner-section {
+  padding: 1.75rem 0;
+}
+
 </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
@@ -8266,7 +8849,7 @@ body {
   </header>
 
   <!-- ==========================================================================
-       Hero Section (Compact Trip Command Header)
+       Hero Section (Streamlined Masthead Header)
        ========================================================================== -->
   <section class="hero-section">
     <div class="container">
@@ -8277,10 +8860,19 @@ body {
             <button type="button" class="hero-pill privacy-pill" id="hero-privacy-pill" title="點擊輸入密碼解鎖或檢視民宿地址與敏感資訊">
               🔒 民宿已加密 · 點擊解鎖
             </button>
-            <span class="hero-pill">12/12 – 12/16 · 5天4夜</span>
+            <div class="countdown-box countdown-inline-pill" id="countdown-wrap">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="countdown-inline-label">啟程倒數</span>
+              <span class="countdown-inline-row">
+                <strong class="countdown-val" id="cd-days">--</strong><span class="countdown-title">天</span>
+                <strong class="countdown-val" id="cd-hours">--</strong><span class="countdown-title">時</span>
+                <strong class="countdown-val" id="cd-mins">--</strong><span class="countdown-title">分</span>
+                <strong class="countdown-val" id="cd-secs">--</strong><span class="countdown-title">秒</span>
+              </span>
+            </div>
           </div>
 
-          <p class="hero-eyebrow">OKINAWA FAMILY ROAD TRIP · 2026/12/12 – 12/16 · 5 天 4 夜自駕導覽</p>
+          <p class="hero-eyebrow">2026/12/12 – 12/16 · 5 天 4 夜 · 36 處行程 · 10 大採購 · 7 處美食</p>
 
           <h1 class="hero-title">
             2026/12 沖繩 <span class="gradient-text">冬日自駕</span>
@@ -8290,39 +8882,10 @@ body {
             北谷美國村 × 南部漁港 × 週日國際通 × PARCO CITY 海景慢活路線
           </p>
         </div>
-
-        <!-- Compact Countdown Banner -->
-        <div class="countdown-box" id="countdown-wrap">
-          <div class="countdown-label">
-            <span class="pulse-dot"></span>
-            <span>啟程倒數</span>
-          </div>
-          <div class="countdown-grid">
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-days">--</div>
-              <div class="countdown-title">天</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-hours">--</div>
-              <div class="countdown-title">時</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-mins">--</div>
-              <div class="countdown-title">分</div>
-            </div>
-            <div class="countdown-divider">:</div>
-            <div class="countdown-unit">
-              <div class="countdown-val" id="cd-secs">--</div>
-              <div class="countdown-title">秒</div>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="hero-meta-strip hero-bottom-bar">
-        <!-- Stats Grid -->
+      <div class="hero-meta-strip hero-bottom-bar hero-meta-strip-collapsed" aria-hidden="true">
+        <!-- Stats Grid (retained for backward compatibility) -->
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon">🗓️</div>
@@ -8372,6 +8935,27 @@ body {
             <span>列印</span>
           </button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       At-a-Glance 5-Day Lazy Overview Board
+       ========================================================================== -->
+  <section class="trip-overview-section" id="trip-overview-section" aria-label="5天行程懶人總覽">
+    <div class="container">
+      <div class="trip-overview-header">
+        <div class="trip-overview-heading">
+          <span class="overview-kicker">AT A GLANCE</span>
+          <h2 class="trip-overview-title">5 天行程懶人總覽</h2>
+          <span class="trip-overview-hint">點擊任一天切換詳細與地圖 · 點擊景點看攻略</span>
+        </div>
+        <button type="button" id="btn-toggle-overview-board" class="btn-overview-toggle" aria-expanded="true" aria-controls="trip-overview-board">
+          收合總覽 ▴
+        </button>
+      </div>
+      <div class="trip-overview-board" id="trip-overview-board">
+        <!-- Populated dynamically by app.js -->
       </div>
     </div>
   </section>
@@ -14031,7 +14615,9 @@ document.addEventListener('DOMContentLoaded', () => {
     privacyUnlocked: false,
     unlockedSecrets: null,
     currentModalSpotId: null,
-    mobileCompactCards: true
+    mobileCompactCards: true,
+    lazyCompactMode: safeStorageGet('okinawa_lazy_mode', '1') !== '0',
+    overviewBoardCollapsed: false
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -14219,6 +14805,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyPrivacyStateToData();
     updateFlightUI(getSelectedFlight());
     renderTimeline();
+    if (typeof renderTripOverviewBoard === 'function') renderTripOverviewBoard();
     showToast('✈️ 已恢復為官方推薦基準行程 (Day 1 11:00 取車 · Day 5 08:00~16:50)');
   }
 
@@ -14391,10 +14978,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollerWrap = document.getElementById('map-spots-scroller-wrap');
     const dayTabsEl = document.getElementById('day-tabs-container');
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
+    const overviewSection = document.getElementById('trip-overview-section');
 
     if (mode === 'official') {
       if (btnOfficial) btnOfficial.classList.add('active');
       if (btnPlanner) btnPlanner.classList.remove('active');
+      if (overviewSection) overviewSection.style.display = '';
       if (officialContainer) officialContainer.style.display = 'block';
       if (officialFilterControls) officialFilterControls.style.display = '';
       if (dayTabsEl) dayTabsEl.style.display = '';
@@ -14407,6 +14996,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       if (btnOfficial) btnOfficial.classList.remove('active');
       if (btnPlanner) btnPlanner.classList.add('active');
+      if (overviewSection) overviewSection.style.display = 'none';
       if (officialContainer) officialContainer.style.display = 'none';
       if (officialFilterControls) officialFilterControls.style.display = 'none';
       if (dayTabsEl) dayTabsEl.style.display = 'none';
@@ -14594,6 +15184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    renderTripOverviewBoard();
     renderTimeline();
     updateMapMarkers();
     updateCategoryPillCounts();
@@ -14683,6 +15274,127 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryTextEl.textContent = '';
       }
     }
+
+    const filterControls = document.getElementById('official-filter-controls');
+    if (filterControls && filterControls.classList && typeof filterControls.classList.toggle === 'function') {
+      filterControls.classList.toggle('filters-open', Boolean(state.mobileFiltersOpen || activeParts.length > 0));
+    }
+  }
+
+  function getShortSpotLabel(item) {
+    if (!item) return '';
+    if (item.spotId === 'spot-ocean-tree') return 'Ocean Tree';
+    if (item.spotId === 'spot-toyota') return item.id === 'd5-5' ? 'Toyota 還車' : 'Toyota 取車';
+    const shortMap = {
+      'spot-depo-island-parking': 'Depo D 停車',
+      'spot-american-village': '北谷美國村',
+      'spot-costco-nanjo': 'COSTCO 好市多',
+      'spot-itoman-fish': '糸滿魚市場',
+      'spot-kokusai-dori': '週日國際通',
+      'spot-makishi-market': '第一牧志市場',
+      'spot-itoman-gyomin': '糸滿漁民食堂',
+      'spot-naminoue-shrine': '波上宮',
+      'spot-dfs-okinawa': 'DFS 免稅店',
+      'spot-eibun-soba': '沖繩麵 EIBUN',
+      'spot-sports-depo': 'Sports Depo',
+      'spot-senagajima': '瀨長島夕陽',
+      'spot-maxvalu': '美思佰樂超市',
+      'spot-daruma-temple': '西來院 達磨寺',
+      'spot-seven-eleven-shuri': '7-11 鮮奶茶',
+      'spot-jojoen': '敘敘苑燒肉',
+      'spot-parco-city': 'PARCO CITY',
+      'spot-workman-plus': 'Workman Plus',
+      'spot-katsunoya': 'かつ乃屋豬排',
+      'spot-tonkatsu-koyaji': '小やじ豬排',
+      'spot-toyosaki-roadside': '道之驛 豐崎',
+      'spot-aeon-naha': '永旺 那霸店',
+      'spot-tondo-ramen': '通堂拉麵',
+      'spot-naha-airport': '那霸機場'
+    };
+    if (item.spotId && Object.prototype.hasOwnProperty.call(shortMap, item.spotId)) {
+      return shortMap[item.spotId];
+    }
+    return item.nameZh || item.name || '';
+  }
+
+  function renderTripOverviewBoard() {
+    const board = document.getElementById('trip-overview-board');
+    if (!board || typeof DAY_SUMMARIES === 'undefined' || typeof SCHEDULE_ITEMS === 'undefined') return;
+
+    const shortThemeMap = {
+      1: '北谷美國村 × 好市多',
+      2: '魚市場 × 週日國際通',
+      3: '波上宮 × DFS × 瀨長島',
+      4: '敘敘苑 × PARCO 5H',
+      5: '永旺 × 通堂 × 返台'
+    };
+
+    board.innerHTML = DAY_SUMMARIES.map(d => {
+      const dayStops = SCHEDULE_ITEMS.filter(it => it.day === d.day);
+      const isSelected = state.activeDay === d.day;
+      const isAllMode = state.activeDay === 0;
+      const dateParts = String(d.date || '').split('/');
+      const mmdd = dateParts.length === 3 ? `${dateParts[1]}/${dateParts[2]}` : d.date;
+      const shortDay = String(d.dayOfWeek || '').replace('星期', '');
+      const cardCls = `overview-day-card${isSelected ? ' is-active' : ''}${isAllMode ? ' is-all-mode' : ''}`;
+
+      const rowsHtml = dayStops.map(stop => {
+        const label = getShortSpotLabel(stop);
+        return `
+          <button type="button" class="overview-stop-row" data-overview-day="${d.day}" data-overview-stop="${escapeHtml(stop.id)}" title="${escapeHtml(stop.time)} ${escapeHtml(stop.nameZh || stop.name)}（點擊看詳情）">
+            <span class="ov-time">${escapeHtml(stop.time)}</span>
+            <span class="ov-name">${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="${cardCls}">
+          <button type="button" class="overview-day-head" data-overview-day="${d.day}" title="點擊查看 Day ${d.day} 完整行程與地圖">
+            <div class="overview-day-top">
+              <span class="overview-day-badge">Day ${d.day}</span>
+              <span class="overview-day-date">${escapeHtml(mmdd)} (${escapeHtml(shortDay)})</span>
+              <span class="overview-day-count">${dayStops.length}站</span>
+            </div>
+            <div class="overview-day-theme">${escapeHtml(shortThemeMap[d.day] || d.title)}</div>
+          </button>
+          <div class="overview-stop-list">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (typeof board.querySelectorAll === 'function') {
+      board.querySelectorAll('.overview-day-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayNum = parseInt(btn.dataset.overviewDay, 10);
+          if (isNaN(dayNum)) return;
+          if (state.itineraryMode !== 'official') {
+            switchItineraryMode('official');
+          }
+          selectOfficialDay(dayNum, true);
+        });
+      });
+
+      board.querySelectorAll('.overview-stop-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayNum = parseInt(btn.dataset.overviewDay, 10);
+          const stopId = btn.dataset.overviewStop;
+          if (!isNaN(dayNum)) {
+            if (state.itineraryMode !== 'official') {
+              switchItineraryMode('official');
+            }
+            if (state.activeDay !== dayNum) {
+              selectOfficialDay(dayNum, false);
+            }
+          }
+          if (stopId && typeof window.appOpenModal === 'function') {
+            window.appOpenModal(stopId);
+          }
+        });
+      });
+    }
   }
 
   function initDayTabs() {
@@ -14721,6 +15433,23 @@ document.addEventListener('DOMContentLoaded', () => {
         selectOfficialDay(dayNum, shouldScroll);
       });
     });
+
+    // Wire 5-Day Overview collapse/expand toggle once
+    const overviewToggleBtn = document.getElementById('btn-toggle-overview-board');
+    const overviewBoard = document.getElementById('trip-overview-board');
+    if (overviewToggleBtn && overviewBoard) {
+      overviewToggleBtn.addEventListener('click', () => {
+        state.overviewBoardCollapsed = !state.overviewBoardCollapsed;
+        if (overviewBoard.classList && typeof overviewBoard.classList.toggle === 'function') {
+          overviewBoard.classList.toggle('is-collapsed', state.overviewBoardCollapsed);
+        }
+        if (typeof overviewToggleBtn.setAttribute === 'function') {
+          overviewToggleBtn.setAttribute('aria-expanded', String(!state.overviewBoardCollapsed));
+        }
+        overviewToggleBtn.textContent = state.overviewBoardCollapsed ? '展開 5 天總覽 ▾' : '收合總覽 ▴';
+      });
+    }
+    renderTripOverviewBoard();
 
     // Wire filter drawer button and 1-click reset button
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
@@ -15266,15 +15995,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render Active Day Header Banner
     if (bannerContainer) {
+      const densityBtnHtml = `
+        <button type="button" id="btn-toggle-card-density" class="btn-density-toggle ${state.lazyCompactMode ? 'is-lazy' : ''}" data-action="toggle-card-density" aria-pressed="${state.lazyCompactMode}" title="切換精簡一覽卡片與完整圖文攻略">
+          ${state.lazyCompactMode ? '📖 切換完整圖文' : '⚡ 切換懶人精簡'}
+        </button>
+      `;
       if (state.activeDay === 0) {
         bannerContainer.innerHTML = `
           <div>
             <div class="day-header-title">🌟 5天4夜自駕行程 全景縱覽</div>
             <div class="day-header-tagline">從北谷美國村、南城好市多、週日國際通、波上宮到浦添PARCO CITY，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
           </div>
-          <div class="day-header-meta">
-            <span>📍 顯示 ${filtered.length} 處停靠點</span>
-            <span>⭐ 已收藏 ${state.favorites.length} 個最愛</span>
+          <div class="day-header-actions">
+            <div class="day-header-meta">
+              <span>📍 顯示 ${filtered.length} 處停靠點</span>
+              <span>⭐ 已收藏 ${state.favorites.length} 個最愛</span>
+            </div>
+            ${densityBtnHtml}
           </div>
         `;
       } else {
@@ -15285,18 +16022,31 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="day-header-title">Day ${dayInfo.day} · ${escapeHtml(dayInfo.title)}</div>
               <div class="day-header-tagline">${escapeHtml(dayInfo.tagline)}</div>
             </div>
-            <div class="day-header-meta">
-              <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
-              <span>📍 當日符合條件 ${filtered.length} 個節點</span>
+            <div class="day-header-actions">
+              <div class="day-header-meta">
+                <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
+                <span>📍 ${filtered.length} 站</span>
+              </div>
+              ${densityBtnHtml}
             </div>
           `;
         }
       }
+
+      const densityBtn = bannerContainer.querySelector('#btn-toggle-card-density');
+      if (densityBtn) {
+        densityBtn.addEventListener('click', () => {
+          state.lazyCompactMode = !state.lazyCompactMode;
+          safeStorageSet('okinawa_lazy_mode', state.lazyCompactMode ? '1' : '0');
+          renderTimeline();
+          showToast(state.lazyCompactMode ? '⚡ 已切換為「懶人精簡清單」' : '📖 已切換為「完整圖文攻略」');
+        });
+      }
     }
 
-    // Render Horizontal Spot Photo Quick-Strip (Swipeable on Mobile & Desktop)
+    // Render Horizontal Spot Photo Quick-Strip (Swipeable in Full Detailed Mode)
     if (photoStripContainer) {
-      if (filtered.length === 0) {
+      if (filtered.length === 0 || state.lazyCompactMode) {
         photoStripContainer.style.display = 'none';
       } else {
         photoStripContainer.style.display = 'block';
@@ -15396,11 +16146,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const isSensitiveLocked = isSensitiveSpot(item) && !state.privacyUnlocked;
       const isSensitiveUnlocked = isSensitiveSpot(item) && state.privacyUnlocked;
 
+      const isLazy = Boolean(state.lazyCompactMode);
+
       // Accurate Haversine Transit calculation
       let transitHtml = '';
       if (!isLast && nextItem && item.day === nextItem.day) {
         const transitInfo = calculateTransit(item, nextItem);
-        transitHtml = `
+        transitHtml = isLazy
+          ? `
+          <div class="transit-connector is-lazy-transit">
+            <span>${transitInfo.text}</span>
+          </div>
+        `
+          : `
           <div class="transit-connector">
             <span>${transitInfo.isWalk ? '🚶' : '🚗'}</span>
             <span>${transitInfo.text} · 下一站：<strong>${escapeHtml(nextItem.nameZh)}</strong></span>
@@ -15424,7 +16182,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const gmapBarHtml = isSensitiveLocked
         ? `<button type="button" class="btn-gmap-action btn-gmap-locked" data-action="unlock-privacy" title="輸入 4 位數密碼以解鎖精準 Google Maps 導航與民宿地址">
-             <span>🔒 解鎖民宿導航與地址</span>
+             <span>🔒 ${isLazy ? '解鎖' : '解鎖民宿導航與地址'}</span>
            </button>
            <button type="button" class="btn-card-action" data-action="modal" data-id="${escapeHtml(item.id)}" title="查看景點實景大圖與雙世代指南">
              <span>📖 詳情</span>
@@ -15452,9 +16210,9 @@ document.addEventListener('DOMContentLoaded', () => {
            </button>`;
 
       html += `
-        <div class="timeline-item" id="item-${escapeHtml(item.id)}">
+        <div class="timeline-item${isLazy ? ' is-lazy-item' : ''}" id="item-${escapeHtml(item.id)}">
           <div class="timeline-node">${item.icon}</div>
-          <div class="timeline-card ${isCollapsedMobile ? 'mobile-detail-collapsed' : ''}">
+          <div class="timeline-card ${isCollapsedMobile ? 'mobile-detail-collapsed' : ''}${isLazy ? ' is-lazy-card' : ''}">
             <!-- Real Attraction Photo Banner -->
             <div class="spot-photo-banner" data-action="modal" data-id="${escapeHtml(item.id)}" title="點擊檢視「${escapeHtml(item.nameZh)}」大圖與詳細資訊">
               <img class="spot-photo-img" src="${escapeHtml(imgMeta.image)}" data-fallback="${escapeHtml(imgMeta.imageFallback)}" alt="${escapeHtml(item.nameZh)}" loading="lazy" decoding="async" onerror="window.appHandleImgError(this)">
@@ -15480,7 +16238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="card-title-group">
-              <h3 class="card-title">${escapeHtml(item.nameZh)}</h3>
+              <h3 class="card-title" data-action="modal" data-id="${escapeHtml(item.id)}" title="點擊檢視「${escapeHtml(item.nameZh)}」完整攻略">${escapeHtml(item.nameZh)}</h3>
               <div class="card-subtitle">${escapeHtml(item.name)} · ${escapeHtml(item.nameJa)}</div>
             </div>
 
@@ -18778,6 +19536,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. 更新 UI 與重繪時間軸
     updateFlightUI(flight);
+    if (typeof renderTripOverviewBoard === 'function') renderTripOverviewBoard();
     if (typeof renderTimeline === 'function') renderTimeline();
     if (typeof renderPlannerStudio === 'function') renderPlannerStudio();
 

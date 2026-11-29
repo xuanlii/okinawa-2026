@@ -755,7 +755,9 @@ document.addEventListener('DOMContentLoaded', () => {
     privacyUnlocked: false,
     unlockedSecrets: null,
     currentModalSpotId: null,
-    mobileCompactCards: true
+    mobileCompactCards: true,
+    lazyCompactMode: safeStorageGet('okinawa_lazy_mode', '1') !== '0',
+    overviewBoardCollapsed: false
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -943,6 +945,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyPrivacyStateToData();
     updateFlightUI(getSelectedFlight());
     renderTimeline();
+    if (typeof renderTripOverviewBoard === 'function') renderTripOverviewBoard();
     showToast('✈️ 已恢復為官方推薦基準行程 (Day 1 11:00 取車 · Day 5 08:00~16:50)');
   }
 
@@ -1115,10 +1118,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollerWrap = document.getElementById('map-spots-scroller-wrap');
     const dayTabsEl = document.getElementById('day-tabs-container');
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
+    const overviewSection = document.getElementById('trip-overview-section');
 
     if (mode === 'official') {
       if (btnOfficial) btnOfficial.classList.add('active');
       if (btnPlanner) btnPlanner.classList.remove('active');
+      if (overviewSection) overviewSection.style.display = '';
       if (officialContainer) officialContainer.style.display = 'block';
       if (officialFilterControls) officialFilterControls.style.display = '';
       if (dayTabsEl) dayTabsEl.style.display = '';
@@ -1131,6 +1136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       if (btnOfficial) btnOfficial.classList.remove('active');
       if (btnPlanner) btnPlanner.classList.add('active');
+      if (overviewSection) overviewSection.style.display = 'none';
       if (officialContainer) officialContainer.style.display = 'none';
       if (officialFilterControls) officialFilterControls.style.display = 'none';
       if (dayTabsEl) dayTabsEl.style.display = 'none';
@@ -1318,6 +1324,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    renderTripOverviewBoard();
     renderTimeline();
     updateMapMarkers();
     updateCategoryPillCounts();
@@ -1407,6 +1414,127 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryTextEl.textContent = '';
       }
     }
+
+    const filterControls = document.getElementById('official-filter-controls');
+    if (filterControls && filterControls.classList && typeof filterControls.classList.toggle === 'function') {
+      filterControls.classList.toggle('filters-open', Boolean(state.mobileFiltersOpen || activeParts.length > 0));
+    }
+  }
+
+  function getShortSpotLabel(item) {
+    if (!item) return '';
+    if (item.spotId === 'spot-ocean-tree') return 'Ocean Tree';
+    if (item.spotId === 'spot-toyota') return item.id === 'd5-5' ? 'Toyota 還車' : 'Toyota 取車';
+    const shortMap = {
+      'spot-depo-island-parking': 'Depo D 停車',
+      'spot-american-village': '北谷美國村',
+      'spot-costco-nanjo': 'COSTCO 好市多',
+      'spot-itoman-fish': '糸滿魚市場',
+      'spot-kokusai-dori': '週日國際通',
+      'spot-makishi-market': '第一牧志市場',
+      'spot-itoman-gyomin': '糸滿漁民食堂',
+      'spot-naminoue-shrine': '波上宮',
+      'spot-dfs-okinawa': 'DFS 免稅店',
+      'spot-eibun-soba': '沖繩麵 EIBUN',
+      'spot-sports-depo': 'Sports Depo',
+      'spot-senagajima': '瀨長島夕陽',
+      'spot-maxvalu': '美思佰樂超市',
+      'spot-daruma-temple': '西來院 達磨寺',
+      'spot-seven-eleven-shuri': '7-11 鮮奶茶',
+      'spot-jojoen': '敘敘苑燒肉',
+      'spot-parco-city': 'PARCO CITY',
+      'spot-workman-plus': 'Workman Plus',
+      'spot-katsunoya': 'かつ乃屋豬排',
+      'spot-tonkatsu-koyaji': '小やじ豬排',
+      'spot-toyosaki-roadside': '道之驛 豐崎',
+      'spot-aeon-naha': '永旺 那霸店',
+      'spot-tondo-ramen': '通堂拉麵',
+      'spot-naha-airport': '那霸機場'
+    };
+    if (item.spotId && Object.prototype.hasOwnProperty.call(shortMap, item.spotId)) {
+      return shortMap[item.spotId];
+    }
+    return item.nameZh || item.name || '';
+  }
+
+  function renderTripOverviewBoard() {
+    const board = document.getElementById('trip-overview-board');
+    if (!board || typeof DAY_SUMMARIES === 'undefined' || typeof SCHEDULE_ITEMS === 'undefined') return;
+
+    const shortThemeMap = {
+      1: '北谷美國村 × 好市多',
+      2: '魚市場 × 週日國際通',
+      3: '波上宮 × DFS × 瀨長島',
+      4: '敘敘苑 × PARCO 5H',
+      5: '永旺 × 通堂 × 返台'
+    };
+
+    board.innerHTML = DAY_SUMMARIES.map(d => {
+      const dayStops = SCHEDULE_ITEMS.filter(it => it.day === d.day);
+      const isSelected = state.activeDay === d.day;
+      const isAllMode = state.activeDay === 0;
+      const dateParts = String(d.date || '').split('/');
+      const mmdd = dateParts.length === 3 ? `${dateParts[1]}/${dateParts[2]}` : d.date;
+      const shortDay = String(d.dayOfWeek || '').replace('星期', '');
+      const cardCls = `overview-day-card${isSelected ? ' is-active' : ''}${isAllMode ? ' is-all-mode' : ''}`;
+
+      const rowsHtml = dayStops.map(stop => {
+        const label = getShortSpotLabel(stop);
+        return `
+          <button type="button" class="overview-stop-row" data-overview-day="${d.day}" data-overview-stop="${escapeHtml(stop.id)}" title="${escapeHtml(stop.time)} ${escapeHtml(stop.nameZh || stop.name)}（點擊看詳情）">
+            <span class="ov-time">${escapeHtml(stop.time)}</span>
+            <span class="ov-name">${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="${cardCls}">
+          <button type="button" class="overview-day-head" data-overview-day="${d.day}" title="點擊查看 Day ${d.day} 完整行程與地圖">
+            <div class="overview-day-top">
+              <span class="overview-day-badge">Day ${d.day}</span>
+              <span class="overview-day-date">${escapeHtml(mmdd)} (${escapeHtml(shortDay)})</span>
+              <span class="overview-day-count">${dayStops.length}站</span>
+            </div>
+            <div class="overview-day-theme">${escapeHtml(shortThemeMap[d.day] || d.title)}</div>
+          </button>
+          <div class="overview-stop-list">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (typeof board.querySelectorAll === 'function') {
+      board.querySelectorAll('.overview-day-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayNum = parseInt(btn.dataset.overviewDay, 10);
+          if (isNaN(dayNum)) return;
+          if (state.itineraryMode !== 'official') {
+            switchItineraryMode('official');
+          }
+          selectOfficialDay(dayNum, true);
+        });
+      });
+
+      board.querySelectorAll('.overview-stop-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayNum = parseInt(btn.dataset.overviewDay, 10);
+          const stopId = btn.dataset.overviewStop;
+          if (!isNaN(dayNum)) {
+            if (state.itineraryMode !== 'official') {
+              switchItineraryMode('official');
+            }
+            if (state.activeDay !== dayNum) {
+              selectOfficialDay(dayNum, false);
+            }
+          }
+          if (stopId && typeof window.appOpenModal === 'function') {
+            window.appOpenModal(stopId);
+          }
+        });
+      });
+    }
   }
 
   function initDayTabs() {
@@ -1445,6 +1573,23 @@ document.addEventListener('DOMContentLoaded', () => {
         selectOfficialDay(dayNum, shouldScroll);
       });
     });
+
+    // Wire 5-Day Overview collapse/expand toggle once
+    const overviewToggleBtn = document.getElementById('btn-toggle-overview-board');
+    const overviewBoard = document.getElementById('trip-overview-board');
+    if (overviewToggleBtn && overviewBoard) {
+      overviewToggleBtn.addEventListener('click', () => {
+        state.overviewBoardCollapsed = !state.overviewBoardCollapsed;
+        if (overviewBoard.classList && typeof overviewBoard.classList.toggle === 'function') {
+          overviewBoard.classList.toggle('is-collapsed', state.overviewBoardCollapsed);
+        }
+        if (typeof overviewToggleBtn.setAttribute === 'function') {
+          overviewToggleBtn.setAttribute('aria-expanded', String(!state.overviewBoardCollapsed));
+        }
+        overviewToggleBtn.textContent = state.overviewBoardCollapsed ? '展開 5 天總覽 ▾' : '收合總覽 ▴';
+      });
+    }
+    renderTripOverviewBoard();
 
     // Wire filter drawer button and 1-click reset button
     const toggleFiltersBtn = document.getElementById('btn-toggle-filters');
@@ -1990,15 +2135,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render Active Day Header Banner
     if (bannerContainer) {
+      const densityBtnHtml = `
+        <button type="button" id="btn-toggle-card-density" class="btn-density-toggle ${state.lazyCompactMode ? 'is-lazy' : ''}" data-action="toggle-card-density" aria-pressed="${state.lazyCompactMode}" title="切換精簡一覽卡片與完整圖文攻略">
+          ${state.lazyCompactMode ? '📖 切換完整圖文' : '⚡ 切換懶人精簡'}
+        </button>
+      `;
       if (state.activeDay === 0) {
         bannerContainer.innerHTML = `
           <div>
             <div class="day-header-title">🌟 5天4夜自駕行程 全景縱覽</div>
             <div class="day-header-tagline">從北谷美國村、南城好市多、週日國際通、波上宮到浦添PARCO CITY，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
           </div>
-          <div class="day-header-meta">
-            <span>📍 顯示 ${filtered.length} 處停靠點</span>
-            <span>⭐ 已收藏 ${state.favorites.length} 個最愛</span>
+          <div class="day-header-actions">
+            <div class="day-header-meta">
+              <span>📍 顯示 ${filtered.length} 處停靠點</span>
+              <span>⭐ 已收藏 ${state.favorites.length} 個最愛</span>
+            </div>
+            ${densityBtnHtml}
           </div>
         `;
       } else {
@@ -2009,18 +2162,31 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="day-header-title">Day ${dayInfo.day} · ${escapeHtml(dayInfo.title)}</div>
               <div class="day-header-tagline">${escapeHtml(dayInfo.tagline)}</div>
             </div>
-            <div class="day-header-meta">
-              <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
-              <span>📍 當日符合條件 ${filtered.length} 個節點</span>
+            <div class="day-header-actions">
+              <div class="day-header-meta">
+                <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
+                <span>📍 ${filtered.length} 站</span>
+              </div>
+              ${densityBtnHtml}
             </div>
           `;
         }
       }
+
+      const densityBtn = bannerContainer.querySelector('#btn-toggle-card-density');
+      if (densityBtn) {
+        densityBtn.addEventListener('click', () => {
+          state.lazyCompactMode = !state.lazyCompactMode;
+          safeStorageSet('okinawa_lazy_mode', state.lazyCompactMode ? '1' : '0');
+          renderTimeline();
+          showToast(state.lazyCompactMode ? '⚡ 已切換為「懶人精簡清單」' : '📖 已切換為「完整圖文攻略」');
+        });
+      }
     }
 
-    // Render Horizontal Spot Photo Quick-Strip (Swipeable on Mobile & Desktop)
+    // Render Horizontal Spot Photo Quick-Strip (Swipeable in Full Detailed Mode)
     if (photoStripContainer) {
-      if (filtered.length === 0) {
+      if (filtered.length === 0 || state.lazyCompactMode) {
         photoStripContainer.style.display = 'none';
       } else {
         photoStripContainer.style.display = 'block';
@@ -2120,11 +2286,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const isSensitiveLocked = isSensitiveSpot(item) && !state.privacyUnlocked;
       const isSensitiveUnlocked = isSensitiveSpot(item) && state.privacyUnlocked;
 
+      const isLazy = Boolean(state.lazyCompactMode);
+
       // Accurate Haversine Transit calculation
       let transitHtml = '';
       if (!isLast && nextItem && item.day === nextItem.day) {
         const transitInfo = calculateTransit(item, nextItem);
-        transitHtml = `
+        transitHtml = isLazy
+          ? `
+          <div class="transit-connector is-lazy-transit">
+            <span>${transitInfo.text}</span>
+          </div>
+        `
+          : `
           <div class="transit-connector">
             <span>${transitInfo.isWalk ? '🚶' : '🚗'}</span>
             <span>${transitInfo.text} · 下一站：<strong>${escapeHtml(nextItem.nameZh)}</strong></span>
@@ -2148,7 +2322,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const gmapBarHtml = isSensitiveLocked
         ? `<button type="button" class="btn-gmap-action btn-gmap-locked" data-action="unlock-privacy" title="輸入 4 位數密碼以解鎖精準 Google Maps 導航與民宿地址">
-             <span>🔒 解鎖民宿導航與地址</span>
+             <span>🔒 ${isLazy ? '解鎖' : '解鎖民宿導航與地址'}</span>
            </button>
            <button type="button" class="btn-card-action" data-action="modal" data-id="${escapeHtml(item.id)}" title="查看景點實景大圖與雙世代指南">
              <span>📖 詳情</span>
@@ -2176,9 +2350,9 @@ document.addEventListener('DOMContentLoaded', () => {
            </button>`;
 
       html += `
-        <div class="timeline-item" id="item-${escapeHtml(item.id)}">
+        <div class="timeline-item${isLazy ? ' is-lazy-item' : ''}" id="item-${escapeHtml(item.id)}">
           <div class="timeline-node">${item.icon}</div>
-          <div class="timeline-card ${isCollapsedMobile ? 'mobile-detail-collapsed' : ''}">
+          <div class="timeline-card ${isCollapsedMobile ? 'mobile-detail-collapsed' : ''}${isLazy ? ' is-lazy-card' : ''}">
             <!-- Real Attraction Photo Banner -->
             <div class="spot-photo-banner" data-action="modal" data-id="${escapeHtml(item.id)}" title="點擊檢視「${escapeHtml(item.nameZh)}」大圖與詳細資訊">
               <img class="spot-photo-img" src="${escapeHtml(imgMeta.image)}" data-fallback="${escapeHtml(imgMeta.imageFallback)}" alt="${escapeHtml(item.nameZh)}" loading="lazy" decoding="async" onerror="window.appHandleImgError(this)">
@@ -2204,7 +2378,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="card-title-group">
-              <h3 class="card-title">${escapeHtml(item.nameZh)}</h3>
+              <h3 class="card-title" data-action="modal" data-id="${escapeHtml(item.id)}" title="點擊檢視「${escapeHtml(item.nameZh)}」完整攻略">${escapeHtml(item.nameZh)}</h3>
               <div class="card-subtitle">${escapeHtml(item.name)} · ${escapeHtml(item.nameJa)}</div>
             </div>
 
@@ -5502,6 +5676,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. 更新 UI 與重繪時間軸
     updateFlightUI(flight);
+    if (typeof renderTripOverviewBoard === 'function') renderTripOverviewBoard();
     if (typeof renderTimeline === 'function') renderTimeline();
     if (typeof renderPlannerStudio === 'function') renderPlannerStudio();
 
