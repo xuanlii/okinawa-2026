@@ -8359,6 +8359,35 @@ body {
   background: var(--primary-light);
 }
 
+.trip-overview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-brochure-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-brochure-download:hover {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
 .trip-overview-board {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -8950,9 +8979,12 @@ body {
           <h2 class="trip-overview-title">5 天行程懶人總覽</h2>
           <span class="trip-overview-hint">點擊任一天切換詳細與地圖 · 點擊景點看攻略</span>
         </div>
-        <button type="button" id="btn-toggle-overview-board" class="btn-overview-toggle" aria-expanded="true" aria-controls="trip-overview-board">
-          收合總覽 ▴
-        </button>
+        <div class="trip-overview-actions">
+          <a href="dist/okinawa-trip-2026-brochure.pdf" download="2026沖繩5天4夜自駕行程手冊.pdf" class="btn-brochure-download" title="下載精美 A4 行程手冊 PDF 方便分享">📄 下載 PDF 手冊</a>
+          <button type="button" id="btn-toggle-overview-board" class="btn-overview-toggle" aria-expanded="true" aria-controls="trip-overview-board">
+            收合總覽 ▴
+          </button>
+        </div>
       </div>
       <div class="trip-overview-board" id="trip-overview-board">
         <!-- Populated dynamically by app.js -->
@@ -9931,6 +9963,7 @@ body {
         <a href="#schedule-section">行程規劃</a>
         <a href="#map-section">互動地圖</a>
         <a href="#toolkit-section">行前錦囊</a>
+        <a href="dist/okinawa-trip-2026-brochure.pdf" download="2026沖繩5天4夜自駕行程手冊.pdf">下載 PDF 手冊</a>
         <a href="#chictrip-section" data-sensitive-chictrip="link">去趣 ChicTrip</a>
       </div>
       <p style="margin-bottom: 0.5rem;">

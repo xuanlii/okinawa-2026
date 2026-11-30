@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>2026/12 沖繩 5天4夜自駕行程手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --paper: #F3F5F4;
+  --surface: #FFFFFF;
+  --surface-soft: #EBF0F2;
+  --ink: #11161A;
+  --ink2: #2C353D;
+  --mute: #4A5560;
+  --hair: #D5DCE0;
+  --indigo: #1E3A5F;
+  --indigo-deep: #152B47;
+  --indigo-soft: rgba(30, 58, 95, 0.08);
+  --persimmon: #B34722;
+  --persimmon-text: #8A2E0F;
+  --persimmon-soft: rgba(179, 71, 34, 0.09);
+  --sage: #1B5E3A;
+  --sage-soft: rgba(27, 94, 58, 0.09);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", -apple-system, sans-serif;
+  --font-serif: "Fraunces", "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-mono: "Google Sans Code", "SF Mono", "Noto Sans TC", monospace;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #DCE2E5;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 9.5pt;
+  line-height: 1.42;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ico {
+  display: inline-block;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
+}
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 12px auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10mm 11.5mm 8mm;
+  box-shadow: 0 12px 32px rgba(17, 22, 26, 0.14);
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@media print {
+  html, body {
+    background: var(--paper);
+  }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+/* Running Top & Bottom Chrome (Pages 2-9) */
+.sheet-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--indigo) 72%, var(--persimmon) 72%, var(--persimmon) 100%);
+}
+
+.sheet-head {
+  height: 6mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 1.5mm;
+  margin-bottom: 3mm;
+  flex-shrink: 0;
+}
+
+.sheet-head-kicker {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.sheet-head-page {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-foot {
+  height: 5.5mm;
+  margin-top: 2.5mm;
+  border-top: 1px solid var(--hair);
+  padding-top: 1.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: var(--mute);
+  flex-shrink: 0;
+}
+
+.sheet-foot a {
+  color: var(--indigo);
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   PAGE 1: EDITORIAL COVER
+   ========================================================================== */
+.sheet-cover {
+  padding: 11mm 12mm 9mm;
+}
+
+.cover-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--indigo);
+  padding-bottom: 3mm;
+  margin-bottom: 5mm;
+}
+
+.cover-brand {
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  color: var(--indigo);
+  text-transform: uppercase;
+}
+
+.cover-edition-pill {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  border: 1px solid rgba(179, 71, 34, 0.25);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.cover-hero-text {
+  margin-bottom: 4.5mm;
+}
+
+.cover-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2.5mm;
+}
+
+.cover-date-pill {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 500;
+  background: var(--indigo);
+  color: #FFFFFF;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+}
+
+.cover-eyebrow {
+  font-size: 8.2pt;
+  font-weight: 600;
+  color: var(--mute);
+  letter-spacing: 0.04em;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 27pt;
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin-bottom: 2.2mm;
+}
+
+.cover-title .accent-word {
+  color: var(--persimmon);
+}
+
+.cover-subtitle {
+  font-size: 9.8pt;
+  color: var(--ink2);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* 4-Photo Editorial Collage */
+.cover-collage {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 3mm;
+  height: 114mm;
+  margin-bottom: 4.5mm;
+}
+
+.collage-tile {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+}
+
+.collage-tile.main-tile {
+  grid-row: 1 / 4;
+}
+
+.collage-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collage-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 10px 7px;
+  background: linear-gradient(to top, rgba(17, 22, 26, 0.80) 0%, rgba(17, 22, 26, 0.35) 55%, rgba(17, 22, 26, 0) 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.collage-caption-title {
+  font-size: 8.4pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.collage-caption-day {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* KPI Strip */
+.cover-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+  margin-bottom: 4mm;
+}
+
+.cover-kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.8mm 3.2mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-kpi-num {
+  font-family: var(--font-serif);
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1.1;
+}
+
+.cover-kpi-label {
+  font-size: 7.6pt;
+  color: var(--mute);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* 5-Day Theme Preview Ribbon */
+.cover-themes-box {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 3.2mm 4mm;
+  margin-bottom: 4mm;
+}
+
+.cover-themes-heading {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  letter-spacing: 0.08em;
+  color: var(--persimmon-text);
+  font-weight: 600;
+  margin-bottom: 2mm;
+}
+
+.cover-themes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.cover-theme-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 8.1pt;
+  line-height: 1.35;
+}
+
+.cover-theme-day {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.cover-theme-name {
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.cover-theme-desc {
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cover Footer Split */
+.cover-footer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3mm;
+  margin-top: auto;
+}
+
+.cover-stay-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 3.2mm 3.8mm;
+}
+
+.cover-stay-title {
+  font-size: 8.4pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.2mm;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cover-stay-desc {
+  font-size: 7.5pt;
+  color: var(--ink2);
+  line-height: 1.42;
+}
+
+.cover-cta-card {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 3.2mm 4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-cta-top {
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cover-cta-sub {
+  font-size: 7.3pt;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 1mm;
+}
+
+.cover-cta-link {
+  display: inline-block;
+  margin-top: 2mm;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  padding: 2.5px 9px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   SHARED SECTION HEADERS
+   ========================================================================== */
+.sec-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2.4mm;
+}
+
+.sec-title {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.sec-title-sub {
+  font-size: 7.8pt;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   PAGE 2: 5-DAY MASTER MATRIX & MAPCODE CHEAT SHEET
+   ========================================================================== */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4mm;
+  margin-bottom: 3.5mm;
+}
+
+.matrix-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 2.4mm 2.8mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.matrix-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--surface-soft);
+  padding-bottom: 1.4mm;
+  margin-bottom: 1.5mm;
+}
+
+.matrix-day-pill {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--indigo);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.matrix-day-date {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  color: var(--mute);
+}
+
+.matrix-day-title {
+  font-size: 7.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 1.5mm;
+}
+
+.matrix-stop-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05mm;
+}
+
+.matrix-stop-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7.15pt;
+  line-height: 1.26;
+}
+
+.matrix-time {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  color: var(--indigo);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.matrix-name {
+  color: var(--ink2);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.matrix-dur {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  color: var(--mute);
+  flex-shrink: 0;
+}
+
+.matrix-ab-tag {
+  font-family: var(--font-mono);
+  font-size: 6.1pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 0 3px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.matrix-lock-pill {
+  font-family: var(--font-mono);
+  font-size: 6pt;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 0 3.5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.matrix-card-flight {
+  background: linear-gradient(155deg, #FFFFFF 0%, #EEF2F5 100%);
+  border-color: rgba(30, 58, 95, 0.25);
+}
+
+.flight-pill-title {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flight-block {
+  font-size: 7.15pt;
+  color: var(--ink2);
+  line-height: 1.38;
+  margin-bottom: 1.4mm;
+}
+
+.flight-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+/* MapCode Cheat Sheet Table */
+.mc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5mm;
+}
+
+.mc-table-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 2mm 2.5mm;
+}
+
+.mc-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 82px 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 1.15mm 0;
+  border-bottom: 1px solid #EEF2F4;
+  font-size: 7.2pt;
+}
+
+.mc-row:last-child {
+  border-bottom: none;
+}
+
+.mc-day {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  text-align: center;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+.mc-name {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-code {
+  font-family: var(--font-mono);
+  font-size: 6.7pt;
+  font-weight: 500;
+  color: var(--ink2);
+  background: var(--surface-soft);
+  padding: 1px 4px;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mc-link {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  color: var(--persimmon-text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.mc-lock-banner {
+  margin-top: 2mm;
+  background: var(--surface-soft);
+  border: 1px dashed rgba(30, 58, 95, 0.35);
+  border-radius: 7px;
+  padding: 1.8mm 3mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.4pt;
+  color: var(--ink2);
+}
+
+.mc-lock-banner a {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 600;
+  color: var(--indigo);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   PAGES 3-7: DAY-BY-DAY EDITORIAL SPREADS
+   ========================================================================== */
+.day-banner {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 2.6mm 3.8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2.3mm;
+  flex-shrink: 0;
+}
+
+.day-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.day-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 1.5mm 3mm;
+  min-width: 50px;
+  flex-shrink: 0;
+}
+
+.day-num-label {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.day-num-val {
+  font-family: var(--font-serif);
+  font-size: 16.5pt;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.day-banner-meta {
+  min-width: 0;
+}
+
+.day-date-line {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 1px;
+}
+
+.day-banner-title {
+  font-family: var(--font-serif);
+  font-size: 11.2pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.day-banner-tagline {
+  font-size: 7.35pt;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 1px;
+}
+
+.day-banner-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.day-stat-pill {
+  font-family: var(--font-mono);
+  font-size: 6.9pt;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.day-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.stop-anchor-bar {
+  background: var(--surface-soft);
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  padding: 1.35mm 2.5mm;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stop-anchor-thumb {
+  width: 34px;
+  height: 23px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--hair);
+}
+
+.stop-anchor-time {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: var(--indigo);
+  flex-shrink: 0;
+}
+
+.stop-anchor-dur {
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  color: var(--mute);
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  padding: 0.5px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.stop-anchor-title {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.stop-anchor-note {
+  font-size: 7pt;
+  color: var(--mute);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stop-anchor-lock {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.stop-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.2mm 2.7mm;
+  display: flex;
+  gap: 2.8mm;
+  align-items: stretch;
+}
+
+.stop-card-thumb-wrap {
+  width: 30mm;
+  height: 21mm;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.stop-card-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stop-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stop-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 0.9mm;
+}
+
+.stop-time {
+  font-family: var(--font-mono);
+  font-size: 8.1pt;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--indigo);
+  padding: 0.8px 6px;
+  border-radius: 4px;
+}
+
+.stop-dur {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  font-weight: 500;
+  color: var(--ink2);
+  background: var(--surface-soft);
+  padding: 0.8px 5px;
+  border-radius: 4px;
+}
+
+.stop-cat {
+  font-size: 6.7pt;
+  font-weight: 600;
+  padding: 0.8px 5.5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cat-food { background: var(--persimmon-soft); color: var(--persimmon-text); }
+.cat-shopping { background: var(--indigo-soft); color: var(--indigo); }
+.cat-attraction { background: var(--sage-soft); color: var(--sage); }
+.cat-transport { background: #E9EFF2; color: var(--ink2); }
+.cat-hotel { background: #EFECE6; color: #684D24; }
+
+.stop-alt-badge {
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  border: 1px solid rgba(179, 71, 34, 0.3);
+  padding: 0.5px 5.5px;
+  border-radius: 999px;
+}
+
+.stop-titles {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 0.8mm;
+  flex-wrap: wrap;
+}
+
+.stop-name-zh {
+  font-size: 8.9pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.22;
+}
+
+.stop-name-ja {
+  font-size: 7pt;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.stop-desc {
+  font-size: 7.4pt;
+  color: var(--ink2);
+  line-height: 1.35;
+  margin-bottom: 0.85mm;
+}
+
+.stop-tips {
+  font-size: 7.05pt;
+  color: var(--persimmon-text);
+  background: rgba(179, 71, 34, 0.055);
+  border-left: 2.5px solid var(--persimmon);
+  padding: 0.65mm 2mm;
+  border-radius: 0 4px 4px 0;
+  line-height: 1.31;
+  margin-bottom: 0.9mm;
+}
+
+.stop-harmony {
+  font-size: 6.9pt;
+  color: var(--sage);
+  background: rgba(27, 94, 58, 0.06);
+  border-left: 2.5px solid var(--sage);
+  padding: 0.55mm 2mm;
+  border-radius: 0 4px 4px 0;
+  line-height: 1.29;
+  margin-bottom: 0.9mm;
+}
+
+.stop-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid #EEF2F4;
+  padding-top: 0.85mm;
+}
+
+.stop-foot-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stop-mapcode {
+  font-family: var(--font-mono);
+  font-size: 6.7pt;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.stop-addr {
+  font-size: 6.8pt;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stop-gmap-link {
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Transit Connector */
+.transit-leg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.3mm;
+  position: relative;
+}
+
+.transit-leg::before {
+  content: "";
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  top: 50%;
+  border-top: 1px dashed #C7D1D7;
+}
+
+.transit-pill {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 0.2mm 2.6mm;
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  color: var(--mute);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Density adjustments per day */
+.day-stops-6 .stop-card { padding: 2.15mm 2.8mm; }
+.day-stops-6 .stop-card-thumb-wrap { width: 30.5mm; height: 21mm; }
+.day-stops-6 .stop-harmony { padding: 0.45mm 1.8mm; margin-bottom: 0.65mm; font-size: 6.75pt; }
+.day-stops-6 .stop-tips { padding: 0.5mm 1.8mm; margin-bottom: 0.65mm; }
+.day-stops-6 .transit-leg { height: 4.4mm; }
+
+.day-stops-7 .stop-card { padding: 2.35mm 2.9mm; }
+.day-stops-7 .stop-card-thumb-wrap { width: 31mm; height: 22mm; }
+.day-stops-7 .transit-leg { height: 4.5mm; }
+
+.day-stops-8 .stop-card { padding: 1.9mm 2.5mm; }
+.day-stops-8 .stop-card-thumb-wrap { width: 27mm; height: 18.8mm; }
+.day-stops-8 .stop-desc { font-size: 7.2pt; line-height: 1.3; margin-bottom: 0.65mm; }
+.day-stops-8 .stop-tips { font-size: 6.85pt; padding: 0.5mm 1.8mm; margin-bottom: 0.65mm; }
+.day-stops-8 .transit-leg { height: 3.7mm; }
+
+.day-stops-9 .day-banner { padding: 2.1mm 3.2mm; margin-bottom: 1.7mm; }
+.day-stops-9 .day-num-val { font-size: 14.5pt; }
+.day-stops-9 .day-banner-title { font-size: 10.2pt; }
+.day-stops-9 .stop-anchor-bar { padding: 1.05mm 2.2mm; }
+.day-stops-9 .stop-anchor-thumb { width: 28px; height: 19px; }
+.day-stops-9 .stop-card { padding: 1.42mm 2.2mm; gap: 2.2mm; }
+.day-stops-9 .stop-card-thumb-wrap { width: 23.5mm; height: 16.5mm; }
+.day-stops-9 .stop-card-top { margin-bottom: 0.55mm; }
+.day-stops-9 .stop-time { font-size: 7.5pt; padding: 0.5px 5px; }
+.day-stops-9 .stop-titles { margin-bottom: 0.45mm; }
+.day-stops-9 .stop-name-zh { font-size: 8.2pt; }
+.day-stops-9 .stop-name-ja { font-size: 6.5pt; }
+.day-stops-9 .stop-desc { font-size: 6.95pt; line-height: 1.26; margin-bottom: 0.5mm; }
+.day-stops-9 .stop-tips { font-size: 6.65pt; padding: 0.4mm 1.6mm; margin-bottom: 0.55mm; line-height: 1.24; }
+.day-stops-9 .stop-card-foot { padding-top: 0.55mm; }
+.day-stops-9 .transit-leg { height: 3.1mm; }
+
+.ab-choice-box {
+  border: 1.2px dashed var(--persimmon);
+  background: rgba(179, 71, 34, 0.035);
+  border-radius: 9px;
+  padding: 1.3mm 1.8mm 1.5mm;
+}
+
+.ab-choice-head {
+  font-size: 6.8pt;
+  font-weight: 700;
+  color: var(--persimmon-text);
+  margin-bottom: 1mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ab-divider {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  padding: 0.65mm 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.day5-summary-callout {
+  margin-top: 2.5mm;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 3.5px solid var(--indigo);
+  border-radius: 8px;
+  padding: 2mm 3mm;
+  font-size: 7.25pt;
+  color: var(--ink2);
+  line-height: 1.34;
+}
+
+/* ==========================================================================
+   PAGE 8: GOURMET BUCKET LIST & CROSS-GENERATION RULES
+   ========================================================================== */
+.food-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5mm;
+  margin-bottom: 4mm;
+}
+
+.food-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.1mm 2.5mm;
+  display: flex;
+  gap: 2.5mm;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.food-card-wide {
+  grid-column: 1 / 3;
+}
+
+.food-thumb {
+  width: 24mm;
+  height: 18mm;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--hair);
+  flex-shrink: 0;
+}
+
+.food-card-wide .food-thumb {
+  width: 30mm;
+  height: 16mm;
+}
+
+.food-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.food-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 0.8mm;
+}
+
+.food-name {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.food-day-badge {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.food-desc {
+  font-size: 7.3pt;
+  color: var(--ink2);
+  line-height: 1.34;
+  margin-bottom: 0.9mm;
+}
+
+.food-mc {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  color: var(--indigo);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.3mm 3mm;
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+
+.rule-num {
+  font-family: var(--font-serif);
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--sage);
+  background: var(--sage-soft);
+  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.rule-title {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.8mm;
+}
+
+.rule-desc {
+  font-size: 7.45pt;
+  color: var(--ink2);
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   PAGE 9: WEATHER, DRIVING RULES, PACKING CHECKLIST & COLOPHON
+   ========================================================================== */
+.prep-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3mm;
+  margin-bottom: 3.5mm;
+}
+
+.prep-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.8mm 3.2mm;
+}
+
+.prep-card-head {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.weather-temp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 1.5mm 0 1.8mm;
+}
+
+.weather-temp {
+  font-family: var(--font-serif);
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1;
+}
+
+.weather-season {
+  font-size: 7.4pt;
+  font-weight: 600;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+}
+
+.weather-clothing {
+  font-size: 7.45pt;
+  color: var(--ink2);
+  line-height: 1.38;
+  margin-bottom: 2mm;
+}
+
+.weather-bullets {
+  padding-left: 14px;
+  font-size: 7.2pt;
+  color: var(--mute);
+  line-height: 1.36;
+}
+
+.weather-bullets li + li {
+  margin-top: 1.2mm;
+}
+
+.driving-alert {
+  background: var(--persimmon-soft);
+  border: 1px solid rgba(179, 71, 34, 0.25);
+  border-radius: 7px;
+  padding: 1.6mm 2.3mm;
+  font-size: 7.3pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  line-height: 1.34;
+  margin: 1.5mm 0 2mm;
+}
+
+.driving-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+
+.driving-rule-item {
+  font-size: 7.2pt;
+  color: var(--ink2);
+  line-height: 1.34;
+}
+
+.driving-rule-item strong {
+  color: var(--indigo);
+}
+
+.packing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.6mm;
+  margin-bottom: 3.5mm;
+}
+
+.packing-cat-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  padding: 2.5mm 3mm;
+}
+
+.packing-cat-head {
+  font-size: 8.3pt;
+  font-weight: 700;
+  color: var(--indigo);
+  border-bottom: 1px solid var(--surface-soft);
+  padding-bottom: 1.3mm;
+  margin-bottom: 1.6mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.packing-cat-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.packing-cat-count {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.packing-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35mm;
+}
+
+.packing-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 7.25pt;
+  color: var(--ink2);
+  line-height: 1.32;
+}
+
+.packing-box {
+  width: 9px;
+  height: 9px;
+  border: 1.3px solid var(--indigo);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: #FFFFFF;
+}
+
+.packing-essential {
+  font-size: 6.1pt;
+  font-weight: 700;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 0 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.back-colophon {
+  margin-top: auto;
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 3.3mm 4.2mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.colophon-title {
+  font-family: var(--font-serif);
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 1mm;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.colophon-desc {
+  font-size: 7.4pt;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.4;
+}
+
+.colophon-btn {
+  background: #FFFFFF;
+  color: var(--indigo);
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 2.5mm 3.5mm;
+  border-radius: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<section class="sheet sheet-cover">
+  <div class="sheet-top-bar"></div>
+  <div class="cover-masthead">
+    <div class="cover-brand">OKINAWA WINTER ROAD TRIP · 2026 EDITION</div>
+    <div class="cover-edition-pill">5 DAYS · 4 NIGHTS · 分享閱讀版</div>
+  </div>
+
+  <div class="cover-hero-text">
+    <div class="cover-date-row">
+      <span class="cover-date-pill">2026/12/12 (六) - 2026/12/16 (三)</span>
+      <span class="cover-eyebrow">跨世代自駕慢活手冊 · 去趣最新路線同步</span>
+    </div>
+    <h1 class="cover-title">2026/12 沖繩 <span class="accent-word">冬日自駕行程手冊</span></h1>
+    <p class="cover-subtitle">北谷美國村 × 糸滿魚市場 × 週日國際通與牧志市場 × 波上宮 × 瀨長島夕陽 × PARCO CITY</p>
+  </div>
+
+  <div class="cover-collage">
+    <div class="collage-tile main-tile">
+      <img src="../images/spots/spot-naminoue-shrine.jpg" alt="波上宮">
+      <div class="collage-caption">
+        <span class="collage-caption-title"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 波上宮・琉球八社懸崖海景神社</span>
+        <span class="collage-caption-day">DAY 03</span>
+      </div>
+    </div>
+    <div class="collage-tile">
+      <img src="../images/spots/spot-american-village.jpg" alt="北谷美濱美國村">
+      <div class="collage-caption">
+        <span class="collage-caption-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 北谷美濱 美國村</span>
+        <span class="collage-caption-day">DAY 01</span>
+      </div>
+    </div>
+    <div class="collage-tile">
+      <img src="../images/spots/spot-senagajima.jpg" alt="瀨長島 Umikaji Terrace">
+      <div class="collage-caption">
+        <span class="collage-caption-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> 瀨長島・沖繩小希臘</span>
+        <span class="collage-caption-day">DAY 03</span>
+      </div>
+    </div>
+    <div class="collage-tile">
+      <img src="../images/spots/spot-parco-city.jpg" alt="PARCO CITY">
+      <div class="collage-caption">
+        <span class="collage-caption-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 浦添西海岸 PARCO CITY</span>
+        <span class="collage-caption-day">DAY 04</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-kpi-grid">
+    <div class="cover-kpi-card">
+      <div class="cover-kpi-num">36 處</div>
+      <div class="cover-kpi-label">官方行程節點總覽</div>
+    </div>
+    <div class="cover-kpi-card">
+      <div class="cover-kpi-num">10 大</div>
+      <div class="cover-kpi-label">特色商場與超市採購</div>
+    </div>
+    <div class="cover-kpi-card">
+      <div class="cover-kpi-num">7 處</div>
+      <div class="cover-kpi-label">海味燒肉與老饕名店</div>
+    </div>
+    <div class="cover-kpi-card">
+      <div class="cover-kpi-num">16–22°C</div>
+      <div class="cover-kpi-label">12 月冬日乾爽海風</div>
+    </div>
+  </div>
+
+  <div class="cover-themes-box">
+    <div class="cover-themes-heading">FIVE-DAY ITINERARY OVERVIEW · 五日路線精華預覽</div>
+    <div class="cover-themes-list">
+      <div class="cover-theme-row">
+          <span class="cover-theme-day">DAY 01</span>
+          <span class="cover-theme-name">12/12 星期六</span>
+          <span class="cover-theme-desc">首日啟程・北谷美國村漫遊・南城好市多採購</span>
+        </div>
+<div class="cover-theme-row">
+          <span class="cover-theme-day">DAY 02</span>
+          <span class="cover-theme-name">12/13 星期日</span>
+          <span class="cover-theme-desc">糸滿魚市場・週日國際通與牧志市場・漁民食堂</span>
+        </div>
+<div class="cover-theme-row">
+          <span class="cover-theme-day">DAY 03</span>
+          <span class="cover-theme-name">12/14 星期一</span>
+          <span class="cover-theme-desc">波上宮參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽</span>
+        </div>
+<div class="cover-theme-row">
+          <span class="cover-theme-day">DAY 04</span>
+          <span class="cover-theme-name">12/15 星期二</span>
+          <span class="cover-theme-desc">達磨寺祈福・敘敘苑海景燒肉・PARCO CITY狂逛5小時・雙豬排巡禮</span>
+        </div>
+<div class="cover-theme-row">
+          <span class="cover-theme-day">DAY 05</span>
+          <span class="cover-theme-name">12/16 星期三</span>
+          <span class="cover-theme-desc">豐崎道之驛小農・AEON最後補貨・通堂拉麵經典・還車返台</span>
+        </div>
+    </div>
+  </div>
+
+  <div class="cover-footer-grid">
+    <div class="cover-stay-card">
+      <div class="cover-stay-title"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M9 21v-7h6v7"/></svg> 下榻基地：Ocean Tree（海之樹 · 沖繩南部糸滿）</div>
+      <div class="cover-stay-desc">
+        四晚連住不換飯店、免天天打包！臨近糸滿魚市場與南城主要幹道，長輩休整最輕鬆。<br>
+        <strong>[隱私保護]</strong> 本 PDF 為公開分享手冊，完整門牌地址、經緯度與車機 MapCode 已加密隱藏；同行親友請至線上網站輸入密碼解鎖。
+      </div>
+    </div>
+    <div class="cover-cta-card">
+      <div>
+        <div class="cover-cta-top"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg> 線上互動行程網站（手機即開即導航）</div>
+        <div class="cover-cta-sub">內建多航班時刻連動、SVG 互動路線圖、一鍵複製 MapCode 與旅費日圓換算器。</div>
+      </div>
+      <div>
+        <a class="cover-cta-link" href="https://xuanlii.github.io/okinawa-2026/">xuanlii.github.io/okinawa-2026 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">OKINAWA 2026 · AT-A-GLANCE &amp; MAPCODE INDEX</span>
+    <span class="sheet-head-page">02 / 09</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="sec-title-row">
+      <h2 class="sec-title">五日行程一頁速覽（36 處官方節點）</h2>
+      <span class="sec-title-sub">長輩與同行親友快速掌握每日起訖時間與主軸</span>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="matrix-card">
+              <div class="matrix-card-head">
+                <span class="matrix-day-pill">DAY 01</span>
+                <span class="matrix-day-date">12/12 星期六 · 6站</span>
+              </div>
+              <div class="matrix-day-title">首日啟程・北谷美國村漫遊・南城好市多採購</div>
+              <ul class="matrix-stop-list"><li class="matrix-stop-row">
+                  <span class="matrix-time">11:00</span>
+                  
+                  <span class="matrix-name">Toyota租車 沖繩那霸機場店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">12:44</span>
+                  
+                  <span class="matrix-name">Depo Island D 停車場</span>
+                  
+                  <span class="matrix-dur">10m</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">13:01</span>
+                  
+                  <span class="matrix-name">北谷美濱 美國村</span>
+                  
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">15:49</span>
+                  
+                  <span class="matrix-name">Ocean Tree 入住</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">17:19</span>
+                  
+                  <span class="matrix-name">COSTCO 好市多 沖繩南城倉庫店</span>
+                  
+                  <span class="matrix-dur">2h30m</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">20:18</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li></ul>
+            </div><div class="matrix-card">
+              <div class="matrix-card-head">
+                <span class="matrix-day-pill">DAY 02</span>
+                <span class="matrix-day-date">12/13 星期日 · 7站</span>
+              </div>
+              <div class="matrix-day-title">糸滿魚市場・週日國際通與牧志市場・漁民食堂</div>
+              <ul class="matrix-stop-list"><li class="matrix-stop-row">
+                  <span class="matrix-time">08:00</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">09:06</span>
+                  
+                  <span class="matrix-name">糸滿魚市場</span>
+                  
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">11:30</span>
+                  
+                  <span class="matrix-name">那霸國際通商店街</span>
+                  
+                  <span class="matrix-dur">3h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">14:36</span>
+                  
+                  <span class="matrix-name">那霸市第一牧志公設市場</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">16:05</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">17:12</span>
+                  
+                  <span class="matrix-name">糸滿漁民食堂</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">18:17</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li></ul>
+            </div><div class="matrix-card">
+              <div class="matrix-card-head">
+                <span class="matrix-day-pill">DAY 03</span>
+                <span class="matrix-day-date">12/14 星期一 · 8站</span>
+              </div>
+              <div class="matrix-day-title">波上宮參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽</div>
+              <ul class="matrix-stop-list"><li class="matrix-stop-row">
+                  <span class="matrix-time">08:00</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">09:23</span>
+                  
+                  <span class="matrix-name">波上宮</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">10:40</span>
+                  
+                  <span class="matrix-name">T 廣場 by DFS 沖繩那霸店</span>
+                  
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">12:50</span>
+                  
+                  <span class="matrix-name">沖繩麵 EIBUN</span>
+                  
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">15:03</span>
+                  
+                  <span class="matrix-name">Sports Depo 天久店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">16:30</span>
+                  
+                  <span class="matrix-name">瀨長島 Umikaji Terrace</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">17:37</span>
+                  
+                  <span class="matrix-name">MaxValu 豐見城店</span>
+                  
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">19:50</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li></ul>
+            </div><div class="matrix-card">
+              <div class="matrix-card-head">
+                <span class="matrix-day-pill">DAY 04</span>
+                <span class="matrix-day-date">12/15 星期二 · 9站</span>
+              </div>
+              <div class="matrix-day-title">達磨寺祈福・敘敘苑海景燒肉・PARCO CITY狂逛5小時・雙豬排巡禮</div>
+              <ul class="matrix-stop-list"><li class="matrix-stop-row">
+                  <span class="matrix-time">08:00</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">09:34</span>
+                  
+                  <span class="matrix-name">西來院 達磨寺</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">10:36</span>
+                  
+                  <span class="matrix-name">7-Eleven 首里城下町JA沖繩店</span>
+                  
+                  <span class="matrix-dur">20m</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">11:17</span>
+                  
+                  <span class="matrix-name">敘敘苑 燒肉 浦添PARCO CITY店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">12:21</span>
+                  
+                  <span class="matrix-name">SAN-A 浦添西海岸 PARCO CITY</span>
+                  
+                  <span class="matrix-dur">5h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">17:39</span>
+                  
+                  <span class="matrix-name">WORKMAN Plus 浦添經塚店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">18:52</span>
+                  <span class="matrix-ab-tag">案A</span>
+                  <span class="matrix-name">かつ乃屋 那霸Main Place店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">20:03</span>
+                  <span class="matrix-ab-tag">案B</span>
+                  <span class="matrix-name">豚かつ 小やじ 那霸店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">21:32</span>
+                  
+                  <span class="matrix-name">Ocean Tree</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">1h</span>
+                </li></ul>
+            </div><div class="matrix-card">
+              <div class="matrix-card-head">
+                <span class="matrix-day-pill">DAY 05</span>
+                <span class="matrix-day-date">12/16 星期三 · 6站</span>
+              </div>
+              <div class="matrix-day-title">豐崎道之驛小農・AEON最後補貨・通堂拉麵經典・還車返台</div>
+              <ul class="matrix-stop-list"><li class="matrix-stop-row">
+                  <span class="matrix-time">08:00</span>
+                  
+                  <span class="matrix-name">Ocean Tree 退房</span>
+                  <span class="matrix-lock-pill"><svg class="ico" width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                  <span class="matrix-dur">2h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">10:08</span>
+                  
+                  <span class="matrix-name">道之驛 豐崎</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">11:20</span>
+                  
+                  <span class="matrix-name">永旺 那霸店</span>
+                  
+                  <span class="matrix-dur">3h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">14:23</span>
+                  
+                  <span class="matrix-name">琉球新麵 通堂 小祿本店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">15:27</span>
+                  
+                  <span class="matrix-name">Toyota租車 那霸機場店</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li><li class="matrix-stop-row">
+                  <span class="matrix-time">16:50</span>
+                  
+                  <span class="matrix-name">那霸機場 國際線航廈</span>
+                  
+                  <span class="matrix-dur">1h</span>
+                </li></ul>
+            </div>
+      
+    <div class="matrix-card matrix-card-flight">
+      <div class="matrix-card-head">
+        <span class="flight-pill-title"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg> 參考航班與取還車</span>
+        <span class="matrix-day-date">TPE ⇄ OKA</span>
+      </div>
+      <div class="flight-block">
+        <strong>預設推薦：</strong><span class="flight-code">中華航空 CI120/CI121</span><br>
+        去程 08:15 桃園 → 10:45 那霸<br>
+        回程 11:55 那霸 → 12:35 桃園
+      </div>
+      <div class='flight-block'><span class='flight-code'>CI122/CI123</span> 中華航空：去 16:15→18:45 / 回 19:45→20:25</div><div class='flight-block'><span class='flight-code'>JX870/JX871</span> 星宇航空：去 09:30→12:05 / 回 13:15→13:50</div>
+      <div class="flight-block" style="margin-bottom:0; padding-top:1.2mm; border-top:1px dashed #C7D1D7;">
+        <strong><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 租車基地：</strong>Toyota 那霸機場店<br>
+        <span class="flight-code">MapCode 33 064 577*55</span>（11:00 取車 / Day5 15:27 還車）
+      </div>
+    </div>
+    
+    </div>
+
+    <div class="sec-title-row" style="margin-top:0.5mm;">
+      <h2 class="sec-title">車用導航 MapCode 速查卡（25 處公開節點）</h2>
+      <span class="sec-title-sub">點擊右側 Maps↗ 可直接於手機 / 平板開啟 Google 地圖</span>
+    </div>
+
+    <div class="mc-grid">
+      <div class="mc-table-card"><div class="mc-row">
+                  <span class="mc-day">D1</span>
+                  <span class="mc-name">Toyota租車 沖繩那霸機場店</span>
+                  <span class="mc-code">33 064 577*55</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Toyota%20Rental%20Car%20Naha%20Airport%20Branch">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D1</span>
+                  <span class="mc-name">Depo Island D 停車場</span>
+                  <span class="mc-code">33 525 445*72</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Depo%20Island%20D%20Parking%20Lot%20Chatan">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D1</span>
+                  <span class="mc-name">北谷美濱 美國村</span>
+                  <span class="mc-code">33 526 452*52</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mihama%20American%20Village%20Chatan%20Okinawa">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D1</span>
+                  <span class="mc-name">COSTCO 好市多 沖繩南城倉庫店</span>
+                  <span class="mc-code">232 509 780*14</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Costco%20Wholesale%20Okinawa%20Nanjo">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D2</span>
+                  <span class="mc-name">糸滿魚市場</span>
+                  <span class="mc-code">232 484 136*85</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B3%B8%E6%BA%80%E6%BC%81%E6%A5%AD%E5%8D%94%E5%90%8C%E7%B5%84%E5%90%88%20%E3%81%8A%E9%AD%9A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D2</span>
+                  <span class="mc-name">那霸國際通商店街</span>
+                  <span class="mc-code">33 157 382*41</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%82%A3%E8%A6%87%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97%20Kokusai%20Dori">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D2</span>
+                  <span class="mc-name">那霸市第一牧志公設市場</span>
+                  <span class="mc-code">33 157 264*54</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%AC%AC%E4%B8%80%E7%89%A7%E5%BF%97%E5%85%AC%E8%A8%AD%E5%B8%82%E5%A0%B4">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D2</span>
+                  <span class="mc-name">糸滿漁民食堂</span>
+                  <span class="mc-code">232 484 797*30</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B3%B8%E6%BA%80%E6%BC%81%E6%B0%91%E9%A3%9F%E5%A0%82%20Itoman%20Gyomin%20Shokudo">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">波上宮</span>
+                  <span class="mc-code">33 185 023*22</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%A2%E4%B8%8A%E5%AE%AE%20Naminoue%20Shrine%20Okinawa">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">T 廣場 by DFS 沖繩那霸店</span>
+                  <span class="mc-code">33 188 296*33</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=T%20Galleria%20by%20DFS%20Okinawa">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">沖繩麵 EIBUN</span>
+                  <span class="mc-code">33 158 135*00</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=OKINAWA%20SOBA%20EIBUN%20%E9%82%A3%E8%A6%87">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">Sports Depo 天久店</span>
+                  <span class="mc-code">33 218 074*74</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sports%20Depo%20Ameku%20Naha">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">瀨長島 Umikaji Terrace</span>
+                  <span class="mc-code">33 002 602*06</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%80%A8%E9%95%B7%E5%B3%B6%20Umikaji%20Terrace">Maps↗</a>
+                </div></div><div class="mc-table-card"><div class="mc-row">
+                  <span class="mc-day">D3</span>
+                  <span class="mc-name">MaxValu 豐見城店</span>
+                  <span class="mc-code">33 034 656*33</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=MaxValu%20Tomigusuku%20%E8%B1%8A%E8%A6%8B%E5%9F%8E">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">西來院 達磨寺</span>
+                  <span class="mc-code">33 162 768*41</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E6%9D%A5%E9%99%A2%20%E9%81%94%E7%A3%A8%E5%AF%BA%20%E9%A6%96%E9%87%8C">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">7-Eleven 首里城下町JA沖繩店</span>
+                  <span class="mc-code">33 161 685*00</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%96%E3%83%B3-%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3%20%E9%A6%96%E9%87%8C%E5%9F%8E%E4%B8%8B%E7%94%BAJA%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E5%BA%97">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">敘敘苑 燒肉 浦添PARCO CITY店</span>
+                  <span class="mc-code">33 339 024*42</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%99%E3%80%85%E8%8B%91%20%E6%B2%96%E7%B8%84%E6%B5%A6%E6%B7%BB%E3%83%91%E3%83%AB%E3%82%B3%E3%82%B7%E3%83%86%E3%82%A3%E5%BA%97">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">SAN-A 浦添西海岸 PARCO CITY</span>
+                  <span class="mc-code">33 339 024*42</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BC%E6%B5%A6%E6%B7%BB%E8%A5%BF%E6%B5%B7%E5%B2%B8%20PARCO%20CITY">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">WORKMAN Plus 浦添經塚店</span>
+                  <span class="mc-code">33 253 456*11</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=WORKMAN%20Plus%20%E6%B5%A6%E6%B7%BB%E7%B5%8C%E5%A1%9A%E5%BA%97">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">かつ乃屋 那霸Main Place店</span>
+                  <span class="mc-code">33 188 560*22</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A4%E4%B9%83%E5%B1%8B%20%E9%82%A3%E8%A6%87%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D4</span>
+                  <span class="mc-name">豚かつ 小やじ 那霸店</span>
+                  <span class="mc-code">33 158 544*77</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%9A%E3%81%8B%E3%81%A4%20%E5%B0%8F%E3%82%84%E3%81%98%20%E9%82%A3%E8%A6%87">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D5</span>
+                  <span class="mc-name">道之驛 豐崎</span>
+                  <span class="mc-code">232 544 195*55</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E8%B1%8A%E5%B4%8E%20Roadside%20Station%20Toyosaki">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D5</span>
+                  <span class="mc-name">永旺 那霸店</span>
+                  <span class="mc-code">33 095 154*14</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E9%82%A3%E8%A6%87%E5%BA%97%20AEON%20Naha">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D5</span>
+                  <span class="mc-name">琉球新麵 通堂 小祿本店</span>
+                  <span class="mc-code">33 095 245*88</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%89%E7%90%83%E6%96%B0%E9%BA%BA%20%E9%80%9A%E5%A0%82%20%E5%B0%8F%E7%A6%84%E6%9C%AC%E5%BA%97">Maps↗</a>
+                </div><div class="mc-row">
+                  <span class="mc-day">D5</span>
+                  <span class="mc-name">那霸機場 國際線航廈</span>
+                  <span class="mc-code">33 123 279*00</span>
+                  <a class="mc-link" href="https://www.google.com/maps/search/?api=1&amp;query=Naha%20Airport%20International%20Terminal%20OKA">Maps↗</a>
+                </div></div>
+    </div>
+
+    <div class="mc-lock-banner">
+      <span><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M9 21v-7h6v7"/></svg> <strong>Ocean Tree（海之樹下榻民宿 · 沖縄県糸満市）</strong>：基於分享隱私保護，門牌與民宿 MapCode 已鎖定，請至網站解鎖後一鍵複製。</span>
+      <a href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 網站密碼解鎖 ↗</a>
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">互動地圖與即時導航版：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">DAY 01 · 2026/12/12 星期六 · DETAILED ROADMAP</span>
+    <span class="sheet-head-page">03 / 09</span>
+  </div>
+
+  <div class="sheet-body day-stops-6">
+    <div class="day-banner">
+      <div class="day-banner-left">
+        <div class="day-num-box">
+          <span class="day-num-label">DAY</span>
+          <span class="day-num-val">01</span>
+        </div>
+        <div class="day-banner-meta">
+          <div class="day-date-line">2026/12/12 · 星期六</div>
+          <h2 class="day-banner-title">首日啟程・北谷美國村漫遊・南城好市多採購</h2>
+          <p class="day-banner-tagline">自駕首航直奔北谷美濱美國村，入住海之樹後前進好市多大採買</p>
+        </div>
+      </div>
+      <div class="day-banner-stats">
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 共 6 處節點</span>
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 預估行車 77.6 km · 2 時 30 分</span>
+      </div>
+    </div>
+
+    <div class="day-timeline">
+      
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-toyota.jpg" alt="Toyota租車 沖繩那霸機場店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">11:00</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-transport"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 交通取車</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">Toyota租車 沖繩那霸機場店</h3>
+            <span class="stop-name-ja">トヨタレンタカー 那覇空港店</span>
+          </div>
+          <p class="stop-desc">抵達那霸機場後搭乘豐田專屬免費接駁巴士直達營業所。辦理取車手續、出示台灣駕照正本與日文譯本、確認加保安心免責險(NOC)、詳細檢查車體外觀並熟悉右駕按鍵與車載GPS導航，隨即北上前往北谷美國村。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>取車時務必繞車一圈錄影或拍照記錄微小刮痕；熟悉右側方向燈撥桿與雨刷位置；設定好首站停車場導航。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>年輕人負責櫃台簽約與車況錄影檢查；長輩在候車室安坐歇息喝茶，省去排隊勞頓。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 064 577*55</span>
+            <span class="stop-addr">沖縄県那覇市赤嶺2丁目13-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Toyota%20Rental%20Car%20Naha%20Airport%20Branch">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 53 分 · 21.5 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-depo-island-parking.jpg" alt="Depo Island D 停車場 (北谷美國村)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">12:44</span>
+            <span class="stop-dur">停留 10m</span>
+            <span class="stop-cat cat-transport"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 免費停車</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">Depo Island D 停車場 (北谷美國村)</h3>
+            <span class="stop-name-ja">デポアイランド D 駐車場</span>
+          </div>
+          <p class="stop-desc">自駕直達北谷美濱美國村核心區「Depo Island D 停車場」！提供免費停放空間，停妥車輛後步行數分鐘即可銜接充滿美式海港風情的商店區、海岸步道與咖啡餐廳。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>美國村周邊公共與商城停車場大多免費；週末中午人潮較多，可依現場指示牌彈性停靠鄰近海濱車位。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>自駕首日最貼心的免費大型停靠站，距離海濱商圈僅步行數分鐘，長輩免長途步行即可開始享受美食與海風。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 525 445*72</span>
+            <span class="stop-addr">沖縄県中頭郡北谷町美浜9-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Depo%20Island%20D%20Parking%20Lot%20Chatan">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2-6 3 2v4M10 10l3-2 3 3 2 1"/></svg> 步行約 5 分 · 約 366 m</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-american-village.jpg" alt="北谷美濱 美國村 (Mihama American Village)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">13:01</span>
+            <span class="stop-dur">停留 2h</span>
+            <span class="stop-cat cat-attraction"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 美式海濱商城</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">北谷美濱 美國村 (Mihama American Village)</h3>
+            <span class="stop-name-ja">美浜アメリカンビレッジ</span>
+          </div>
+          <p class="stop-desc">美式風格的大型露天商場，有許多商店和餐廳進駐，並設有海濱步道與咖啡廳。午後兩小時可悠閒享用午餐美食、沿著西海岸海濱木棧道散步吹海風，並在繽紛街道間盡情拍照尋寶！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>午後海風吹拂體感較涼，記得隨手攜帶薄防風外套；知名飯糰與海景咖啡建議於非整點用餐時間購買較免排隊。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>色彩鮮豔好拍又好逛！長輩在海景咖啡廳吹海風品茶休憩，年輕人穿梭美式街區採購美食拍照，午後時光愜意無比。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 526 452*52</span>
+            <span class="stop-addr">沖縄県中頭郡北谷町美浜</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Mihama%20American%20Village%20Chatan%20Okinawa">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 47 分 · 27.7 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (海之樹 旅宿Check-in)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">15:49</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-hotel"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M9 21v-7h6v7"/></svg> 旅宿休整</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">Ocean Tree (海之樹 旅宿Check-in)</h3>
+            <span class="stop-name-ja">オーシャンツリー</span>
+          </div>
+          <p class="stop-desc">結束美國村午後漫遊後南下抵達核心基地 Ocean Tree！辦理入住登記、卸下大件行李、分配房間並換穿輕便衣物，稍作休息後準備前往南城好市多採購。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>確認房門密碼鎖及停車位位置；檢查隨身攜帶台灣好市多實體會員卡。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>作為每日出發歸營基地，獨立臥室讓長輩安靜休整，客廳空間讓年輕人自在暢聊，世代共融滿分！</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 網站解鎖</span>
+            <span class="stop-addr">沖縄県糸満市（完整地址與停車位置請至網站解鎖）</span>
+          </div>
+          <a class="stop-gmap-link" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 網站解鎖 ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 25 分 · 14.2 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-costco-nanjo.jpg" alt="COSTCO 好市多 沖繩南城倉庫店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">17:19</span>
+            <span class="stop-dur">停留 2h30m</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 巨型量販</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">COSTCO 好市多 沖繩南城倉庫店</h3>
+            <span class="stop-name-ja">コストコホールセール 沖縄南城倉庫店</span>
+          </div>
+          <p class="stop-desc">僅供會員購買商品的倉庫，販售量販雜貨、電子產品等各種商品。身為沖繩首間好市多，除各類美式與日系高CP值好物外，更有沖繩黑糖點心、石垣牛肉排、當季草莓與熟食區熱披薩濃湯，一次買齊旅程補給與首日晚餐宵夜！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>台灣好市多實體會員卡全球通用（需實體卡或驗證）；離場前也可順便在附設好市多加油站確認油價與備油需求。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>年輕人負責推車穿梭選購雜貨與派對食材，長輩在熟食區享用熱騰騰蛤蜊濃湯與披薩晚餐小憩，互不拖累。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 232 509 780*14</span>
+            <span class="stop-addr">沖縄県南城市つきしろ1071-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Costco%20Wholesale%20Okinawa%20Nanjo">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 25 分 · 14.2 km（糸滿區概算）</span></div>
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (夜宿歸營)">
+          <span class="stop-anchor-time">20:18</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (夜宿歸營)</span>
+          <span class="stop-anchor-note">帶著好市多的滿滿食材與戰利品返回 Ocean Tree！在寬敞客廳享用現成美食與沖繩 Ori…</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        
+      
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>Day 1 · 2026/12/12 星期六</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">即時路況地圖與密碼解鎖：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">DAY 02 · 2026/12/13 星期日 · DETAILED ROADMAP</span>
+    <span class="sheet-head-page">04 / 09</span>
+  </div>
+
+  <div class="sheet-body day-stops-7">
+    <div class="day-banner">
+      <div class="day-banner-left">
+        <div class="day-num-box">
+          <span class="day-num-label">DAY</span>
+          <span class="day-num-val">02</span>
+        </div>
+        <div class="day-banner-meta">
+          <div class="day-date-line">2026/12/13 · 星期日</div>
+          <h2 class="day-banner-title">糸滿魚市場・週日國際通與牧志市場・漁民食堂</h2>
+          <p class="day-banner-tagline">清晨現剖生魚片、週日國際通街頭表演與公設市場，傍晚大啖奶油煎魚</p>
+        </div>
+      </div>
+      <div class="day-banner-stats">
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 共 7 處節點</span>
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 預估行車 29.4 km · 1 時 19 分</span>
+      </div>
+    </div>
+
+    <div class="day-timeline">
+      
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (晨起準備)">
+          <span class="stop-anchor-time">08:00</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (晨起準備)</span>
+          <span class="stop-anchor-note">上午自海之樹出發</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 6 分 · 2.1 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-itoman-fish.jpg" alt="糸滿魚市場 (道之驛糸滿魚市中心)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">09:06</span>
+            <span class="stop-dur">停留 2h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 老饕海味</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">糸滿魚市場 (道之驛糸滿魚市中心)</h3>
+            <span class="stop-name-ja">糸満漁業協同組合 お魚センター</span>
+          </div>
+          <p class="stop-desc">沖繩南部無人不知的海鮮朝聖地！室內一字排開十數間鮮魚攤位，陳列著只要300-500日圓的厚切生魚片、特大生蠔、甜蝦、海膽杯、焗烤海膽龍蝦與酥炸鮪魚排，現點現吃超滿足！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>戶外設有遮陽用餐區與洗手台；推薦自備濕紙巾；旁邊還有物產館可買沖繩在地當季水果。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 232 484 136*85</span>
+            <span class="stop-addr">沖縄県糸満市西崎町4丁目19</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B3%B8%E6%BA%80%E6%BC%81%E6%A5%AD%E5%8D%94%E5%90%8C%E7%B5%84%E5%90%88%20%E3%81%8A%E9%AD%9A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 30 分 · 11.6 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-kokusai-dori.jpg" alt="那霸國際通商店街 (週日步行者天國)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">11:30</span>
+            <span class="stop-dur">停留 3h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 週日繁華街區</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">那霸國際通商店街 (週日步行者天國)</h3>
+            <span class="stop-name-ja">那覇国際通り商店街</span>
+          </div>
+          <p class="stop-desc">飯店、商店及餐廳林立的大道，週日會有街頭表演和小吃攤。全長 1.6 公里的「奇蹟的一英哩」匯聚沖繩代表性伴手禮名店、風獅爺手作與潮流選物；行程特別安排在星期日造訪，正逢「步行者天國」封街嘉年華，氛圍格外熱鬧！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>星期日國際通主線會實施行人徒步區交通管制（多為 12:00 起），停車請使用外圍平面或立體收費停車場，步行銜接牧志市場超順路。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 157 382*41</span>
+            <span class="stop-addr">沖縄県那覇市牧志</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%82%A3%E8%A6%87%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97%20Kokusai%20Dori">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2-6 3 2v4M10 10l3-2 3 3 2 1"/></svg> 步行約 3 分 · 約 207 m</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-makishi-market.jpg" alt="那霸市第一牧志公設市場 (沖繩人的廚房)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">14:36</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-attraction"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 沖繩廚房市場</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">那霸市第一牧志公設市場 (沖繩人的廚房)</h3>
+            <span class="stop-name-ja">第一牧志公設市場</span>
+          </div>
+          <p class="stop-desc">擁有逾七十年歷史的「沖繩人的廚房」，於 2023 年以全新現代化空調建築華麗重生！1 樓聚集沖繩五彩熱帶鮮魚、阿古豬肉、海葡萄、島豆腐與沖繩特色醃漬物攤位；2 樓則提供乾淨明亮的餐廳與休憩區，從國際通步行即可直達。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>市場建築本身不設專屬停車場，承接上一站國際通步行前往最省時方便；若想體驗 1 樓買海鮮 2 樓代客料理（酌收料理費）可留意攤位招牌。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 157 264*54</span>
+            <span class="stop-addr">沖縄県那覇市松尾2丁目10-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%AC%AC%E4%B8%80%E7%89%A7%E5%BF%97%E5%85%AC%E8%A8%AD%E5%B8%82%E5%A0%B4">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 29 分 · 11.3 km（糸滿區概算）</span></div>
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (回宿休整)">
+          <span class="stop-anchor-time">16:05</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (回宿休整)</span>
+          <span class="stop-anchor-note">逛完熱鬧的國際通與牧志公設市場後，驅車返回糸滿基地 Ocean Tree！將伴手禮放回房間、…</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 7 分 · 2.2 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-itoman-gyomin.jpg" alt="糸滿漁民食堂 (神級奶油香煎鮮魚)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">17:12</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 名店晚餐</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">糸滿漁民食堂 (神級奶油香煎鮮魚)</h3>
+            <span class="stop-name-ja">糸満漁民食堂</span>
+          </div>
+          <p class="stop-desc">石牆與木頭擺設的小木屋裝潢餐廳，供應蒜香奶油煎魚等島嶼料理。沖繩南部必吃人氣第一名！鐵盤上滋滋作響的時令奶油香煎鮮魚外皮金黃酥脆、魚肉飽滿多汁，隨餐搭配溫熱鮮魚湯與三品小菜，暖胃又滿足！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>名店高人氣易客滿，17:12 提早開吃策略最聰明；門口備有專屬停車格，餐廳內提供蒜香、海苔等奶油風味可選。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 232 484 797*30</span>
+            <span class="stop-addr">沖縄県糸満市西崎町4丁目22-7</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B3%B8%E6%BA%80%E6%BC%81%E6%B0%91%E9%A3%9F%E5%A0%82%20Itoman%20Gyomin%20Shokudo">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 7 分 · 2.2 km（糸滿區概算）</span></div>
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (夜宿歸營)">
+          <span class="stop-anchor-time">18:17</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (夜宿歸營)</span>
+          <span class="stop-anchor-note">吃飽喝足後只需數分鐘車程便回到 Ocean Tree，今晚擁有特別寬裕的慢活時光！整理今日於…</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        
+      
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>Day 2 · 2026/12/13 星期日</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">即時路況地圖與密碼解鎖：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">DAY 03 · 2026/12/14 星期一 · DETAILED ROADMAP</span>
+    <span class="sheet-head-page">05 / 09</span>
+  </div>
+
+  <div class="sheet-body day-stops-8">
+    <div class="day-banner">
+      <div class="day-banner-left">
+        <div class="day-num-box">
+          <span class="day-num-label">DAY</span>
+          <span class="day-num-val">03</span>
+        </div>
+        <div class="day-banner-meta">
+          <div class="day-date-line">2026/12/14 · 星期一</div>
+          <h2 class="day-banner-title">波上宮參拜・DFS免稅・文青EIBUN麵・瀨長島夕陽</h2>
+          <p class="day-banner-tagline">崖上海景波上宮、那霸路面免稅精品、人氣EIBUN沖繩麵與小希臘落日</p>
+        </div>
+      </div>
+      <div class="day-banner-stats">
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 共 8 處節點</span>
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 預估行車 38.6 km · 1 時 44 分</span>
+      </div>
+    </div>
+
+    <div class="day-timeline">
+      
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (晨起準備)">
+          <span class="stop-anchor-time">08:00</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (晨起準備)</span>
+          <span class="stop-anchor-note">上午自海之樹出發</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 31 分 · 12.1 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-naminoue-shrine.jpg" alt="波上宮 (沖繩總鎮守・懸崖海景神社)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">09:23</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-attraction"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 琉球八社之首</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">波上宮 (沖繩總鎮守・懸崖海景神社)</h3>
+            <span class="stop-name-ja">波上宮 (なみのうえぐう)</span>
+          </div>
+          <p class="stop-desc">這座神社建於 1890 年，是慶典的舉辦地點，可自懸崖上觀賞風景。佇立於珊瑚礁斷崖之上的琉球第一神社，朱紅色本殿襯著蔚藍晴空與浩瀚海景，氣勢非凡，最具代表性的紀念品是紅黑兩色的小學生書包交通安全御守！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>參拜後可步行至一旁的波之上沙灘與若狹海濱大橋上，回望拍下矗立在斷崖上的神社經典明信片角度。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 185 023*22</span>
+            <span class="stop-addr">沖縄県那覇市若狭1丁目25-11</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%A2%E4%B8%8A%E5%AE%AE%20Naminoue%20Shrine%20Okinawa">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 11 分 · 3.4 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-dfs-okinawa.jpg" alt="T 廣場 by DFS 沖繩那霸店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">10:40</span>
+            <span class="stop-dur">停留 2h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 免稅精品</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">T 廣場 by DFS 沖繩那霸店</h3>
+            <span class="stop-name-ja">Tギャラリア 沖縄 by DFS</span>
+          </div>
+          <p class="stop-desc">販售手提包、香水等多款免稅商品的零售連鎖店，亦是全日本唯一的境內路面免稅旗艦店！匯聚各大國際一線精品、手提包、經典香水與頂級美妝保養品牌，憑回程航班資訊可於最後一天那霸機場管制區輕鬆提貨！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>需出示回程航班機票資訊或預約確認信；館內提供大型室內免費停車場。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 188 296*33</span>
+            <span class="stop-addr">沖縄県那覇市おもろまち4-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=T%20Galleria%20by%20DFS%20Okinawa">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 7 分 · 1.7 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-eibun-soba.jpg" alt="沖繩麵 EIBUN (新世代文青話題名店)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">12:50</span>
+            <span class="stop-dur">停留 2h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 排隊冠軍</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">沖繩麵 EIBUN (新世代文青話題名店)</h3>
+            <span class="stop-name-ja">OKINAWA SOBA EIBUN</span>
+          </div>
+          <p class="stop-desc">溫馨的休閒餐廳，專賣蕎麥湯麵，搭配肉類主食和各式配料。顛覆傳統沖繩麵的當代排隊名店！柴魚昆布慢火高湯清冽甘甜，招牌特選麵款盛滿炙燒三層肉、豬軟骨與特色配菜，還可依個人喜好調配風味辣油與沖繩香檬！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>可使用門口平板登記排隊候位號碼；周邊緊鄰壺屋陶瓷通，候位時可先在巷弄陶瓷小店逛逛。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 158 135*00</span>
+            <span class="stop-addr">沖縄県那覇市壺屋1丁目5-14</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=OKINAWA%20SOBA%20EIBUN%20%E9%82%A3%E8%A6%87">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 9 分 · 2.6 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-sports-depo.jpg" alt="Sports Depo 天久店 (超大運動用品專賣)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">15:03</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 戶外運動</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">Sports Depo 天久店 (超大運動用品專賣)</h3>
+            <span class="stop-name-ja">スポーツデポ 天久店</span>
+          </div>
+          <p class="stop-desc">那霸市區最大規模運動與戶外裝備量販店！齊聚 The North Face、Nike、Adidas、Under Armour、Coleman 露營裝備與各大品牌運動健走鞋，折扣幅度大且提供免稅服務，運動迷尋寶必逛！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>同商場天久樂市周邊還有 Uniqlo、無印良品與生活賣場，附有超寬敞免費停車場。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 218 074*74</span>
+            <span class="stop-addr">沖縄県那覇市天久1-2-1 (天久樂市內)</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sports%20Depo%20Ameku%20Naha">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 26 分 · 10.2 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-senagajima.jpg" alt="瀨長島 Umikaji Terrace (沖繩小希臘)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">16:30</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-attraction"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 浪漫落日</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">瀨長島 Umikaji Terrace (沖繩小希臘)</h3>
+            <span class="stop-name-ja">瀬長島ウミカジテラス</span>
+          </div>
+          <p class="stop-desc">景緻遼闊的海濱地帶，有露台餐廳，以及販售當地水果和甜點的商店。依傍海島斜坡建起的一整排純白地中海建築「沖繩小希臘」，16:30 抵達正好欣賞金色夕陽與那霸機場起降客機低空掠過海面的夢幻奇景！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>日落前後海風較強，記得為長輩備上防風外套；島上停車位熱門，建議停於防波堤旁公共免費停車區。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 002 602*06</span>
+            <span class="stop-addr">沖縄県豊見城市字瀬長174-6</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%80%A8%E9%95%B7%E5%B3%B6%20Umikaji%20Terrace">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 10 分 · 4.1 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-maxvalu.jpg" alt="MaxValu 豐見城店 (24小時大型超市)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">17:37</span>
+            <span class="stop-dur">停留 2h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 大型生鮮超市</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">MaxValu 豐見城店 (24小時大型超市)</h3>
+            <span class="stop-name-ja">マックスバリュ 豊見城店</span>
+          </div>
+          <p class="stop-desc">永旺 AEON 集團旗下 24 小時不打烊的大型生活超市！安排整整 2 小時從容採買當季日本草莓與蜜柑、鮮乳、泡盛、沖繩限定泡麵、百圓日雜及豐盛晚餐熟食或零食，距離民宿車程僅約十餘分鐘。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>周邊為複合式生活商場，附大型免費平面停車場，可直接將採購品推至車邊裝箱。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 034 656*33</span>
+            <span class="stop-addr">沖縄県豊見城市字田頭155-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=MaxValu%20Tomigusuku%20%E8%B1%8A%E8%A6%8B%E5%9F%8E">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 10 分 · 4.5 km（糸滿區概算）</span></div>
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (夜宿歸營)">
+          <span class="stop-anchor-time">19:50</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (夜宿歸營)</span>
+          <span class="stop-anchor-note">帶著 DFS 免稅店提貨單、Sports Depo 運動裝備與美思佰樂超市戰利品滿載而歸！在…</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        
+      
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>Day 3 · 2026/12/14 星期一</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">即時路況地圖與密碼解鎖：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">DAY 04 · 2026/12/15 星期二 · DETAILED ROADMAP</span>
+    <span class="sheet-head-page">06 / 09</span>
+  </div>
+
+  <div class="sheet-body day-stops-9">
+    <div class="day-banner">
+      <div class="day-banner-left">
+        <div class="day-num-box">
+          <span class="day-num-label">DAY</span>
+          <span class="day-num-val">04</span>
+        </div>
+        <div class="day-banner-meta">
+          <div class="day-date-line">2026/12/15 · 星期二</div>
+          <h2 class="day-banner-title">達磨寺祈福・敘敘苑海景燒肉・PARCO CITY狂逛5小時・雙豬排巡禮</h2>
+          <p class="day-banner-tagline">極致購物與肉食狂歡！沖繩最大海景商城與日式酥脆豬排雙饗宴</p>
+        </div>
+      </div>
+      <div class="day-banner-stats">
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 共 9 處節點</span>
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 預估行車 39.3 km · 1 時 34 分</span>
+      </div>
+    </div>
+
+    <div class="day-timeline">
+      
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (晨起出發)">
+          <span class="stop-anchor-time">08:00</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (晨起出發)</span>
+          <span class="stop-anchor-note">上午自海之樹出發</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 24 分 · 13.0 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-daruma-temple.jpg" alt="西來院 達磨寺 (滿滿開運不倒翁秘境)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">09:34</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-attraction"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M5 12h14M7 8v12M17 8v12M4 20h16M2 5l10 2 10-2"/></svg> 私房開運</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">西來院 達磨寺 (滿滿開運不倒翁秘境)</h3>
+            <span class="stop-name-ja">西来院 達磨寺 (だるまでら)</span>
+          </div>
+          <p class="stop-desc">鄰近首里城的悠久禪宗名剎！寺內供奉達磨大師，階梯與殿前擺滿了信眾許願祈福的紅色不倒翁（達磨），十分壯觀吸睛！在此可求安產、求子、學業成就與開運必…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>可在境內求一顆專屬開運不倒翁，畫上左眼許下願望，待心願實現時再點上右眼。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 162 768*41</span>
+            <span class="stop-addr">沖縄県那覇市首里赤田町1丁目5</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E6%9D%A5%E9%99%A2%20%E9%81%94%E7%A3%A8%E5%AF%BA%20%E9%A6%96%E9%87%8C">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2-6 3 2v4M10 10l3-2 3 3 2 1"/></svg> 步行約 8 分 · 約 607 m</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-seven-eleven-shuri.jpg" alt="7-Eleven 首里城下町JA沖繩店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">10:36</span>
+            <span class="stop-dur">停留 20m</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 便利小憩</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">7-Eleven 首里城下町JA沖繩店</h3>
+            <span class="stop-name-ja">セブン-イレブン 首里城下町JAおきなわ店</span>
+          </div>
+          <p class="stop-desc">融入首里琉球城下町古樸風貌的7-Eleven，自駕途中短暫休息，買杯人氣鮮奶茶、招牌冰咖啡或限定小點心，準備前往浦添西海岸。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>筆記推薦：購買鮮奶茶！亦可順道使用門市洗手間與ATM，車程約20分鐘直達浦添西海岸PARCO CITY。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 161 685*00</span>
+            <span class="stop-addr">沖縄県那覇市首里当蔵町2丁目</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%96%E3%83%B3-%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3%20%E9%A6%96%E9%87%8C%E5%9F%8E%E4%B8%8B%E7%94%BAJA%E3%81%8A%E3%81%8D%E3%81%AA%E3%82%8F%E5%BA%97">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 18 分 · 6.7 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-jojoen.jpg" alt="敘敘苑 燒肉 浦添PARCO CITY店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">11:17</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 頂級海景燒肉</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">敘敘苑 燒肉 浦添PARCO CITY店</h3>
+            <span class="stop-name-ja">叙々苑 沖縄浦添パルコシティ店</span>
+          </div>
+          <p class="stop-desc">日本奢華燒肉代表「敘敘苑」進駐沖繩海景第一排！坐在面朝西海岸無邊蔚藍的落地窗席，細細品味油花勻稱的頂級特選牛五花、招牌敘敘苑特製沙拉、Q彈牛舌與…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>窗景座位極度熱門，建議提早於11:00前至店門口排隊或事前預約；飯後薄荷糖是經典招牌。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 339 024*42</span>
+            <span class="stop-addr">沖縄県浦添市西洲3-1-1 サンエー浦添西海岸 PARCO CITY 3F</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%99%E3%80%85%E8%8B%91%20%E6%B2%96%E7%B8%84%E6%B5%A6%E6%B7%BB%E3%83%91%E3%83%AB%E3%82%B3%E3%82%B7%E3%83%86%E3%82%A3%E5%BA%97">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2-6 3 2v4M10 10l3-2 3 3 2 1"/></svg> 步行約 7 分 · 約 549 m</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-parco-city.jpg" alt="SAN-A 浦添西海岸 PARCO CITY">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">12:21</span>
+            <span class="stop-dur">停留 5h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 沖繩最大購物旗艦</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">SAN-A 浦添西海岸 PARCO CITY</h3>
+            <span class="stop-name-ja">サンエー浦添西海岸 PARCO CITY</span>
+          </div>
+          <p class="stop-desc">沖繩規模最大、店鋪最全的海濱複合式巨型商城！整整5小時無死角血拼：無印良品超大門市、Loft生活雜貨、3COINS+plus、ABC-Mart…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>2F設有外國遊客免稅服務專櫃，可統整全館發票辦理退稅；館內提供免費置物櫃可寄放大包小包。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 339 024*42</span>
+            <span class="stop-addr">沖縄県浦添市西洲3-1-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BC%E6%B5%A6%E6%B7%BB%E8%A5%BF%E6%B5%B7%E5%B2%B8%20PARCO%20CITY">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 10 分 · 4.2 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-workman-plus.jpg" alt="WORKMAN Plus 浦添經塚店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">17:39</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 機能工裝神店</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">WORKMAN Plus 浦添經塚店</h3>
+            <span class="stop-name-ja">ワークマンプラス 浦添経塚店</span>
+          </div>
+          <p class="stop-desc">近年橫掃日本時尚圈的平價機能之王！以專業工裝品質打造戶外露營、防風防潑水外套、休閒彈性長褲與防滑鞋履，價格驚人親民（一件防風外套僅約1900-2…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>尺寸容易斷碼，看到喜歡的款式與尺寸建議立即下手；附有免費停車場。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 253 456*11</span>
+            <span class="stop-addr">沖縄県浦添市字前田1064-1 (經塚站周邊)</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=WORKMAN%20Plus%20%E6%B5%A6%E6%B7%BB%E7%B5%8C%E5%A1%9A%E5%BA%97">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 13 分 · 4.1 km</span></div>
+                <div class="ab-choice-box">
+                  <div class="ab-choice-head">
+                    <span><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> Day 4 晚餐二選一 · 備選推薦方案（二擇一前往）</span>
+                    <span>依當晚體力與候位情況彈性決定</span>
+                  </div>
+                  
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-katsunoya.jpg" alt="かつ乃屋 那霸Main Place店">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">18:52</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 酥脆日式炸豬排</span>
+            <span class="stop-alt-badge">方案 A · 商場熟成炸豬排</span>
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">かつ乃屋 那霸Main Place店</h3>
+            <span class="stop-name-ja">かつ乃屋 那覇メインプレイス店</span>
+          </div>
+          <p class="stop-desc">新都心Main Place內的高人氣日式炸豬排專門店！精選熟成豬肉裹上生麵包粉酥炸至金黃酥脆，咬下去卡滋作響，肉質鮮嫩彈牙。白飯、味噌湯與爽口高…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>搭配特製豬排醬與現磨白芝麻更添香氣；位於Main Place內方便順道逛超市與服飾店。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 188 560*22</span>
+            <span class="stop-addr">沖縄県那覇市おもろまち4丁目4-9 (那霸Main Place 1F)</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A4%E4%B9%83%E5%B1%8B%20%E9%82%A3%E8%A6%87%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    
+                  <div class="ab-divider"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M3 14l2-7 2 7a2 2 0 0 1-4 0zM17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg> 方案 A（商場室內好停車） ╱ 或 ╱ 方案 B（預約制極品阿古豬）</div>
+                  
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-tonkatsu-koyaji.jpg" alt="豚かつ 小やじ 那霸店 (隱藏版極品阿古豬)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">20:03</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 私房職人豬排</span>
+            <span class="stop-alt-badge">方案 B · 老饕私藏阿古豬居酒屋 (備選推薦)</span>
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">豚かつ 小やじ 那霸店 (隱藏版極品阿古豬)</h3>
+            <span class="stop-name-ja">豚かつ 小やじ (Tonkatsu Koyaji)</span>
+          </div>
+          <p class="stop-desc">老饕才懂得找尋的極品炸豬排居酒屋！嚴選沖繩頂級阿古豬，採用高超的低溫慢炸烹調法，肉質保留最誘人的粉嫩玫瑰色，油脂甘甜化口、肉汁滿溢，搭配特選海鹽…</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>店內座位精巧溫馨，適合點份特上炸豬排搭配沖繩在地生啤酒或泡盛共度美味夜晚。</div>
+          
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 158 544*77</span>
+            <span class="stop-addr">沖縄県那覇市牧志</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%9A%E3%81%8B%E3%81%A4%20%E5%B0%8F%E3%82%84%E3%81%98%20%E9%82%A3%E8%A6%87">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    
+                </div>
+                <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 29 分 · 11.3 km（糸滿區概算）</span></div>
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (最後夜宿整理)">
+          <span class="stop-anchor-time">21:32</span>
+          <span class="stop-anchor-dur">1h</span>
+          <span class="stop-anchor-title">Ocean Tree (最後夜宿整理)</span>
+          <span class="stop-anchor-note">在Ocean Tree的最後一晚！整理過去四天滿載的購物戰利品，進行行李箱秤重分裝，確認重要…</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        
+      
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>Day 4 · 2026/12/15 星期二</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">即時路況地圖與密碼解鎖：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">DAY 05 · 2026/12/16 星期三 · DETAILED ROADMAP</span>
+    <span class="sheet-head-page">07 / 09</span>
+  </div>
+
+  <div class="sheet-body day-stops-6">
+    <div class="day-banner">
+      <div class="day-banner-left">
+        <div class="day-num-box">
+          <span class="day-num-label">DAY</span>
+          <span class="day-num-val">05</span>
+        </div>
+        <div class="day-banner-meta">
+          <div class="day-date-line">2026/12/16 · 星期三</div>
+          <h2 class="day-banner-title">豐崎道之驛小農・AEON最後補貨・通堂拉麵經典・還車返台</h2>
+          <p class="day-banner-tagline">滿載而歸！特產採購衝刺、傳奇通堂拉麵與機場溫馨道別</p>
+        </div>
+      </div>
+      <div class="day-banner-stats">
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> 共 6 處節點</span>
+        <span class="day-stat-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 預估行車 14.0 km · 41 分</span>
+      </div>
+    </div>
+
+    <div class="day-timeline">
+      
+        <div class="stop-anchor-bar">
+          <img class="stop-anchor-thumb" src="../images/spots/spot-ocean-tree.jpg" alt="Ocean Tree (退房手續・告別海之樹)">
+          <span class="stop-anchor-time">08:00</span>
+          <span class="stop-anchor-dur">2h</span>
+          <span class="stop-anchor-title">Ocean Tree (退房手續・告別海之樹)</span>
+          <span class="stop-anchor-note">上午自海之樹出發</span>
+          <a class="stop-anchor-lock" href="https://xuanlii.github.io/okinawa-2026/"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 地址請至網站解鎖</a>
+        </div>
+        <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 10 分 · 4.2 km（糸滿區概算）</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-toyosaki-roadside.jpg" alt="道之驛 豐崎 (日本最西端道之驛)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">10:08</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 小農伴手禮</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">道之驛 豐崎 (日本最西端道之驛)</h3>
+            <span class="stop-name-ja">道の駅 豊崎 (菜々色畑)</span>
+          </div>
+          <p class="stop-desc">獲認證為日本最西端之道之驛！館內「菜菜色畑」販售沖繩南部農家清晨現採的新鮮蔬果、手工柴燒黑糖、芒果乾、紅芋脆片與特產調味料，是挑選道地小農伴手禮的絕佳私房寶地。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>附設觀光情報中心，可拿取最新沖繩旅遊地圖與機場最新指引資訊。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>最後一天返台前採買天然小農特產的私房寶地，長輩挑純手工柴燒黑糖，年輕人蓋紀念章吃冰淇淋，收穫豐富。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 232 544 195*55</span>
+            <span class="stop-addr">沖縄県豊見城市字豊崎3-39</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E8%B1%8A%E5%B4%8E%20Roadside%20Station%20Toyosaki">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 16 分 · 5.7 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-aeon-naha.jpg" alt="永旺 那霸店 (AEON 那霸小祿店)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">11:20</span>
+            <span class="stop-dur">停留 3h</span>
+            <span class="stop-cat cat-shopping"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 最後採買衝刺</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">永旺 那霸店 (AEON 那霸小祿店)</h3>
+            <span class="stop-name-ja">イオン那覇店 (AEON Naha Store)</span>
+          </div>
+          <p class="stop-desc">與單軌小祿站直通的超大型「AEON 永旺 那霸店」！離機場僅約8分鐘車程，擁有專屬免稅櫃台，可一口氣掃購雪鹽餅乾、辣蝦餅、黑糖、泡盛、藥妝與各款限定商品，作返台前最後的大衝刺！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>地下1F設有大型超市與伴手禮專區；館內室內停車場車位充足不怕日曬。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>返台前最後一站採購，室內停車場不怕風吹日曬，長輩與年輕人把所有送親朋好友的伴手禮在此全數搞定！</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 095 154*14</span>
+            <span class="stop-addr">沖縄県那覇市金城5丁目10-2 (單軌小祿站直通)</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E9%82%A3%E8%A6%87%E5%BA%97%20AEON%20Naha">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2-6 3 2v4M10 10l3-2 3 3 2 1"/></svg> 步行約 2 分 · 約 145 m</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-tondo-ramen.jpg" alt="琉球新麵 通堂 小祿本店 (男人麵・女人麵)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">14:23</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-food"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 拉麵傳奇收尾</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">琉球新麵 通堂 小祿本店 (男人麵・女人麵)</h3>
+            <span class="stop-name-ja">琉球新麺 通堂 小禄本店</span>
+          </div>
+          <p class="stop-desc">沖繩最具代表性的傳奇拉麵名店！就在AEON那霸店斜對面。招牌「男味」濃郁黑蒜豚骨高湯搭配特選叉燒，「女味」則是以久米島天然海鹽熬煮的清雅金黃雞湯；桌上無限量享用的特製辣豆芽爽脆開胃，為沖繩美食之旅畫下完美句點！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>門口採投幣式食券機點餐；若遇排隊通常翻桌率極快，15-20分鐘即可入座。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>男女雙麵設計是跨世代拉麵的完美解法！長輩享用清爽女人麵，年輕人大啖濃醇男人麵，為旅途劃下完美句點！</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 095 245*88</span>
+            <span class="stop-addr">沖縄県那覇市金城5-4-6 (AEON那霸店斜對面)</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%89%E7%90%83%E6%96%B0%E9%BA%BA%20%E9%80%9A%E5%A0%82%20%E5%B0%8F%E7%A6%84%E6%9C%AC%E5%BA%97">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 6 分 · 1.4 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-toyota.jpg" alt="Toyota租車 那霸機場店 (還車處)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">15:27</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-transport"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 還車手續</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">Toyota租車 那霸機場店 (還車處)</h3>
+            <span class="stop-name-ja">トヨタレンタカー 那覇空港店 (返却)</span>
+          </div>
+          <p class="stop-desc">自駕行程順利返抵豐田租車那霸機場店。鄰近加油站依約加滿汽油（出示加油發票或收據供工作人員查驗），檢查車廂座位有無遺落行李，完成驗車後搭乘免費專車接駁至那霸機場國際線航廈。</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>店舖旁即有ENEOS加油站，加滿油（油種：レギュラー Regular）並保留完整收據。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>年輕人處理驗車與油單核對，長輩坐在冷氣候車室稍事休息，隨後一同搭乘接駁車直達航廈門口。</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 064 577*55</span>
+            <span class="stop-addr">沖縄県那覇市赤嶺2丁目13-1</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Toyota%20Rental%20Car%20Naha%20Airport%20Branch%20Return">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="transit-leg"><span class="transit-pill"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 車程約 9 分 · 2.7 km</span></div>
+    <article class="stop-card">
+      <div class="stop-card-thumb-wrap">
+        <img src="../images/spots/spot-naha-airport.jpg" alt="那霸機場 國際線航廈 (返程返台)">
+      </div>
+      <div class="stop-card-main">
+        <div>
+          <div class="stop-card-top">
+            <span class="stop-time">16:50</span>
+            <span class="stop-dur">停留 1h</span>
+            <span class="stop-cat cat-transport"><svg class="ico" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 登機返台</span>
+            
+          </div>
+          <div class="stop-titles">
+            <h3 class="stop-name-zh">那霸機場 國際線航廈 (返程返台)</h3>
+            <span class="stop-name-ja">那覇空港 国際線ターミナル (OKA)</span>
+          </div>
+          <p class="stop-desc">抵達那霸機場辦理航空公司登機報到與行李託運手續。通關後至DFS免稅提貨櫃台領取第3天採購的免稅商品，候機期間可在機場免稅店補買Royce生巧克力、沖繩紅芋塔，帶著滿滿戰利品與蔚藍回憶登機返台！</p>
+          <div class="stop-tips"><strong>貼心提醒：</strong>國際線建議於起飛前2小時至2.5小時完成報到；托運行李注意重量限制。</div>
+          <div class="stop-harmony"><strong>世代共融：</strong>留足2小時從容通關，長輩在登機門前坐著看飛機起降休息，年輕人提領免稅品，全家平平安安快樂返台！</div>
+        </div>
+        <div class="stop-card-foot">
+          <div class="stop-foot-left">
+            <span class="stop-mapcode">MC 33 123 279*00</span>
+            <span class="stop-addr">沖縄県那覇市鏡水150</span>
+          </div>
+          <a class="stop-gmap-link" href="https://www.google.com/maps/search/?api=1&amp;query=Naha%20Airport%20International%20Terminal%20OKA">Google Maps ↗</a>
+        </div>
+      </div>
+    </article>
+    
+      
+        <div class="day5-summary-callout">
+          <strong><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="10" height="16" rx="1.5"/><path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V17a2 2 0 0 0 2 2V9l-3-3M6.5 8h5v4h-5z"/></svg> 還車前加滿油提醒：</strong>前往 Toyota 租車那霸機場店還車前，請至營業所周邊指定加油站加滿 Regular（普通汽油 / 紅槍）並索取收據。通堂拉麵距離機場店車程僅約 8 分鐘，用餐後從容加油還車、搭乘接駁車前往那霸機場國際線航廈！
+        </div>
+        
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>Day 5 · 2026/12/16 星期三</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">即時路況地圖與密碼解鎖：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">GOURMET BUCKET LIST &amp; CROSS-GENERATION HARMONY GUIDE</span>
+    <span class="sheet-head-page">08 / 09</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="sec-title-row">
+      <h2 class="sec-title">老饕必吃 7 大美食圖鑑</h2>
+      <span class="sec-title-sub">兼顧長輩清甜鮮湯與年輕人炙燒厚切的人氣名店清單</span>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-eibun-soba.jpg" alt="沖繩麵 EIBUN">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 沖繩麵 EIBUN</span>
+                  <span class="food-day-badge">Day 3 · 12:50</span>
+                </div>
+                <p class="food-desc">溫馨休閒的當代文青排隊名店，昆布柴魚甘醇高湯搭配炙燒三層肉與各式特色配料</p>
+                <div class="food-mc">MapCode 33 158 135*00 · 沖縄県那覇市壺屋1丁目5-14</div>
+              </div>
+            </div><div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-itoman-fish.jpg" alt="現剖生魚片與焗烤龍蝦">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 現剖生魚片與焗烤龍蝦</span>
+                  <span class="food-day-badge">Day 2 · 09:06</span>
+                </div>
+                <p class="food-desc">糸滿魚市場一盒300-500円銅板價，爽吃甜蝦、海膽與現開生蠔</p>
+                <div class="food-mc">MapCode 232 484 136*85 · 沖縄県糸満市西崎町4丁目19</div>
+              </div>
+            </div><div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-jojoen.jpg" alt="敘敘苑海景午間燒肉">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 敘敘苑海景午間燒肉</span>
+                  <span class="food-day-badge">Day 4 · 11:17</span>
+                </div>
+                <p class="food-desc">PARCO CITY落地窗賞西海岸蔚藍海景，頂級牛舌與極品牛五花</p>
+                <div class="food-mc">MapCode 33 339 024*42 · 沖縄県浦添市西洲3-1-1 サンエー浦添西海岸 PARCO CITY 3F</div>
+              </div>
+            </div><div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-itoman-gyomin.jpg" alt="奶油香煎時令鮮魚">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 奶油香煎時令鮮魚</span>
+                  <span class="food-day-badge">Day 2 · 17:12</span>
+                </div>
+                <p class="food-desc">糸滿漁民食堂招牌鐵板奶油蒜香煎魚，外皮焦香酥脆、魚肉多汁鮮美</p>
+                <div class="food-mc">MapCode 232 484 797*30 · 沖縄県糸満市西崎町4丁目22-7</div>
+              </div>
+            </div><div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-tondo-ramen.jpg" alt="琉球新麵 通堂">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 琉球新麵 通堂</span>
+                  <span class="food-day-badge">Day 5 · 14:23</span>
+                </div>
+                <p class="food-desc">經典男味黑蒜豚骨與女味久米島天然鹽味雞湯，滿桌免費辣豆芽</p>
+                <div class="food-mc">MapCode 33 095 245*88 · 沖縄県那覇市金城5-4-6</div>
+              </div>
+            </div><div class="food-card">
+              <img class="food-thumb" src="../images/spots/spot-tonkatsu-koyaji.jpg" alt="沖繩阿古豬炸豬排">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 沖繩阿古豬炸豬排</span>
+                  <span class="food-day-badge">Day 4 · 晚餐 A/B</span>
+                </div>
+                <p class="food-desc">かつ乃屋金黃酥脆與小やじ極品低溫慢炸熟成粉嫩阿古豬排</p>
+                <div class="food-mc">MapCode 33 158 544*77 · 沖縄県那覇市牧志</div>
+              </div>
+            </div><div class="food-card food-card-wide">
+              <img class="food-thumb" src="../images/spots/spot-costco-nanjo.jpg" alt="南城好市多限定熟食">
+              <div class="food-info">
+                <div class="food-meta-row">
+                  <span class="food-name"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h1v9M8 3v9M16 3v18M16 3c2.5 0 4 2 4 5s-1.5 4-4 4"/></svg> 南城好市多限定熟食</span>
+                  <span class="food-day-badge">Day 1 · 17:19</span>
+                </div>
+                <p class="food-desc">沖繩首店限定風味美式熱狗披薩與牛肉捲</p>
+                <div class="food-mc">MapCode 232 509 780*14 · 沖縄県南城市つきしろ1071-1</div>
+              </div>
+            </div>
+    </div>
+
+    <div class="sec-title-row">
+      <h2 class="sec-title">40~60歲 × 25~35歲 跨世代自駕共融 5 大法則</h2>
+      <span class="sec-title-sub">長輩舒心不累、年輕人盡興打卡的黃金默契</span>
+    </div>
+
+    <div class="rules-list">
+      <div class="rule-card">
+              <div class="rule-num">01</div>
+              <div>
+                <div class="rule-title">作息折衷律：晨間9點啟程，午間安排室內空調休整</div>
+                <div class="rule-desc">長輩通常清晨6-7點即醒，年輕人習慣晚起。約定統一『每日 08:45-09:00 出發』，長輩可先在Villa露台泡茶看海報紙，年輕人充飽睡眠。每日 12:30-14:30 正午時分安排在室內大商場（如PARCO CITY、iias）或景觀餐廳享用午餐，避開高溫紫外線並提供長輩午間小憩。</div>
+              </div>
+            </div><div class="rule-card">
+              <div class="rule-num">02</div>
+              <div>
+                <div class="rule-title">90分鐘如廁停靠律：自駕逢休息站必停，絕不憋尿</div>
+                <div class="rule-desc">自駕行程每行駛 60 至 90 分鐘，主動靠站（便利商店、道之驛、超市或景點洗手間）。不需特別問『要不要上廁所』，直接停車宣布『下車活動伸展5分鐘，順便上洗手間』，長輩體面無心理負擔，也能避免長途久坐腿部水腫僵硬。</div>
+              </div>
+            </div><div class="rule-card">
+              <div class="rule-num">03</div>
+              <div>
+                <div class="rule-title">餐飲雙軌制：選有清爽熱湯又有濃郁肉食的特色名店</div>
+                <div class="rule-desc">40~60歲忌諱油膩死鹹，偏愛新鮮清甜、軟嫩易咀嚼與溫熱湯品；25~35歲熱愛打卡炙燒、厚切肉食與濃郁香氣。本行程嚴選之『琉球新麵 通堂（男人麵濃豚骨 vs 女人麵清鹽雞湯）』、『糸滿魚市場（焗烤龍蝦 vs 現剖生魚片鮮魚湯）』、『敘敘苑午間海景燒肉』與『EIBUN文青沖繩麵』完美兼顧雙重口味！</div>
+              </div>
+            </div><div class="rule-card">
+              <div class="rule-num">04</div>
+              <div>
+                <div class="rule-title">分流放風不走散：大商場約定會合點，不強求全程綁在一起</div>
+                <div class="rule-desc">在巨型商城（如PARCO CITY、AEON、DFS），切忌強迫全家跟著同一步調逛。抵達時立即約定『2F面海觀景沙發區或星巴克』為基地，約定90分鐘後碰面。長輩吹海風看海喝茶聊八卦，年輕人快步血拼潮流服飾與免稅品，彼此自由且互不埋怨等待。</div>
+              </div>
+            </div><div class="rule-card">
+              <div class="rule-num">05</div>
+              <div>
+                <div class="rule-title">拍照互相尊重：主動為長輩留影，保留年輕人3分鐘打卡空檔</div>
+                <div class="rule-desc">在波上宮、美國村、瀨長島等絕景，年輕人主動引導長輩站在光線柔和角度拍攝精神抖擻的紀念照與全家福；長輩也包容年輕人拍攝短影音與網美打卡照。多拍合照、隨時在車上AirDrop分享照片，全家共同創造跨世代珍貴回憶！</div>
+              </div>
+            </div>
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">完整美食導航與旅費記帳：https://xuanlii.github.io/okinawa-2026/ ↗</a>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">PRE-TRIP ESSENTIALS · DRIVING RULES · PACKING CHECKLIST</span>
+    <span class="sheet-head-page">09 / 09</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="sec-title-row">
+      <h2 class="sec-title">行前氣候、日本右駕守則與行李檢核清單</h2>
+      <span class="sec-title-sub">出發前一晚逐項打勾，全家從容出發</span>
+    </div>
+
+    <div class="prep-top-grid">
+      <div class="prep-card">
+        <div class="prep-card-head"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> 12 月沖繩冬日氣候與穿搭</div>
+        <div class="weather-temp-row">
+          <span class="weather-temp">16°C ~ 22°C</span>
+          <span class="weather-season">初冬海島乾爽涼爽氣候</span>
+        </div>
+        <p class="weather-clothing">早晚海風大，白天天氣晴朗舒適。推薦「洋蔥式穿法」：短袖或薄長袖內搭，外加一件輕便防風外套，兼顧室內商場暖氣與海邊海風。</p>
+        <ul class="weather-bullets"><li>12月是沖繩乾季，降雨天數遠少於夏季颱風季，是自駕旅遊的好時節。</li><li>海風吹拂時體感溫度會稍低3-4度，尤其在美國村海濱、波上宮海崖及瀨長島務必穿防風外套。</li><li>冬季海水偏涼不建議下水游泳，但沙灘漫步與看飛機視野極佳。</li></ul>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-card-head"><svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> 日本右駕・左側通行重要守則</div>
+        <div class="driving-alert">證件提醒：台灣旅客需同時備齊「台灣有效駕照正本」與「日文譯本正本」（監理所申辦，非國際駕照！）。</div>
+        <div class="driving-rules-list"><div class="driving-rule-item"><strong>1. 轉彎口訣：</strong>牢記「左小轉、右大轉」；右轉時必須在路口中心等候，禮讓對向直行車輛全部通過後方能轉彎。</div><div class="driving-rule-item"><strong>2. 方向燈與雨刷：</strong>日系車方向燈撥桿在右手邊，雨刷在左手邊。初期容易誤刷雨刷，放慢動作即可。</div><div class="driving-rule-item"><strong>3. 行人絕對優先：</strong>無號誌或綠燈路口，若有行人踏上斑馬線，必須完全靜止停下等待行人通過。</div><div class="driving-rule-item"><strong>4. 導航 MapCode：</strong>本網站每站皆已標記專屬 MapCode，上車輸入車機即可精準導航，亦可搭配 Google Maps。</div><div class="driving-rule-item"><strong>5. 還車滿油規定：</strong>最後一天還車前，必須在營業所附近指定加油站加滿油（滿タン，Regular汽油），保留發票核對。</div></div>
+      </div>
+    </div>
+
+    <div class="sec-title-row" style="margin-bottom:2mm;">
+      <h2 class="sec-title" style="font-size:11.5pt;">行前行李檢核清單（共 20 項 · 可列印或平板劃記）</h2>
+      <span class="sec-title-sub">橘色標記為登機取車必帶項目</span>
+    </div>
+
+    <div class="packing-grid">
+      <div class="packing-cat-card">
+              <div class="packing-cat-head">
+                <span class="packing-cat-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg> 重要證件與金融</span>
+                <span class="packing-cat-count">7 項</span>
+              </div>
+              <div class="packing-items"><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">台灣駕照正本 (自駕不可或缺，千萬不可忘記！)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">日文譯本 (監理所申辦有效期限內，非國際駕照！)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">護照 (有效期需6個月以上)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">日本Visit Japan Web入境QR Code截圖備存</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">信用卡 (回饋高/免海外手續費卡片至少2張)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">日圓現金 (部分小吃、神社御守與停車場需現金)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">台灣好市多Costco實體會員卡 (第1天採購必備)</span>
+                  <span class="packing-essential">必帶</span>
+                </div></div>
+            </div><div class="packing-cat-card">
+              <div class="packing-cat-head">
+                <span class="packing-cat-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v4"/></svg> 3C 電器與自駕</span>
+                <span class="packing-cat-count">5 項</span>
+              </div>
+              <div class="packing-items"><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">日本eSIM卡或實體漫遊網卡 (網路通暢最重要)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">行動電源 (需隨身攜帶上飛機，禁止托運)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">車用手機支架 (自駕導航看Google Maps極度實用)</span>
+                  
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">Type-C / Lightning充電線與車用點菸器轉接頭</span>
+                  
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">便攜式行李電子秤 (最後兩天血拼秤重必備)</span>
+                  
+                </div></div>
+            </div><div class="packing-cat-card">
+              <div class="packing-cat-head">
+                <span class="packing-cat-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg> 衣物穿搭</span>
+                <span class="packing-cat-count">4 項</span>
+              </div>
+              <div class="packing-items"><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">防風連帽薄外套 (12月沖繩海風強勁、早晚偏涼)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">洋蔥式好穿脫長袖/短袖上衣、舒適長褲</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">好走運動布鞋 (PARCO CITY逛5小時與市場走路必備)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">抗UV太陽眼鏡 (白天海島駕車與陽光海景必備)</span>
+                  
+                </div></div>
+            </div><div class="packing-cat-card">
+              <div class="packing-cat-head">
+                <span class="packing-cat-title"><svg class="ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg> 便利好物與生活</span>
+                <span class="packing-cat-count">4 項</span>
+              </div>
+              <div class="packing-items"><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">折疊大容量購物袋/行李軟袋 (好市多與商場戰利品)</span>
+                  <span class="packing-essential">必帶</span>
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">隨身純水濕紙巾 (海鮮魚市場與路邊小吃必備)</span>
+                  
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">個人常備藥品 (胃腸藥、止痛藥、暈車藥、OK繃)</span>
+                  
+                </div><div class="packing-item">
+                  <span class="packing-box"></span>
+                  <span style="flex:1;">晴雨兩用摺疊傘 (應對偶發海島陣雨)</span>
+                  
+                </div></div>
+            </div>
+    </div>
+
+    <div class="back-colophon">
+      <div>
+        <div class="colophon-title"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 4a2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1 0-5zM19 9.5a2.5 2.5 0 0 1-4.5 1.5M16.5 18a2.5 2.5 0 0 1-3-3.5M7.5 18a2.5 2.5 0 0 0 3-3.5M5 9.5a2.5 2.5 0 0 0 4.5 1.5"/></svg> 2026/12 沖繩 5 天 4 夜 · 祝旅途平安順風！</div>
+        <div class="colophon-desc">
+          手機瀏覽完整互動行程網站，可切換多航空公司航班時間、使用「自由規劃模式」微調停留分鐘數、開啟互動路線地圖、記帳換算台幣/日圓，並可輸入親友密碼解鎖民宿地址與去趣原連結。<br>
+          ※ 公開分享版 PDF 已完整遮罩住宿門牌與機敏連結，請安心轉傳親友。
+        </div>
+      </div>
+      <a class="colophon-btn" href="https://xuanlii.github.io/okinawa-2026/">開啟線上版行程 ↗</a>
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊 · 完</span>
+    <a href="https://xuanlii.github.io/okinawa-2026/">https://xuanlii.github.io/okinawa-2026/</a>
+  </div>
+</section>
+
+</body>
+</html>

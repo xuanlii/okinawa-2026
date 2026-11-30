@@ -8333,6 +8333,35 @@ body {
   background: var(--primary-light);
 }
 
+.trip-overview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-brochure-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-brochure-download:hover {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
 .trip-overview-board {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
