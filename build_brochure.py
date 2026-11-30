@@ -107,7 +107,9 @@ def load_trip_data():
       TRAVEL_TIPS: TRAVEL_TIPS,
       CROSS_GEN_GUIDELINES: CROSS_GEN_GUIDELINES,
       OKINAWA_FLIGHTS: OKINAWA_FLIGHTS,
-      DEFAULT_OKINAWA_FLIGHT_ID: DEFAULT_OKINAWA_FLIGHT_ID
+      DEFAULT_OKINAWA_FLIGHT_ID: DEFAULT_OKINAWA_FLIGHT_ID,
+      SHOPPING_SPOT_GUIDES: SHOPPING_SPOT_GUIDES,
+      SHOPPING_WISHLIST_DATA: SHOPPING_WISHLIST_DATA
     }};
     print(JSON.stringify(payload));
     """
@@ -1745,6 +1747,235 @@ a {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ==========================================================================
+   PAGES 8-9: OKINAWA SHOPPING WISHLIST & SPOT MAPPING (24 ITEMS)
+   ========================================================================== */
+.stop-shop-tag {
+  font-size: 6.45pt;
+  font-weight: 700;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  border: 1px solid rgba(30, 58, 95, 0.22);
+  padding: 0.5px 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.shop-matrix-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2mm;
+  margin-bottom: 2.6mm;
+}
+
+.shop-matrix-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 1.5mm 2.2mm;
+}
+
+.shop-matrix-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 5px;
+  padding: 0.95mm 0;
+  border-bottom: 1px solid #EEF2F4;
+  align-items: baseline;
+}
+
+.shop-matrix-row:last-child {
+  border-bottom: none;
+}
+
+.shop-matrix-day {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--indigo);
+  text-align: center;
+  padding: 0.8px 3px;
+  border-radius: 3px;
+}
+
+.shop-matrix-place {
+  font-size: 6.8pt;
+  line-height: 1.28;
+  color: var(--ink2);
+  min-width: 0;
+}
+
+.shop-matrix-place strong {
+  color: var(--ink);
+}
+
+.shop-cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2mm;
+}
+
+.shop-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 1.65mm 2mm;
+  display: flex;
+  gap: 2.1mm;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.shop-card-thumb {
+  width: 17.5mm;
+  height: 24.5mm;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid var(--hair);
+  flex-shrink: 0;
+  align-self: center;
+  background: var(--surface-soft);
+}
+
+.shop-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.shop-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 0.6mm;
+}
+
+.shop-check-box {
+  width: 8.5px;
+  height: 8.5px;
+  border: 1.2px solid var(--indigo);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: #FFFFFF;
+}
+
+.shop-card-title {
+  font-size: 7.75pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.22;
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 0.6mm;
+}
+
+.shop-card-cat {
+  font-size: 6pt;
+  font-weight: 700;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 0.5px 4.5px;
+  border-radius: 999px;
+}
+
+.shop-card-price {
+  font-family: var(--font-mono);
+  font-size: 6pt;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.shop-card-desc {
+  font-size: 6.55pt;
+  color: var(--ink2);
+  line-height: 1.27;
+  margin-bottom: 0.65mm;
+}
+
+.shop-card-spot {
+  font-size: 6.35pt;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 0.65mm 1.4mm;
+  border-radius: 4px;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-card-note {
+  font-size: 6.1pt;
+  color: var(--persimmon-text);
+  margin-top: 0.5mm;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dense variant for Page 9 (7 rows = 14 items) */
+.shop-cards-grid.is-p9 {
+  gap: 1.65mm 2mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card {
+  padding: 1.35mm 1.85mm;
+  gap: 1.9mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card-thumb {
+  width: 16mm;
+  height: 22mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card-head {
+  margin-bottom: 0.4mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card-title {
+  font-size: 7.45pt;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-cards-grid.is-p9 .shop-card-meta {
+  margin-bottom: 0.45mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card-desc {
+  font-size: 6.35pt;
+  line-height: 1.24;
+  margin-bottom: 0.45mm;
+}
+
+.shop-tax-callout {
+  margin-top: auto;
+  background: var(--surface-soft);
+  border: 1px solid var(--hair);
+  border-left: 3.5px solid var(--persimmon);
+  border-radius: 8px;
+  padding: 1.8mm 2.8mm;
+  font-size: 6.95pt;
+  color: var(--ink2);
+  line-height: 1.34;
+}
 """
 
 
@@ -1847,7 +2078,7 @@ def build_cover_page(data):
     <div class="cover-cta-card">
       <div>
         <div class="cover-cta-top">{svg_icon('globe', 11)} 線上互動行程網站（手機即開即導航）</div>
-        <div class="cover-cta-sub">內建多航班時刻連動、SVG 互動路線圖、一鍵複製 MapCode 與旅費日圓換算器。</div>
+        <div class="cover-cta-sub">內建多航班時刻連動、SVG 路線圖、24 項沖繩買買圖鑑（P.08–09）、MapCode 複製與旅費換算。</div>
       </div>
       <div>
         <a class="cover-cta-link" href="{SITE_URL}">xuanlii.github.io/okinawa-2026 ↗</a>
@@ -1961,7 +2192,7 @@ def build_overview_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">OKINAWA 2026 · AT-A-GLANCE &amp; MAPCODE INDEX</span>
-    <span class="sheet-head-page">02 / 09</span>
+    <span class="sheet-head-page">02 / 11</span>
   </div>
 
   <div class="sheet-body">
@@ -1998,7 +2229,7 @@ def build_overview_page(data):
 """
 
 
-def build_stop_html(item, is_dense=False, is_roomy=False):
+def build_stop_html(item, is_dense=False, is_roomy=False, shop_counts=None):
     is_hotel = item["spotId"] == "spot-ocean-tree"
     is_checkin = item["id"] == "d1-4"
 
@@ -2020,6 +2251,11 @@ def build_stop_html(item, is_dense=False, is_roomy=False):
     alt_badge_html = ""
     if item.get("alternativeBadge"):
         alt_badge_html = f'<span class="stop-alt-badge">{h(item["alternativeBadge"])}</span>'
+
+    shop_tag_html = ""
+    if shop_counts and shop_counts.get(item["spotId"], 0) > 0:
+        cnt = shop_counts[item["spotId"]]
+        shop_tag_html = f'<span class="stop-shop-tag">{svg_icon("shop", 7)} 必買 {cnt} 項 · P.08–09</span>'
 
     addr_text = strip_emojis(item["address"])
     if is_hotel:
@@ -2064,6 +2300,7 @@ def build_stop_html(item, is_dense=False, is_roomy=False):
             <span class="stop-time">{h(item['time'])}</span>
             <span class="stop-dur">停留 {h(fmt_duration_short(item['durationMinutes']))}</span>
             <span class="stop-cat {category_badge_class(item['category'])}">{svg_icon(category_icon_name(item['category']), 8)} {h(item['categoryLabel'])}</span>
+            {shop_tag_html}
             {alt_badge_html}
           </div>
           <div class="stop-titles">
@@ -2103,6 +2340,11 @@ def build_day_page(data, day_summary, page_num):
     stop_count = len(day_items)
     is_dense = stop_count >= 9
     is_roomy = stop_count <= 6
+    shop_counts = {
+        g["spotId"]: len(g.get("primaryItemIds", []))
+        for g in data.get("SHOPPING_SPOT_GUIDES", [])
+        if g.get("primaryItemIds")
+    }
 
     total_drive_km = 0.0
     total_drive_mins = 0
@@ -2140,9 +2382,9 @@ def build_day_page(data, day_summary, page_num):
                     <span>{svg_icon('food', 9)} {h(cur.get('alternativeGroupTitle', '晚餐雙選推薦'))}（二擇一前往）</span>
                     <span>依當晚體力與候位情況彈性決定</span>
                   </div>
-                  {build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy)}
+                  {build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy, shop_counts=shop_counts)}
                   <div class="ab-divider">{svg_icon('scale', 9)} 方案 A（商場室內好停車） ╱ 或 ╱ 方案 B（預約制極品阿古豬）</div>
-                  {build_stop_html(alt_b, is_dense=is_dense, is_roomy=is_roomy)}
+                  {build_stop_html(alt_b, is_dense=is_dense, is_roomy=is_roomy, shop_counts=shop_counts)}
                 </div>
                 """
             )
@@ -2151,7 +2393,7 @@ def build_day_page(data, day_summary, page_num):
 
         if i > 0 and legs.get(i):
             timeline_parts.append(build_transit_html(legs[i]))
-        timeline_parts.append(build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy))
+        timeline_parts.append(build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy, shop_counts=shop_counts))
         i += 1
 
     extra_day5 = ""
@@ -2167,7 +2409,7 @@ def build_day_page(data, day_summary, page_num):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">DAY 0{day_num} · {h(day_summary['date'])} {h(day_summary['dayOfWeek'])} · DETAILED ROADMAP</span>
-    <span class="sheet-head-page">{page_num:02d} / 09</span>
+    <span class="sheet-head-page">{page_num:02d} / 11</span>
   </div>
 
   <div class="sheet-body day-stops-{stop_count}">
@@ -2198,6 +2440,139 @@ def build_day_page(data, day_summary, page_num):
   <div class="sheet-foot">
     <span>Day {day_num} · {h(day_summary['date'])} {h(day_summary['dayOfWeek'])}</span>
     <a href="{SITE_URL}">即時路況地圖與密碼解鎖：{SITE_URL} ↗</a>
+  </div>
+</section>
+"""
+
+
+def render_shop_card_pdf(item, dense=False):
+    desc = strip_emojis(item["highlight"])
+    max_len = 50 if dense else 60
+    if len(desc) > max_len:
+        desc = desc[: max_len - 2].rstrip("，、。 ") + "…"
+
+    note_html = ""
+    if item.get("luggageNote"):
+        note = strip_emojis(item["luggageNote"])
+        note_html = f'<div class="shop-card-note">提醒：{h(note)}</div>'
+
+    return f"""
+    <article class="shop-card">
+      <img class="shop-card-thumb" src="{h(render_image_path(item['image']))}" alt="{h(item['name'])}">
+      <div class="shop-card-main">
+        <div>
+          <div class="shop-card-head">
+            <span class="shop-check-box"></span>
+            <h3 class="shop-card-title">{h(item['name'])}</h3>
+          </div>
+          <div class="shop-card-meta">
+            <span class="shop-card-cat">{h(item['categoryLabel'])}</span>
+            <span class="shop-card-price">{h(item['priceHint'])}</span>
+          </div>
+          <p class="shop-card-desc">{h(desc)}</p>
+        </div>
+        <div>
+          <div class="shop-card-spot">{svg_icon('pin', 7)} {h(item['primaryStoreHint'])}</div>
+          {note_html}
+        </div>
+      </div>
+    </article>
+    """
+
+
+def build_shopping_guide_page_1(data):
+    items = data.get("SHOPPING_WISHLIST_DATA", [])[:10]
+    matrix_rows_left = [
+        ("D2 11:30", "那霸國際通", "塩屋雪鹽、邊銀辣椒油、南風堂蝦餅、札幌藥妝 8VC／小林喉炎粉／津村藥湯"),
+        ("D3 15:03", "Sports Depo 天久店", "露營區找「堀西白松露金瓶／沖繩香檬版」；同商場天久樂市有 UNIQLO"),
+        ("D3 17:37", "MaxValu 豐見城店", "24H 超市掃日本主婦 6 款神級調味料、AGF 抹茶拿鐵、明治濃抹茶餅乾"),
+        ("D4 10:36", "7-11 首里城下町店", "買鮮奶茶＋掃貨 7-11 限定「砂糖樹夾心餅乾・楓糖布蕾（3入）」"),
+    ]
+    matrix_rows_right = [
+        ("D4 12:21", "PARCO CITY (5小時)", "2F Fruit GATHERING 買 SNIDEL；Loft/藥妝買 Biodance、CEZANNE/CANMAKE；UNIQLO"),
+        ("D4 18:52", "那霸 Main Place", "1F 有全沖繩唯一 Cosme Kitchen（SNIDEL 備援）、超市與藥妝可補齊"),
+        ("D5 10–11", "道之驛豐崎 / AEON", "豐崎補香檬鹽／辣油（旁 3 分鐘 iias 有札幌藥妝）；AEON B1 補貨湊免稅"),
+        ("沿途 / D5", "全家超商 / 那霸機場", "沿途全家買 Famimaru 7種海鮮仙貝；機場入關前補禮盒，液體記得託運"),
+    ]
+
+    def fmt_rows(rows):
+        return "".join(
+            f'<div class="shop-matrix-row"><span class="shop-matrix-day">{h(d)}</span><div class="shop-matrix-place"><strong>{h(p)}：</strong>{h(txt)}</div></div>'
+            for d, p, txt in rows
+        )
+
+    cards_html = "".join(render_shop_card_pdf(it, dense=False) for it in items)
+
+    return f"""
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 1 / STOP MATRIX &amp; SOUVENIRS (01–10)</span>
+    <span class="sheet-head-page">08 / 11</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="sec-title-row">
+      <h2 class="sec-title">沖繩買買攻略（上）：分站採買地圖 × 伴手禮＆調味料</h2>
+      <span class="sec-title-sub">先看「哪一站買什麼」，再依圖鑑對照櫃位掃貨</span>
+    </div>
+
+    <div class="shop-matrix-grid">
+      <div class="shop-matrix-card">{fmt_rows(matrix_rows_left)}</div>
+      <div class="shop-matrix-card">{fmt_rows(matrix_rows_right)}</div>
+    </div>
+
+    <div class="sec-title-row" style="margin-bottom:1.8mm;">
+      <h2 class="sec-title" style="font-size:11pt;">沖繩伴手禮 &amp; 露營廚房調味料圖鑑（01–10 項）</h2>
+      <span class="sec-title-sub">小方格可直接勾選已買紀錄</span>
+    </div>
+
+    <div class="shop-cards-grid">
+      {cards_html}
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩買買購物攻略（上）· 共 24 項實圖對照</span>
+    <a href="{SITE_URL}#shopping-guide-section">手機點大圖給店員看：{SITE_URL} ↗</a>
+  </div>
+</section>
+"""
+
+
+def build_shopping_guide_page_2(data):
+    items = data.get("SHOPPING_WISHLIST_DATA", [])[10:]
+    cards_html = "".join(render_shop_card_pdf(it, dense=True) for it in items)
+
+    return f"""
+<section class="sheet">
+  <div class="sheet-top-bar"></div>
+  <div class="sheet-head">
+    <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 2 / SNACKS, BEAUTY &amp; DRUGSTORE (11–24)</span>
+    <span class="sheet-head-page">09 / 11</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="sec-title-row" style="margin-bottom:2mm;">
+      <h2 class="sec-title" style="font-size:12pt;">沖繩買買攻略（下）：零食、美妝與藥妝服飾（14項）</h2>
+      <span class="sec-title-sub">11–24 項實拍攻略，美妝與札幌藥妝限定櫃位已標示</span>
+    </div>
+
+    <div class="shop-cards-grid is-p9">
+      {cards_html}
+    </div>
+
+    <div class="shop-tax-callout">
+      <strong>{svg_icon('card', 9)} 採購退稅與託運行李貼心備忘：</strong>
+      ① 藥妝／服飾／一般伴手禮同一家店當日單筆未稅滿 <strong>¥5,000</strong> 即可辦免稅（需帶護照正本）；
+      ② <strong>超過 100ml 液體／醬料（邊銀辣椒油、津村藥湯入浴液、桃屋蒜醬、美乃滋）與玻璃香料罐</strong>務必於還車後放入託運行李，切勿手提過安檢；
+      ③ <strong>SNIDEL BEAUTY</strong> 在 PARCO CITY 2F「Fruit GATHERING」＆ Main Place 1F「Cosme Kitchen」；<strong>8VC 維他命 C</strong> 請找國際通「札幌藥妝」。
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩買買購物攻略（下）· 共 24 項實圖對照</span>
+    <a href="{SITE_URL}#shopping-guide-section">線上互動勾選紀錄：{SITE_URL} ↗</a>
   </div>
 </section>
 """
@@ -2257,7 +2632,7 @@ def build_gourmet_and_harmony_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">GOURMET BUCKET LIST &amp; CROSS-GENERATION HARMONY GUIDE</span>
-    <span class="sheet-head-page">08 / 09</span>
+    <span class="sheet-head-page">10 / 11</span>
   </div>
 
   <div class="sheet-body">
@@ -2334,7 +2709,7 @@ def build_prep_and_packing_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">PRE-TRIP ESSENTIALS · DRIVING RULES · PACKING CHECKLIST</span>
-    <span class="sheet-head-page">09 / 09</span>
+    <span class="sheet-head-page">11 / 11</span>
   </div>
 
   <div class="sheet-body">
@@ -2395,6 +2770,8 @@ def build_brochure_html(data):
         build_cover_page(data),
         build_overview_page(data),
         *[build_day_page(data, d, idx + 3) for idx, d in enumerate(data["DAY_SUMMARIES"])],
+        build_shopping_guide_page_1(data),
+        build_shopping_guide_page_2(data),
         build_gourmet_and_harmony_page(data),
         build_prep_and_packing_page(data),
     ]
@@ -2427,23 +2804,31 @@ class BrochureAssetHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         rel = parsed.path.lstrip("/")
-        if rel.startswith("images/spots/") and rel.endswith(".jpg"):
+        if (rel.startswith("images/spots/") or rel.startswith("images/shopping/")) and rel.endswith(".jpg"):
             fs_path = os.path.join(BASE_DIR, rel)
             if os.path.isfile(fs_path):
                 try:
                     with Image.open(fs_path) as im:
                         im = im.convert("RGB")
-                        max_w = 820 if os.path.basename(fs_path) in {
+                        if rel.startswith("images/shopping/"):
+                            max_w = 240
+                            q = 74
+                        elif os.path.basename(fs_path) in {
                             "spot-naminoue-shrine.jpg",
                             "spot-american-village.jpg",
                             "spot-senagajima.jpg",
                             "spot-parco-city.jpg",
-                        } else 440
+                        }:
+                            max_w = 820
+                            q = 76
+                        else:
+                            max_w = 440
+                            q = 76
                         if im.width > max_w:
                             new_h = max(1, round(im.height * (max_w / im.width)))
                             im = im.resize((max_w, new_h), Image.Resampling.LANCZOS)
                         buf = io.BytesIO()
-                        im.save(buf, format="JPEG", quality=76, optimize=True)
+                        im.save(buf, format="JPEG", quality=q, optimize=True)
                         payload = buf.getvalue()
                         self.send_response(200)
                         self.send_header("Content-Type", "image/jpeg")
@@ -2781,8 +3166,8 @@ def main():
     print(f"  - {PDF_ROOT_OUT}")
     print(f"  - {PDF_DIST_OUT}")
 
-    if page_count != 9:
-        raise RuntimeError(f"Expected 9 PDF pages, got {page_count}")
+    if page_count != 11:
+        raise RuntimeError(f"Expected 11 PDF pages, got {page_count}")
 
 
 if __name__ == "__main__":

@@ -757,7 +757,12 @@ document.addEventListener('DOMContentLoaded', () => {
     currentModalSpotId: null,
     mobileCompactCards: true,
     lazyCompactMode: safeStorageGet('okinawa_lazy_mode', '1') !== '0',
-    overviewBoardCollapsed: false
+    overviewBoardCollapsed: false,
+    boughtShoppingIds: JSON.parse(safeStorageGet('okinawa_bought_shopping_v1', '[]') || '[]'),
+    shoppingView: 'by-stop',
+    shoppingStopFilter: 'all',
+    shoppingCatFilter: 'all',
+    currentLightboxShopId: null
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -980,6 +985,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlannerStudio();
   initSpotPickerModal();
   initToolkitTabs();
+  initShoppingGuide();
   initChecklist();
   initBudgetTracker();
   initChicTripSharing();
@@ -2320,6 +2326,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<button type="button" class="card-address-locked-btn" data-action="unlock-privacy" title="點擊輸入密碼解鎖民宿詳細地址"><span>🔒 ${escapeHtml(item.address)}</span></button>`
         : `<div class="card-address"><span>📍 ${escapeHtml(item.address)}</span>${isSensitiveUnlocked ? `<button type="button" class="btn-inline-copy-addr" data-action="copy-address" data-address="${escapeHtml(item.address)}" title="複製民宿詳細地址">📋 複製</button>` : ''}</div>`;
 
+      const shopHub = (typeof SHOPPING_SPOT_GUIDES !== 'undefined' && Array.isArray(SHOPPING_SPOT_GUIDES))
+        ? SHOPPING_SPOT_GUIDES.find(g => g.spotId === item.spotId && g.primaryItemIds && g.primaryItemIds.length > 0)
+        : null;
+      const shopPillHtml = shopHub
+        ? `<button type="button" class="btn-card-action btn-spot-shop-pill" data-shop-spot="${escapeHtml(item.spotId)}" title="查看此站必買清單">🛍️ 必買 ${shopHub.primaryItemIds.length} 項</button>`
+        : '';
+
       const gmapBarHtml = isSensitiveLocked
         ? `<button type="button" class="btn-gmap-action btn-gmap-locked" data-action="unlock-privacy" title="輸入 4 位數密碼以解鎖精準 Google Maps 導航與民宿地址">
              <span>🔒 ${isLazy ? '解鎖' : '解鎖民宿導航與地址'}</span>
@@ -2339,6 +2352,7 @@ document.addEventListener('DOMContentLoaded', () => {
            <a href="${itemGmapLinks.infoUrl}" target="_blank" rel="noopener" class="btn-gmap-action btn-gmap-info" title="查看 Google Maps 地點詳細資訊與老饕評價">
              <span>🔍 評價</span>
            </a>
+           ${shopPillHtml}
            <button type="button" class="btn-card-action locate" data-action="locate" data-id="${escapeHtml(item.id)}" title="在地圖標記定位">
              <span>🗺️ 定位</span>
            </button>
@@ -2488,6 +2502,15 @@ document.addEventListener('DOMContentLoaded', () => {
     listContainer.querySelectorAll('[data-action="add-to-custom"]').forEach(btn => {
       btn.addEventListener('click', () => {
         addSpotToCurrentPlannerDay(btn.dataset.id);
+      });
+    });
+
+    listContainer.querySelectorAll('.btn-spot-shop-pill').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (btn.dataset.shopSpot) {
+          jumpToShoppingForSpot(btn.dataset.shopSpot);
+        }
       });
     });
 
@@ -4777,6 +4800,353 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
+     Okinawa Shopping Wishlist & Spot-Mapped Guide (24 Cloud Drive Photos)
+     ========================================================================== */
+  function saveBoughtShopping() {
+    safeStorageSet('okinawa_bought_shopping_v1', JSON.stringify(state.boughtShoppingIds || []));
+  }
+
+  function isShoppingItemBought(id) {
+    return Array.isArray(state.boughtShoppingIds) && state.boughtShoppingIds.includes(id);
+  }
+
+  function toggleShoppingItemBought(id) {
+    if (!Array.isArray(state.boughtShoppingIds)) state.boughtShoppingIds = [];
+    const idx = state.boughtShoppingIds.indexOf(id);
+    if (idx >= 0) {
+      state.boughtShoppingIds.splice(idx, 1);
+    } else {
+      state.boughtShoppingIds.push(id);
+    }
+    saveBoughtShopping();
+    renderShoppingGuide();
+    if (state.currentLightboxShopId === id) {
+      updateLightboxToggleButton(id);
+    }
+  }
+
+  function updateLightboxToggleButton(itemId) {
+    const btn = document.getElementById('btn-lightbox-toggle-bought');
+    if (!btn) return;
+    const bought = isShoppingItemBought(itemId);
+    btn.textContent = bought ? '✅ 已標記購買（點擊取消）' : '⬜ 標記為已購買';
+    if (btn.classList) {
+      if (bought) {
+        btn.classList.add('is-bought');
+      } else {
+        btn.classList.remove('is-bought');
+      }
+    }
+  }
+
+  function openShoppingLightbox(itemId) {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined') return;
+    const item = SHOPPING_WISHLIST_DATA.find(x => x.id === itemId);
+    if (!item) return;
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (!modal) return;
+    state.currentLightboxShopId = itemId;
+
+    const catEl = document.getElementById('shopping-lightbox-cat');
+    const titleEl = document.getElementById('shopping-lightbox-title');
+    const jaEl = document.getElementById('shopping-lightbox-ja');
+    const imgEl = document.getElementById('shopping-lightbox-img');
+    const descEl = document.getElementById('shopping-lightbox-desc');
+    const whereEl = document.getElementById('shopping-lightbox-where');
+
+    if (catEl) catEl.textContent = `${item.categoryLabel} · ${item.priceHint}`;
+    if (titleEl) titleEl.textContent = item.name;
+    if (jaEl) jaEl.textContent = item.nameJa;
+    if (imgEl) {
+      imgEl.src = item.image;
+      imgEl.alt = item.name;
+    }
+    if (descEl) descEl.textContent = item.highlight;
+    if (whereEl) {
+      const backups = (item.backupStops || []).length
+        ? `<div class="lightbox-where-row"><strong>備援站點：</strong>${escapeHtml(item.backupStops.join('、'))}</div>`
+        : '';
+      const luggage = item.luggageNote
+        ? `<div class="lightbox-where-row is-luggage"><strong>🧳 行李提醒：</strong>${escapeHtml(item.luggageNote)}</div>`
+        : '';
+      whereEl.innerHTML = `
+        <div class="lightbox-where-row"><strong>📍 最佳採買站：</strong>${escapeHtml(item.primaryStoreHint)}</div>
+        ${backups}
+        ${luggage}
+      `;
+    }
+    updateLightboxToggleButton(itemId);
+
+    modal.style.display = 'flex';
+    if (modal.setAttribute) modal.setAttribute('aria-hidden', 'false');
+    if (modal.classList) modal.classList.add('open');
+  }
+
+  function closeShoppingLightbox() {
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (!modal) return;
+    if (modal.classList) modal.classList.remove('open');
+    modal.style.display = 'none';
+    if (modal.setAttribute) modal.setAttribute('aria-hidden', 'true');
+    state.currentLightboxShopId = null;
+  }
+
+  function renderShoppingItemCardHtml(item, showPrimarySpotPill = true) {
+    const bought = isShoppingItemBought(item.id);
+    const dayTag = item.primaryDay === 0 ? '沿途' : `Day ${item.primaryDay}`;
+    const backupsText = (item.backupStops && item.backupStops.length)
+      ? `<div class="shop-item-backups">備援：${escapeHtml(item.backupStops.join(' · '))}</div>`
+      : '';
+    const luggageHtml = item.luggageNote
+      ? `<div class="shop-item-luggage">🧳 ${escapeHtml(item.luggageNote)}</div>`
+      : '';
+    const spotLineHtml = showPrimarySpotPill
+      ? `<div class="shop-item-spot-pill"><span class="shop-day-badge">${escapeHtml(dayTag)}</span><span>${escapeHtml(item.primaryStoreHint)}</span></div>`
+      : '';
+
+    return `
+      <article class="shopping-item-card${bought ? ' is-bought' : ''}" data-shop-id="${escapeHtml(item.id)}">
+        <button type="button" class="shopping-item-photo-btn" data-shop-zoom="${escapeHtml(item.id)}" title="點擊放大「${escapeHtml(item.name)}」方便給店員看">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
+          <span class="shop-photo-zoom-tag">🔍 看大圖</span>
+        </button>
+        <div class="shopping-item-body">
+          <div class="shop-item-top-row">
+            <span class="shop-cat-badge cat-${escapeHtml(item.category)}">${escapeHtml(item.categoryLabel)}</span>
+            <span class="shop-price-hint">${escapeHtml(item.priceHint)}</span>
+          </div>
+          <h4 class="shop-item-title">${escapeHtml(item.name)}</h4>
+          <div class="shop-item-ja">${escapeHtml(item.nameJa)}</div>
+          <p class="shop-item-desc">${escapeHtml(item.highlight)}</p>
+          ${spotLineHtml}
+          ${backupsText}
+          ${luggageHtml}
+          <div class="shop-item-actions">
+            <button type="button" class="btn-shop-check${bought ? ' is-bought' : ''}" data-shop-toggle="${escapeHtml(item.id)}" aria-pressed="${bought}">
+              ${bought ? '✅ 已購得' : '⬜ 加入已買'}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderShoppingFilterBar() {
+    const bar = document.getElementById('shopping-filter-bar');
+    if (!bar) return;
+
+    if (state.shoppingView === 'by-stop') {
+      const stopFilters = [
+        { key: 'all', label: '✨ 全部站點 (10)' },
+        { key: 'd2', label: 'Day 2 國際通' },
+        { key: 'd3', label: 'Day 3 天久／MaxValu' },
+        { key: 'd4', label: 'Day 4 7-11／PARCO／MainPlace' },
+        { key: 'd5', label: 'Day 5 豐崎／AEON／機場' },
+        { key: 'anytime', label: '沿途全家超商' }
+      ];
+      bar.innerHTML = stopFilters.map(f => `
+        <button type="button" class="shopping-filter-pill${state.shoppingStopFilter === f.key ? ' active' : ''}" data-stop-filter="${f.key}">${f.label}</button>
+      `).join('');
+      bar.querySelectorAll('[data-stop-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingStopFilter = btn.dataset.stopFilter || 'all';
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    } else {
+      const catFilters = [
+        { key: 'all', label: '✨ 全部 24 項' },
+        { key: 'souvenir', label: '🎁 沖繩伴手禮 (7)' },
+        { key: 'seasoning', label: '🧂 調味料香料 (3)' },
+        { key: 'snack', label: '🍫 超市超商零食 (4)' },
+        { key: 'cosmetics', label: '💄 美妝保養 (6)' },
+        { key: 'health', label: '💊 藥妝＆服飾 (4)' },
+        { key: 'pending', label: '⬜ 只看未買' }
+      ];
+      bar.innerHTML = catFilters.map(f => `
+        <button type="button" class="shopping-filter-pill${state.shoppingCatFilter === f.key ? ' active' : ''}" data-cat-filter="${f.key}">${f.label}</button>
+      `).join('');
+      bar.querySelectorAll('[data-cat-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingCatFilter = btn.dataset.catFilter || 'all';
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    }
+  }
+
+  function renderShoppingGuide() {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined' || typeof SHOPPING_SPOT_GUIDES === 'undefined') return;
+    const container = document.getElementById('shopping-guide-content');
+    const progText = document.getElementById('shopping-progress-text');
+    const progFill = document.getElementById('shopping-progress-fill');
+
+    const total = SHOPPING_WISHLIST_DATA.length;
+    const boughtCount = SHOPPING_WISHLIST_DATA.filter(x => isShoppingItemBought(x.id)).length;
+    if (progText) progText.textContent = `已採購 ${boughtCount} / ${total} 項`;
+    if (progFill && progFill.style) {
+      progFill.style.width = `${total > 0 ? Math.round((boughtCount / total) * 100) : 0}%`;
+    }
+
+    if (!container) return;
+
+    const itemById = {};
+    SHOPPING_WISHLIST_DATA.forEach(x => { itemById[x.id] = x; });
+
+    if (state.shoppingView === 'by-stop') {
+      const hubs = SHOPPING_SPOT_GUIDES.filter(g => state.shoppingStopFilter === 'all' || g.filterGroup === state.shoppingStopFilter);
+      container.innerHTML = hubs.map(hub => {
+        const primaryItems = (hub.primaryItemIds || []).map(id => itemById[id]).filter(Boolean);
+        const backupItems = (hub.alsoAvailableIds || []).map(id => itemById[id]).filter(Boolean);
+        const dayBadge = hub.day === 0 ? '沿途補給' : `Day ${hub.day} · ${hub.time}`;
+        const mcBadge = hub.mapCode ? `<span class="shop-hub-mc">MC: ${escapeHtml(hub.mapCode)}</span>` : '';
+
+        const primaryGridHtml = primaryItems.length
+          ? `<div class="shopping-items-grid">${primaryItems.map(it => renderShoppingItemCardHtml(it, false)).join('')}</div>`
+          : `<div class="shopping-backup-only-note">此站以備援補貨／同商場順逛為主，可直接對照下方「同站可補貨項目」：</div>`;
+
+        const backupChipsHtml = backupItems.length
+          ? `<div class="shop-hub-backups">
+               <span class="shop-hub-backups-label">同站也可買到 (${backupItems.length})：</span>
+               <div class="shop-backup-chips">
+                 ${backupItems.map(b => `<button type="button" class="shop-backup-chip${isShoppingItemBought(b.id) ? ' is-bought' : ''}" data-shop-zoom="${escapeHtml(b.id)}">${isShoppingItemBought(b.id) ? '✅ ' : ''}${escapeHtml(b.name)}</button>`).join('')}
+               </div>
+             </div>`
+          : '';
+
+        return `
+          <section class="shopping-stop-block" id="shop-hub-${escapeHtml(hub.spotId)}">
+            <div class="shop-hub-header">
+              <div class="shop-hub-title-wrap">
+                <div class="shop-hub-badges">
+                  <span class="shop-hub-day">${escapeHtml(dayBadge)}</span>
+                  ${mcBadge}
+                  <span class="shop-hub-count">主打 ${primaryItems.length} 項${backupItems.length ? ` · 備援 ${backupItems.length} 項` : ''}</span>
+                </div>
+                <h3 class="shop-hub-title">${escapeHtml(hub.title)}</h3>
+                <div class="shop-hub-substores">🏬 對應店鋪：${escapeHtml(hub.subStores)}</div>
+                <p class="shop-hub-summary">${escapeHtml(hub.summary)}</p>
+              </div>
+            </div>
+            ${primaryGridHtml}
+            ${backupChipsHtml}
+          </section>
+        `;
+      }).join('');
+    } else {
+      let items = SHOPPING_WISHLIST_DATA.slice();
+      if (state.shoppingCatFilter === 'pending') {
+        items = items.filter(x => !isShoppingItemBought(x.id));
+      } else if (state.shoppingCatFilter !== 'all') {
+        items = items.filter(x => x.category === state.shoppingCatFilter);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="shopping-empty-box">🎉 這組篩選條件下已無待買項目！</div>`;
+      } else {
+        container.innerHTML = `<div class="shopping-items-grid is-flat">${items.map(it => renderShoppingItemCardHtml(it, true)).join('')}</div>`;
+      }
+    }
+
+    container.querySelectorAll('[data-shop-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        openShoppingLightbox(el.dataset.shopZoom);
+      });
+    });
+
+    container.querySelectorAll('[data-shop-toggle]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleShoppingItemBought(btn.dataset.shopToggle);
+      });
+    });
+  }
+
+  function jumpToShoppingForSpot(spotId) {
+    state.shoppingView = 'by-stop';
+    state.shoppingStopFilter = 'all';
+    const viewTabs = document.getElementById('shopping-view-tabs');
+    if (viewTabs) {
+      viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
+        const active = btn.dataset.shopView === 'by-stop';
+        if (btn.classList) {
+          if (active) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+        if (btn.setAttribute) btn.setAttribute('aria-selected', String(active));
+      });
+    }
+    renderShoppingFilterBar();
+    renderShoppingGuide();
+
+    const targetEl = document.getElementById(`shop-hub-${spotId}`) || document.getElementById('shopping-guide-section');
+    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (targetEl && targetEl.classList) {
+      targetEl.classList.add('is-highlighted');
+      setTimeout(() => {
+        if (targetEl.classList) targetEl.classList.remove('is-highlighted');
+      }, 1800);
+    }
+  }
+
+  function initShoppingGuide() {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined' || typeof SHOPPING_SPOT_GUIDES === 'undefined') return;
+
+    const viewTabs = document.getElementById('shopping-view-tabs');
+    if (viewTabs) {
+      viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingView = btn.dataset.shopView || 'by-stop';
+          viewTabs.querySelectorAll('[data-shop-view]').forEach(b => {
+            const active = b === btn;
+            if (b.classList) {
+              if (active) b.classList.add('active');
+              else b.classList.remove('active');
+            }
+            if (b.setAttribute) b.setAttribute('aria-selected', String(active));
+          });
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    }
+
+    const resetBtn = document.getElementById('btn-shopping-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.boughtShoppingIds = [];
+        saveBoughtShopping();
+        renderShoppingGuide();
+        showToast('↺ 已清除沖繩買買清單勾選紀錄');
+      });
+    }
+
+    const closeBtn = document.getElementById('btn-close-shopping-lightbox');
+    if (closeBtn) closeBtn.addEventListener('click', closeShoppingLightbox);
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeShoppingLightbox();
+      });
+    }
+    const lbToggle = document.getElementById('btn-lightbox-toggle-bought');
+    if (lbToggle) {
+      lbToggle.addEventListener('click', () => {
+        if (state.currentLightboxShopId) {
+          toggleShoppingItemBought(state.currentLightboxShopId);
+        }
+      });
+    }
+
+    renderShoppingFilterBar();
+    renderShoppingGuide();
+  }
+
+  /* ==========================================================================
      Packing Checklist Logic (XSS Safe)
      ========================================================================== */
   function initChecklist() {
@@ -5989,6 +6359,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lockSensitiveVault,
     openPrivacyModal,
     isSensitiveSpot,
+    renderShoppingGuide,
+    jumpToShoppingForSpot,
     state
   };
   window.OKINAWA_GMAPS = window.__okinawaApp__;

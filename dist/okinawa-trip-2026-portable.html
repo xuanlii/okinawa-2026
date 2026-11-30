@@ -8828,6 +8828,575 @@ body {
   padding: 1.75rem 0;
 }
 
+/* ==========================================================================
+   Okinawa Shopping Wishlist & Spot-Mapped Guide (24 Cloud Drive Photos)
+   ========================================================================== */
+.btn-shopping-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-shopping-jump:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-spot-shop-pill {
+  background: var(--accent-soft) !important;
+  border-color: rgba(179, 71, 34, 0.35) !important;
+  color: var(--accent-text) !important;
+  font-weight: 600;
+}
+
+.btn-spot-shop-pill:hover {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+.shopping-guide-section {
+  padding: 2.35rem 0;
+  background: var(--bg-main);
+  border-top: 1px solid var(--hair);
+}
+
+.shopping-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.shopping-progress-card {
+  flex: 1 1 280px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.shopping-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.shopping-progress-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-shopping-reset {
+  min-height: 44px;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-shopping-reset:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.shopping-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.shopping-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--ok) 100%);
+  transition: width 0.25s ease;
+}
+
+.shopping-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem;
+}
+
+.shopping-view-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.shopping-view-btn.active {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.shopping-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.shopping-filter-pill {
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.shopping-filter-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.shopping-filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.shopping-stop-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shopping-stop-block.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.shop-hub-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.shop-hub-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+}
+
+.shop-hub-day {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-inverse);
+  background: var(--primary);
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.shop-hub-mc {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+}
+
+.shop-hub-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.shop-hub-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 0.25rem;
+}
+
+.shop-hub-substores {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.shop-hub-summary {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.shopping-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 0.85rem;
+}
+
+.shopping-item-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 0.75rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem;
+  align-items: start;
+  transition: border-color var(--transition-fast), opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.shopping-item-card.is-bought {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.shopping-item-card.is-bought .shopping-item-title {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+.shopping-item-photo-btn {
+  position: relative;
+  width: 92px;
+  height: 122px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.shopping-item-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shop-photo-zoom-tag {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: rgba(17, 22, 26, 0.72);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.shopping-item-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.shop-item-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.shop-cat-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.shop-cat-badge.cat-souvenir { background: rgba(179, 71, 34, 0.12); color: var(--accent-text); }
+.shop-cat-badge.cat-seasoning { background: rgba(27, 94, 58, 0.12); color: var(--ok); }
+.shop-cat-badge.cat-snack { background: rgba(217, 119, 6, 0.14); color: #92400E; }
+.shop-cat-badge.cat-cosmetics { background: rgba(190, 24, 93, 0.11); color: #9D174D; }
+.shop-cat-badge.cat-health { background: var(--primary-light); color: var(--primary); }
+
+[data-theme="dark"] .shop-cat-badge.cat-snack { color: #FBBF24; }
+[data-theme="dark"] .shop-cat-badge.cat-cosmetics { color: #F9A8D4; }
+
+.shop-price-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-subtle);
+  font-weight: 600;
+}
+
+.shop-item-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.shop-item-ja {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.shop-item-desc {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 0.1rem 0;
+}
+
+.shop-item-spot-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 0.1rem;
+}
+
+.shop-day-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 5px;
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.shop-item-backups {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  line-height: 1.35;
+}
+
+.shop-item-luggage {
+  font-size: 0.72rem;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0.22rem 0.48rem;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.shop-item-actions {
+  margin-top: 0.25rem;
+}
+
+.btn-shop-check {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-shop-check:hover {
+  border-color: var(--ok);
+}
+
+.btn-shop-check.is-bought {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.shopping-backup-only-note {
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+  margin-bottom: 0.5rem;
+}
+
+.shop-hub-backups {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.shop-hub-backups-label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.shop-backup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.shop-backup-chip {
+  min-height: 44px;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shop-backup-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.shop-backup-chip.is-bought {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.shopping-empty-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+/* Shopping Product Lightbox */
+.shopping-lightbox-dialog {
+  max-width: 680px;
+}
+
+.shopping-lightbox-body {
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.shopping-lightbox-img-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0F1418;
+  max-height: 62vh;
+}
+
+.shopping-lightbox-img-wrap img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+
+.shopping-lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.shopping-lightbox-desc {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.shopping-lightbox-where {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.lightbox-where-row.is-luggage {
+  color: var(--accent-text);
+}
+
+.shopping-lightbox-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+@media (max-width: 680px) {
+  .shopping-items-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shopping-stop-block {
+    padding: 0.9rem;
+  }
+
+  .shopping-lightbox-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
@@ -8980,6 +9549,7 @@ body {
           <span class="trip-overview-hint">點擊任一天切換詳細與地圖 · 點擊景點看攻略</span>
         </div>
         <div class="trip-overview-actions">
+          <a href="#shopping-guide-section" class="btn-shopping-jump" title="查看沖繩買買 24 項分站採購清單">🛍️ 買買清單 (24)</a>
           <a href="dist/okinawa-trip-2026-brochure.pdf" download="2026沖繩5天4夜自駕行程手冊.pdf" class="btn-brochure-download" title="下載精美 A4 行程手冊 PDF 方便分享">📄 下載 PDF 手冊</a>
           <button type="button" id="btn-toggle-overview-board" class="btn-overview-toggle" aria-expanded="true" aria-controls="trip-overview-board">
             收合總覽 ▴
@@ -9303,6 +9873,44 @@ body {
       </div>
     </div>
   </main>
+
+  <!-- ==========================================================================
+       Okinawa Shopping Wishlist & Spot-Mapped Guide (24 Cloud Drive Photos)
+       ========================================================================== -->
+  <section class="shopping-guide-section" id="shopping-guide-section" aria-label="沖繩買買購物清單">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-badge">SHOPPING GUIDE · 沖繩買買 24 項實圖攻略</span>
+        <h2 class="section-title">行程分站必買購物清單</h2>
+        <p class="section-subtitle">已匯入「沖繩買買」資料夾 24 張攻略實圖並對應 5 天行程站點。點擊圖片可放大出示給日本店員，並可勾選追蹤已買清單。</p>
+      </div>
+
+      <div class="shopping-toolbar">
+        <div class="shopping-progress-card">
+          <div class="shopping-progress-meta">
+            <span class="shopping-progress-title" id="shopping-progress-text">已採購 0 / 24 項</span>
+            <button type="button" class="btn-shopping-reset" id="btn-shopping-reset" title="清除已買勾選紀錄">↺ 重設清單</button>
+          </div>
+          <div class="shopping-progress-track" aria-hidden="true">
+            <div class="shopping-progress-fill" id="shopping-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="shopping-view-tabs" id="shopping-view-tabs" role="tablist" aria-label="購物清單瀏覽模式">
+          <button type="button" class="shopping-view-btn active" data-shop-view="by-stop" role="tab" aria-selected="true">🗺️ 按行程站點逛（推薦）</button>
+          <button type="button" class="shopping-view-btn" data-shop-view="all-items" role="tab" aria-selected="false">📸 全部 24 項圖鑑</button>
+        </div>
+      </div>
+
+      <div class="shopping-filter-bar" id="shopping-filter-bar">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div id="shopping-guide-content">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
 
   <!-- ==========================================================================
        Travel Toolkit & Companion Section
@@ -9894,6 +10502,32 @@ body {
     </div>
   </div>
 
+  <!-- Shopping Product Lightbox Modal -->
+  <div class="modal-overlay" id="shopping-lightbox-modal" style="display:none;" aria-hidden="true">
+    <div class="modal-dialog shopping-lightbox-dialog" role="dialog" aria-labelledby="shopping-lightbox-title">
+      <div class="modal-header">
+        <div>
+          <span class="shop-cat-badge" id="shopping-lightbox-cat">沖繩伴手禮</span>
+          <h3 id="shopping-lightbox-title" style="font-size:1.15rem; font-weight:800; margin:0.3rem 0 0.15rem;">商品名稱</h3>
+          <div id="shopping-lightbox-ja" style="font-size:0.8rem; color:var(--text-muted);">日文品名</div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-shopping-lightbox" aria-label="關閉商品大圖">✕</button>
+      </div>
+      <div class="modal-body shopping-lightbox-body">
+        <div class="shopping-lightbox-img-wrap">
+          <img id="shopping-lightbox-img" src="" alt="">
+        </div>
+        <div class="shopping-lightbox-meta">
+          <p id="shopping-lightbox-desc" class="shopping-lightbox-desc"></p>
+          <div class="shopping-lightbox-where" id="shopping-lightbox-where"></div>
+          <div class="shopping-lightbox-actions">
+            <button type="button" class="btn btn-primary" id="btn-lightbox-toggle-bought" style="min-height:44px; flex:1;">⬜ 標記為已購買</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toast-container"></div>
 
@@ -9962,6 +10596,7 @@ body {
       <div class="footer-links">
         <a href="#schedule-section">行程規劃</a>
         <a href="#map-section">互動地圖</a>
+        <a href="#shopping-guide-section">沖繩買買清單</a>
         <a href="#toolkit-section">行前錦囊</a>
         <a href="dist/okinawa-trip-2026-brochure.pdf" download="2026沖繩5天4夜自駕行程手冊.pdf">下載 PDF 手冊</a>
         <a href="#chictrip-section" data-sensitive-chictrip="link">去趣 ChicTrip</a>
@@ -13888,6 +14523,495 @@ const CROSS_GEN_GUIDELINES = {
   ]
 };
 
+// ============================================================================
+// OKINAWA SHOPPING WISHLIST & ITINERARY SPOT MAPPING (24 Curated Drive Photos)
+// ============================================================================
+const SHOPPING_SPOT_GUIDES = [
+  {
+    "spotId": "spot-kokusai-dori",
+    "day": 2,
+    "time": "11:30",
+    "title": "那霸國際通商店街（土產伴手禮 × 札幌藥妝一級戰區）",
+    "subStores": "塩屋 國際通店 · わしたショップ · 札幌藥妝 サツドラ 國際通店 · 松本清 / 大國藥妝 / 唐吉訶德",
+    "mapCode": "33 157 382*41",
+    "filterGroup": "d2",
+    "summary": "伴手禮與藥妝集中度最高的一站！建議一次買齊雪鹽系列、邊銀食堂辣油、南風堂蝦餅與札幌藥妝限定 8VC。",
+    "primaryItemIds": ["shop-01", "shop-02", "shop-03", "shop-04", "shop-05", "shop-06", "shop-07", "shop-21", "shop-22", "shop-23"],
+    "alsoAvailableIds": ["shop-08", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20"]
+  },
+  {
+    "spotId": "spot-sports-depo",
+    "day": 3,
+    "time": "15:03",
+    "title": "Sports Depo 天久店（天久樂市露營香料專區）",
+    "subStores": "Sports Depo 露營戶外區 · 同商場 UNIQLO 天久樂市店",
+    "mapCode": "33 218 074*74",
+    "filterGroup": "d3",
+    "summary": "大型戶外用品賣場的露營香料貨架極齊全！除了堀西經典款，也很容易挖到頂級白松露金瓶與沖繩限定香檬版；同商場順逛 UNIQLO。",
+    "primaryItemIds": ["shop-08", "shop-09"],
+    "alsoAvailableIds": ["shop-24"]
+  },
+  {
+    "spotId": "spot-maxvalu",
+    "day": 3,
+    "time": "17:37",
+    "title": "MaxValu 豐見城店（24H 大型生活超市）",
+    "subStores": "永旺 MaxValu 生鮮／乾貨調味料／飲品貨架",
+    "mapCode": "33 034 656*33",
+    "filterGroup": "d3",
+    "summary": "離民宿車程僅十餘分鐘的超級補貨站！集中掃貨日本主婦神級調味料（Daisho、桃屋蒜片、塩部長、KEWPIE 煙燻美乃滋）與抹茶系列零食。",
+    "primaryItemIds": ["shop-10", "shop-11", "shop-12"],
+    "alsoAvailableIds": ["shop-07", "shop-23"]
+  },
+  {
+    "spotId": "spot-seven-eleven-shuri",
+    "day": 4,
+    "time": "10:36",
+    "title": "7-Eleven 首里城下町JA沖繩店（7-11 限定）",
+    "subStores": "7-ELEVEN 甜點零食架 & 現煮咖啡奶茶櫃台",
+    "mapCode": "33 161 685*00",
+    "filterGroup": "d4",
+    "summary": "必買行程筆記提到的鮮奶茶，並直接在 7-11 零食架掃貨限定款「砂糖樹夾心餅乾・楓糖布蕾口味（3入輕巧袋）」！",
+    "primaryItemIds": ["shop-13"],
+    "alsoAvailableIds": []
+  },
+  {
+    "spotId": "spot-parco-city",
+    "day": 4,
+    "time": "12:21",
+    "title": "SAN-A 浦添西海岸 PARCO CITY（5小時旗艦血拼）",
+    "subStores": "2F Fruit GATHERING · Loft · UNIQLO 旗艦店 · 藥妝專櫃 · 1F 食品館",
+    "mapCode": "33 339 024*42",
+    "filterGroup": "d4",
+    "summary": "美妝控與服飾控主戰場！SNIDEL BEAUTY 請直接衝 2F「Fruit GATHERING」選品店；Biodance 眼膜與各款開架彩妝在 Loft / 藥妝區一次試色購足。",
+    "primaryItemIds": ["shop-15", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-24"],
+    "alsoAvailableIds": ["shop-08", "shop-10", "shop-11", "shop-12"]
+  },
+  {
+    "spotId": "spot-katsunoya",
+    "day": 4,
+    "time": "18:52",
+    "title": "SAN-A 那霸 Main Place（晚餐前後美妝與超市備援）",
+    "subStores": "1F Cosme Kitchen（全沖繩唯一有機美妝店） · SAN-A 超市 · 藥妝區",
+    "mapCode": "33 188 560*22",
+    "filterGroup": "d4",
+    "summary": "吃かつ乃屋豬排時順道逛！全沖繩唯一的「Cosme Kitchen」就在 Main Place 1F，若 PARCO CITY 缺貨可於此補貨 SNIDEL BEAUTY 與超市零食。",
+    "primaryItemIds": [],
+    "alsoAvailableIds": ["shop-15", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-10", "shop-11", "shop-12"]
+  },
+  {
+    "spotId": "spot-toyosaki-roadside",
+    "day": 5,
+    "time": "10:08",
+    "title": "道之驛 豐崎（小農名產 × 旁 iias 豐崎札幌藥妝備援）",
+    "subStores": "菜々色畑特產區 · 旁 3 分鐘可達 iias 豐崎（內有札幌藥妝）",
+    "mapCode": "232 544 195*55",
+    "filterGroup": "d5",
+    "summary": "退房後最後採買沖繩限定香檬調味料、辣油與伴手禮的好地方；若 8VC 維他命 C 想加碼補貨，緊鄰的 iias 豐崎內也設有札幌藥妝。",
+    "primaryItemIds": [],
+    "alsoAvailableIds": ["shop-04", "shop-05", "shop-06", "shop-08", "shop-21"]
+  },
+  {
+    "spotId": "spot-aeon-naha",
+    "day": 5,
+    "time": "11:20",
+    "title": "永旺 那霸店 AEON（免稅一站最終補齊）",
+    "subStores": "B1 大型超市 · 1F 沖繩名產伴手禮街 · 藥妝區 · UNIQLO",
+    "mapCode": "33 095 154*14",
+    "filterGroup": "d5",
+    "summary": "還車前 3 小時黃金最後衝刺！B1 超市補買 6 款神級調味料、抹茶餅乾與明治黑糖豆，1F 伴手禮區與藥妝區集中湊滿 ¥5,000（未稅）一次辦退稅。",
+    "primaryItemIds": [],
+    "alsoAvailableIds": ["shop-01", "shop-02", "shop-03", "shop-06", "shop-07", "shop-10", "shop-11", "shop-12", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-22", "shop-23", "shop-24"]
+  },
+  {
+    "spotId": "spot-naha-airport",
+    "day": 5,
+    "time": "16:50",
+    "title": "那霸機場 國際線／國內線連通伴手禮店（登機前最後補貨）",
+    "subStores": "機場伴手禮專櫃（鹽屋、南風堂、土產店） · 管制區免稅店",
+    "mapCode": "33 123 279*00",
+    "filterGroup": "d5",
+    "summary": "入關前還可最後補買雪鹽夾心餅、雪鹽費南雪、南風堂蝦餅等常溫盒裝禮盒；提醒：瓶裝辣椒油／調味液務必於託運前放入大行李箱。",
+    "primaryItemIds": [],
+    "alsoAvailableIds": ["shop-01", "shop-02", "shop-03", "shop-04", "shop-05", "shop-06", "shop-07"]
+  },
+  {
+    "spotId": "spot-familymart-any",
+    "day": 0,
+    "time": "沿途",
+    "title": "日本全家便利商店 FamilyMart（自駕沿途隨時進店）",
+    "subStores": "沖縄各地 FamilyMart 門市（Famimaru 紫標零食區）",
+    "mapCode": "沿途 Google 搜尋",
+    "filterGroup": "anytime",
+    "summary": "沖繩全家密度極高，自駕途中看到綠色招牌即可進去買這款大推的 7 種綜合海鮮仙貝當車上零嘴或晚間下酒菜！",
+    "primaryItemIds": ["shop-14"],
+    "alsoAvailableIds": []
+  }
+];
+
+const SHOPPING_WISHLIST_DATA = [
+  {
+    "id": "shop-01",
+    "name": "宮古島雪鹽系列必買 TOP 4",
+    "nameJa": "宮古島の雪塩菓子（ふぃなん・さんど・たると・バナナケーキ）",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-01-yukishio-top4.jpg",
+    "priceHint": "伴手禮人氣榜",
+    "highlight": "雪鹽費南雪（熱銷第1）、雪鹽夾心餅（第2）、雪鹽奶香塔、古宇利島香蕉黑糖蛋糕；藍色包裝極具辨識度，送禮自用首選。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通「塩屋／雪鹽菓房」貨量最齊",
+    "backupStops": ["Day 5 AEON 那霸店", "Day 5 那霸機場"],
+    "luggageNote": "盒裝餅乾可手提登機或託運"
+  },
+  {
+    "id": "shop-02",
+    "name": "塩屋 雪鹽白巧克力夾心餅乾",
+    "nameJa": "雪塩さんど（塩ホワイトチョコレート味）",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-02-yukishio-sando.jpg",
+    "priceHint": "熱銷 TOP 2",
+    "highlight": "玉米脆片混入微鹹雪鹽與白巧克力內餡，酥脆鬆餅餅乾外層包裹鹹甜層次感，冰過更好吃！",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通「塩屋」或伴手禮店（獨立小包裝）",
+    "backupStops": ["Day 5 AEON 那霸店", "Day 5 那霸機場"],
+    "luggageNote": "獨立包裝適合分送辦公室親友"
+  },
+  {
+    "id": "shop-03",
+    "name": "宮古島雪鹽 濃黑巧克力酥",
+    "nameJa": "雪塩クランチ 濃黑巧克力酥",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-03-yukishio-crunch.jpg",
+    "priceHint": "微苦不膩大人味",
+    "highlight": "濃郁微苦黑巧克力米果拌入宮古島淡雪鹽粒，脆口涮嘴又不死甜，長輩也很買單。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通「塩屋／雪鹽專賣店」",
+    "backupStops": ["Day 5 AEON 那霸店", "Day 5 那霸機場"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-04",
+    "name": "宮古島雪鹽 × 沖繩香檬調味鹽",
+    "nameJa": "シークワーサー塩（Citrus Depressa Salt）",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-04-yukishio-shikuwasa-salt.jpg",
+    "priceHint": "玻璃小罐裝",
+    "highlight": "使用宮古島雪鹽搭配沖繩縣產扁實檸檬（香檬）果汁粉，烤雞腿、煎魚或炸雞撒上一點瞬間充滿沖繩果香！",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通「塩屋（還有超多口味試吃）」",
+    "backupStops": ["Day 5 道之驛 豐崎", "Day 5 那霸機場"],
+    "luggageNote": "玻璃瓶建議用衣物包裹放託運行李"
+  },
+  {
+    "id": "shop-05",
+    "name": "邊銀食堂 石垣島辣椒油／特辣／大蒜油",
+    "nameJa": "辺銀食堂 石垣島ラー油（通常・激辛・にんにく油）",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-05-pengin-rayu.jpg",
+    "priceHint": "傳奇必買辣油",
+    "highlight": "石垣島發跡的超人氣神級調味油！原味香麻、激辛過癮、大蒜油拌麵炒菜極香，看到原價架上有貨別猶豫直接帶。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通「わしたショップ 沖繩縣物產店 / 伴手禮店」",
+    "backupStops": ["Day 5 道之驛 豐崎", "Day 5 那霸機場"],
+    "luggageNote": "液體油脂類超過 100ml 務必託運，需防漏封袋"
+  },
+  {
+    "id": "shop-06",
+    "name": "南風堂 沖繩島辣椒蝦餅",
+    "nameJa": "南風堂 島とうがらしえびせんべい",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-06-nanpudo-shrimp.jpg",
+    "priceHint": "5星必買仙貝",
+    "highlight": "香濃蝦味結合沖繩島唐辛子的微辣後勁，酥脆到停不下來，是配啤酒和當辦公室伴手禮的不敗第一名。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通各伴手禮店（有大盒 30 片裝）",
+    "backupStops": ["Day 5 AEON 那霸店", "Day 5 那霸機場"],
+    "luggageNote": "袋裝/盒裝皆體積輕巧耐壓"
+  },
+  {
+    "id": "shop-07",
+    "name": "meiji 沖繩黑糖夏威夷豆巧克力",
+    "nameJa": "明治 マカダミア 沖縄黒糖（期間限定）",
+    "category": "souvenir",
+    "categoryLabel": "沖繩伴手禮",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-07-meiji-kokutou-macadamia.jpg",
+    "priceHint": "沖繩期間限定",
+    "highlight": "23% 沖繩黑糖焦香融入手炒夏威夷果仁，外層絲滑濃醇、尾韻帶迷人黑糖香，比經典原味更有地區限定特色。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通唐吉訶德 / 伴手禮店",
+    "backupStops": ["Day 3 MaxValu 超市", "Day 5 AEON B1／那霸機場"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-08",
+    "name": "堀西 ほりにし 沖繩限定香檬香料",
+    "nameJa": "アウトドアスパイス ほりにし（沖縄限定 シークワーサー）",
+    "category": "seasoning",
+    "categoryLabel": "調味料香料",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-08-horinishi-shikuwasa.jpg",
+    "priceHint": "沖繩限定紅標",
+    "highlight": "日本人露營料理界王者「堀西」推出的沖繩地區限定風味！融合香檬清爽酸香與 20 多種辛香料，煎雞肉牛排超神。",
+    "primarySpotId": "spot-sports-depo",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3「Sports Depo 天久店」露營香料區最易尋獲",
+    "backupStops": ["Day 2 國際通土產店", "Day 4 PARCO CITY", "Day 5 道之驛 豐崎"],
+    "luggageNote": "玻璃瓶注意防撞包裹後託運"
+  },
+  {
+    "id": "shop-09",
+    "name": "堀西 ほりにし 頂級白松露萬用鹽（金瓶）",
+    "nameJa": "アウトドアスパイス ほりにし プレミアム（白トリュフ）",
+    "category": "seasoning",
+    "categoryLabel": "調味料香料",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-09-horinishi-truffle.jpg",
+    "priceHint": "奢華白松露金瓶",
+    "highlight": "網友大推炒麵、炒飯、炸薯條或沙拉撒一點就升天！白松露香氣濃厚迷人，配溫熱煎蛋或牛排簡直餐廳級美味。",
+    "primarySpotId": "spot-sports-depo",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3「Sports Depo 天久店」露營區（金瓶比超市常見）",
+    "backupStops": ["Day 4 PARCO CITY", "大型超市進口調味料架"],
+    "luggageNote": "瓶裝香料建議放入託運"
+  },
+  {
+    "id": "shop-10",
+    "name": "日本主婦瘋傳 6 款神級調味料",
+    "nameJa": "Daisho胡椒鹽 · 桃屋蒜醬/炸蒜片 · 茅乃舍青柚子胡椒 · 堀西 · 塩部長 · KEWPIE煙燻美乃滋",
+    "category": "seasoning",
+    "categoryLabel": "調味料香料",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-10-jp-seasonings-6.jpg",
+    "priceHint": "超市必搬廚神組",
+    "highlight": "包含：1. Daisho 胡椒鹽、2. 桃屋碎蒜與奶油炸蒜片、3. 茅乃舍青柚子胡椒醬、4. 堀西萬用料、5. 塩部長塩昆布、6. KEWPIE 煙燻/辣味美乃滋。",
+    "primarySpotId": "spot-maxvalu",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3「MaxValu 豐見城店」一次搜括（註：茅乃舍若超市無售可另留意百貨專櫃）",
+    "backupStops": ["Day 4 PARCO CITY 1F／Main Place 超市", "Day 5 AEON B1 超市"],
+    "luggageNote": "美乃滋、玻璃罐桃屋蒜醬與柚子胡椒超過 100ml 需託運"
+  },
+  {
+    "id": "shop-11",
+    "name": "AGF Blendy Café Latory 濃厚抹茶拿鐵",
+    "nameJa": "ブレンディ カフェラトリー 濃厚抹茶ラテ（6+1本入）",
+    "category": "snack",
+    "categoryLabel": "超市超商零食",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-11-agf-matcha-latte.jpg",
+    "priceHint": "獨立包裝好攜帶",
+    "highlight": "10 週年增量包（6+1入），單支獨立包裝！熱水一沖就有綿密奶泡與濃醇宇治抹茶香，放飯店或帶回辦公室泡最療癒。",
+    "primarySpotId": "spot-maxvalu",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3「MaxValu 豐見城店」咖啡茶飲貨架",
+    "backupStops": ["Day 4 PARCO CITY / Main Place 超市", "Day 5 AEON B1"],
+    "luggageNote": "盒裝輕巧不占重"
+  },
+  {
+    "id": "shop-12",
+    "name": "meiji 濃厚抹茶巧克力夾心餅乾",
+    "nameJa": "明治 濃いちょこれえと 濃厚抹茶チョコサンド",
+    "category": "snack",
+    "categoryLabel": "超市超商零食",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-12-meiji-rich-matcha.jpg",
+    "priceHint": "苦味抹茶天花板",
+    "highlight": "外層黑巧克力餅乾酥脆，中間夾入超厚一層 51% 濃抹茶夾心，茶苦甘韻濃到不死甜！看到貨架上有請多拿幾盒。",
+    "primarySpotId": "spot-maxvalu",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3「MaxValu 豐見城店」巧克力零食架",
+    "backupStops": ["Day 4 Main Place 超市", "Day 5 AEON B1 超市"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-13",
+    "name": "砂糖樹夾心餅乾 7-11 限定楓糖布蕾",
+    "nameJa": "シュガーバターの木 メープルブリュレ（3個入）",
+    "category": "snack",
+    "categoryLabel": "超市超商零食",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-13-sugar-butter-tree-711.jpg",
+    "priceHint": "7-Eleven 通路限定",
+    "highlight": "焦糖脆穀麥餅乾夾入濃郁楓糖白巧克力，甜香酥脆！3 片輕巧隨手包為日本 7-Eleven 限定販售，適合多買幾包分吃。",
+    "primarySpotId": "spot-seven-eleven-shuri",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4「7-Eleven 首里城下町JA沖繩店」（買鮮奶茶順手掃貨）",
+    "backupStops": ["全沖繩各地 7-Eleven 門市"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-14",
+    "name": "日本全家 FamilyMart 7種綜合海鮮仙貝",
+    "nameJa": "ファミマル 7種の海鮮ミックスせんべい（58g）",
+    "category": "snack",
+    "categoryLabel": "超市超商零食",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-14-famima-seafood-mix.jpg",
+    "priceHint": "Famimaru 三角包",
+    "highlight": "日本全家招牌零嘴！一包集結蝦餅、花枝脆片等多達 7 種海味仙貝，鹹香脆口越嚼越香，車上解饞或晚上配酒超對味。",
+    "primarySpotId": "spot-familymart-any",
+    "primaryDay": 0,
+    "primaryStoreHint": "自駕沿途任一間「日本全家 FamilyMart」（認明三角橘粉袋）",
+    "backupStops": ["每日回 Ocean Tree 路上經全家都可補貨"],
+    "luggageNote": "膨化袋裝體積稍大，建議先吃或注意防壓"
+  },
+  {
+    "id": "shop-15",
+    "name": "SNIDEL BEAUTY 眼頰盤 #04 & 六色眼影盤 #01",
+    "nameJa": "スナイデル ビューティ フェイススタイリスト #04 & アイデザイナー #01",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-15-snidel-palettes.jpg",
+    "priceHint": "日系高級微閃",
+    "highlight": "日系化妝師愛用品！右圖#04粉調眼頰盤一盤搞定修容腮紅眼影，#01六色眼影盤粉質顏色溫柔細膩、鐵片見底的真愛推薦。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY 2F「Fruit GATHERING」選品專櫃有售",
+    "backupStops": ["Day 4 那霸 Main Place 1F「Cosme Kitchen」備援"],
+    "luggageNote": "粉餅眼影盤建議隨身攜帶防摔"
+  },
+  {
+    "id": "shop-16",
+    "name": "Biodance 膠原蛋白眼膜（60枚入）",
+    "nameJa": "バイオダンス コラーゲンアイパッチ（60枚）",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-16-biodance-eyepatch.jpg",
+    "priceHint": "約 ¥2,400 (免稅價更優)",
+    "highlight": "台灣不易入手的超紅膠原蛋白凝膠眼膜！針對眼周乾燥集中修護，60 枚大容量折合台幣僅約四百多元，CP 值爆表。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY（Loft / 藥妝專區）集中選購並免稅",
+    "backupStops": ["Day 2 國際通藥妝/唐吉訶德", "Day 4 Main Place", "Day 5 AEON"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-17",
+    "name": "CEZANNE 持久潤澤唇膏（金管／水光）",
+    "nameJa": "セザンヌ 持久潤澤ティントリップ・ウォータリーティントリップ",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-17-cezanne-tint-lip.jpg",
+    "priceHint": "約 ¥693～¥748",
+    "highlight": "日本藥妝架上搶手開架唇釉＆唇膏！保濕不顯唇紋又平價包色無壓力，#101 / #201 / #01 無花果棕都是必試熱門色。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY 藥妝＆Loft 架位色彩最齊全",
+    "backupStops": ["Day 2 國際通松本清／札幌藥妝", "Day 5 AEON 藥妝區"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-18",
+    "name": "CEZANNE 持久護色潤唇膏（方管 #01 / #05）",
+    "nameJa": "セザンヌ リップカラーシールド（01 フィグブラウン・05 アンティークローズ）",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-18-cezanne-lip-shield.jpg",
+    "priceHint": "Threads 爆紅神唇膏",
+    "highlight": "網友大讚「比專櫃還好用」！兼顧護唇水潤膜感與高飽和顯白發色，必搶色號：#01 無花果棕、#05 復古玫瑰，經常缺貨遇到即拿！",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY 美妝區優先找 #01 與 #05",
+    "backupStops": ["Day 2 國際通大型藥妝（進店就可先巡架）", "Day 5 AEON"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-19",
+    "name": "CANMAKE 狙擊手極細捲翹睫毛膏",
+    "nameJa": "キャンメイク カールスナイパーマスカラ（01黑・02自然棕）",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-19-canmake-mascara.jpg",
+    "priceHint": "下睫毛神器",
+    "highlight": "極細弧形刷頭專攻下睫毛「無中生有」！抗暈染定型持久不塌，01 俐落黑、02 溫柔自然棕兩色都非常值得帶。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY 藥妝＆美妝專櫃",
+    "backupStops": ["Day 2 國際通藥妝店", "Day 5 AEON 那霸店"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-20",
+    "name": "Love Liner 極細防水眼線液筆",
+    "nameJa": "ラブ・ライナー リキッドアイライナー",
+    "category": "cosmetics",
+    "categoryLabel": "美妝保養",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-20-loveliner-eyeliner.jpg",
+    "priceHint": "低飽和溫柔色多",
+    "highlight": "金屬筆身配重超穩、新手也能一筆滑順不手抖！低飽和茶棕、摩卡與粉棕調顏色多樣，抗暈持久一整天。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY Loft / 美妝店色號最全",
+    "backupStops": ["Day 2 國際通藥妝店", "Day 5 AEON 那霸店"],
+    "luggageNote": ""
+  },
+  {
+    "id": "shop-21",
+    "name": "8VC 高濃度維他命 C（2200mg 金獎）",
+    "nameJa": "8VC プレミアムアワード受賞 ビタミンC 2200mg（サツドラ推薦）",
+    "category": "health",
+    "categoryLabel": "藥妝保健與服飾",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-21-8vc-vitaminc.jpg",
+    "priceHint": "札幌藥妝貨架重點",
+    "highlight": "醫師＆藥學博士監修的 2200mg 高濃度維他命 C！照片可見標價牌為「サツドラ（札幌藥妝）」，沖繩買這盒建議鎖定札幌藥妝門市。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通入口處「札幌藥妝 サツドラ 國際通店」（11:00-22:00）",
+    "backupStops": ["Day 5 道之驛豐崎旁 3 分鐘「iias 豐崎店 / Ashibinaa 札幌藥妝」"],
+    "luggageNote": "註：北谷美國村分店已結束營業，請改至國際通或豐崎店購買"
+  },
+  {
+    "id": "shop-22",
+    "name": "小林製藥 扁桃腺消腫止痛顆粒 ハレナース",
+    "nameJa": "小林製薬 ハレナース（第3類医薬品・9包）",
+    "category": "health",
+    "categoryLabel": "藥妝保健與服飾",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-22-harenasu-throat.jpg",
+    "priceHint": "免配水冷感直攻患部",
+    "highlight": "喉嚨發炎腫痛救急常備藥！冷感細粉顆粒免配開水即可溶化直達患部舒緩疼痛，第 3 類醫藥品各大藥妝都能免稅湊單。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通（札幌藥妝／松本清／大國藥妝）",
+    "backupStops": ["Day 4 PARCO / Main Place 藥妝", "Day 5 AEON 藥妝區"],
+    "luggageNote": "日本藥品依台灣海關規範每種至多 12 盒、總數限額內"
+  },
+  {
+    "id": "shop-23",
+    "name": "津村藥湯 100% 天然生藥入浴液",
+    "nameJa": "ツムラのくすり湯 バスハーブ（約65回分）",
+    "category": "health",
+    "categoryLabel": "藥妝保健與服飾",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-23-tsumura-bathherb.jpg",
+    "priceHint": "冬日暖身泡湯神物",
+    "highlight": "漢方藥廠津村出品！100% 天然生藥萃取，針對冬日手腳冰冷（冷え症）、肩頸僵硬與肌膚乾燥效果超有感，長輩也會大愛。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通藥妝店／唐吉訶德（65回分大瓶或補充包）",
+    "backupStops": ["Day 3 MaxValu 生活區", "Day 5 AEON 那霸店"],
+    "luggageNote": "液體大瓶重約 650ml，務必放入託運行李並袋裝防漏"
+  },
+  {
+    "id": "shop-24",
+    "name": "UNIQLO 磨毛針織寬褲（486984）",
+    "nameJa": "ブラッシュドジャージーワイドパンツ（商品番号：486984 · 31 BEIGE · ¥4,990）",
+    "category": "health",
+    "categoryLabel": "藥妝保健與服飾",
+    "image": "https://xuanlii.github.io/okinawa-2026/images/shopping/shop-24-uniqlo-wide-pants.jpg",
+    "priceHint": "¥4,990（滿額可退稅）",
+    "highlight": "超顯瘦垂墜感保暖磨毛寬褲！指定色號：31 BEIGE（奶茶米）與深灰；小個子友善、穿起來舒服到令人感動的 12 月冬季實穿款。",
+    "primarySpotId": "spot-parco-city",
+    "primaryDay": 4,
+    "primaryStoreHint": "Day 4 PARCO CITY「UNIQLO 旗艦店」款式最齊全（可免稅）",
+    "backupStops": ["Day 3 天久樂市 UNIQLO（Sports Depo 旁）", "Day 5 AEON 那霸店"],
+    "luggageNote": "提醒：XS (156cm) 日本門市多為網路限定尺碼，店內先試 S 確定長度與腰圍"
+  }
+];
+
 </script>
 <script>
 /* ================= APP.JS INLINED ================= */
@@ -14650,7 +15774,12 @@ document.addEventListener('DOMContentLoaded', () => {
     currentModalSpotId: null,
     mobileCompactCards: true,
     lazyCompactMode: safeStorageGet('okinawa_lazy_mode', '1') !== '0',
-    overviewBoardCollapsed: false
+    overviewBoardCollapsed: false,
+    boughtShoppingIds: JSON.parse(safeStorageGet('okinawa_bought_shopping_v1', '[]') || '[]'),
+    shoppingView: 'by-stop',
+    shoppingStopFilter: 'all',
+    shoppingCatFilter: 'all',
+    currentLightboxShopId: null
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -14873,6 +16002,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlannerStudio();
   initSpotPickerModal();
   initToolkitTabs();
+  initShoppingGuide();
   initChecklist();
   initBudgetTracker();
   initChicTripSharing();
@@ -16213,6 +17343,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<button type="button" class="card-address-locked-btn" data-action="unlock-privacy" title="點擊輸入密碼解鎖民宿詳細地址"><span>🔒 ${escapeHtml(item.address)}</span></button>`
         : `<div class="card-address"><span>📍 ${escapeHtml(item.address)}</span>${isSensitiveUnlocked ? `<button type="button" class="btn-inline-copy-addr" data-action="copy-address" data-address="${escapeHtml(item.address)}" title="複製民宿詳細地址">📋 複製</button>` : ''}</div>`;
 
+      const shopHub = (typeof SHOPPING_SPOT_GUIDES !== 'undefined' && Array.isArray(SHOPPING_SPOT_GUIDES))
+        ? SHOPPING_SPOT_GUIDES.find(g => g.spotId === item.spotId && g.primaryItemIds && g.primaryItemIds.length > 0)
+        : null;
+      const shopPillHtml = shopHub
+        ? `<button type="button" class="btn-card-action btn-spot-shop-pill" data-shop-spot="${escapeHtml(item.spotId)}" title="查看此站必買清單">🛍️ 必買 ${shopHub.primaryItemIds.length} 項</button>`
+        : '';
+
       const gmapBarHtml = isSensitiveLocked
         ? `<button type="button" class="btn-gmap-action btn-gmap-locked" data-action="unlock-privacy" title="輸入 4 位數密碼以解鎖精準 Google Maps 導航與民宿地址">
              <span>🔒 ${isLazy ? '解鎖' : '解鎖民宿導航與地址'}</span>
@@ -16232,6 +17369,7 @@ document.addEventListener('DOMContentLoaded', () => {
            <a href="${itemGmapLinks.infoUrl}" target="_blank" rel="noopener" class="btn-gmap-action btn-gmap-info" title="查看 Google Maps 地點詳細資訊與老饕評價">
              <span>🔍 評價</span>
            </a>
+           ${shopPillHtml}
            <button type="button" class="btn-card-action locate" data-action="locate" data-id="${escapeHtml(item.id)}" title="在地圖標記定位">
              <span>🗺️ 定位</span>
            </button>
@@ -16381,6 +17519,15 @@ document.addEventListener('DOMContentLoaded', () => {
     listContainer.querySelectorAll('[data-action="add-to-custom"]').forEach(btn => {
       btn.addEventListener('click', () => {
         addSpotToCurrentPlannerDay(btn.dataset.id);
+      });
+    });
+
+    listContainer.querySelectorAll('.btn-spot-shop-pill').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (btn.dataset.shopSpot) {
+          jumpToShoppingForSpot(btn.dataset.shopSpot);
+        }
       });
     });
 
@@ -18670,6 +19817,353 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
+     Okinawa Shopping Wishlist & Spot-Mapped Guide (24 Cloud Drive Photos)
+     ========================================================================== */
+  function saveBoughtShopping() {
+    safeStorageSet('okinawa_bought_shopping_v1', JSON.stringify(state.boughtShoppingIds || []));
+  }
+
+  function isShoppingItemBought(id) {
+    return Array.isArray(state.boughtShoppingIds) && state.boughtShoppingIds.includes(id);
+  }
+
+  function toggleShoppingItemBought(id) {
+    if (!Array.isArray(state.boughtShoppingIds)) state.boughtShoppingIds = [];
+    const idx = state.boughtShoppingIds.indexOf(id);
+    if (idx >= 0) {
+      state.boughtShoppingIds.splice(idx, 1);
+    } else {
+      state.boughtShoppingIds.push(id);
+    }
+    saveBoughtShopping();
+    renderShoppingGuide();
+    if (state.currentLightboxShopId === id) {
+      updateLightboxToggleButton(id);
+    }
+  }
+
+  function updateLightboxToggleButton(itemId) {
+    const btn = document.getElementById('btn-lightbox-toggle-bought');
+    if (!btn) return;
+    const bought = isShoppingItemBought(itemId);
+    btn.textContent = bought ? '✅ 已標記購買（點擊取消）' : '⬜ 標記為已購買';
+    if (btn.classList) {
+      if (bought) {
+        btn.classList.add('is-bought');
+      } else {
+        btn.classList.remove('is-bought');
+      }
+    }
+  }
+
+  function openShoppingLightbox(itemId) {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined') return;
+    const item = SHOPPING_WISHLIST_DATA.find(x => x.id === itemId);
+    if (!item) return;
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (!modal) return;
+    state.currentLightboxShopId = itemId;
+
+    const catEl = document.getElementById('shopping-lightbox-cat');
+    const titleEl = document.getElementById('shopping-lightbox-title');
+    const jaEl = document.getElementById('shopping-lightbox-ja');
+    const imgEl = document.getElementById('shopping-lightbox-img');
+    const descEl = document.getElementById('shopping-lightbox-desc');
+    const whereEl = document.getElementById('shopping-lightbox-where');
+
+    if (catEl) catEl.textContent = `${item.categoryLabel} · ${item.priceHint}`;
+    if (titleEl) titleEl.textContent = item.name;
+    if (jaEl) jaEl.textContent = item.nameJa;
+    if (imgEl) {
+      imgEl.src = item.image;
+      imgEl.alt = item.name;
+    }
+    if (descEl) descEl.textContent = item.highlight;
+    if (whereEl) {
+      const backups = (item.backupStops || []).length
+        ? `<div class="lightbox-where-row"><strong>備援站點：</strong>${escapeHtml(item.backupStops.join('、'))}</div>`
+        : '';
+      const luggage = item.luggageNote
+        ? `<div class="lightbox-where-row is-luggage"><strong>🧳 行李提醒：</strong>${escapeHtml(item.luggageNote)}</div>`
+        : '';
+      whereEl.innerHTML = `
+        <div class="lightbox-where-row"><strong>📍 最佳採買站：</strong>${escapeHtml(item.primaryStoreHint)}</div>
+        ${backups}
+        ${luggage}
+      `;
+    }
+    updateLightboxToggleButton(itemId);
+
+    modal.style.display = 'flex';
+    if (modal.setAttribute) modal.setAttribute('aria-hidden', 'false');
+    if (modal.classList) modal.classList.add('open');
+  }
+
+  function closeShoppingLightbox() {
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (!modal) return;
+    if (modal.classList) modal.classList.remove('open');
+    modal.style.display = 'none';
+    if (modal.setAttribute) modal.setAttribute('aria-hidden', 'true');
+    state.currentLightboxShopId = null;
+  }
+
+  function renderShoppingItemCardHtml(item, showPrimarySpotPill = true) {
+    const bought = isShoppingItemBought(item.id);
+    const dayTag = item.primaryDay === 0 ? '沿途' : `Day ${item.primaryDay}`;
+    const backupsText = (item.backupStops && item.backupStops.length)
+      ? `<div class="shop-item-backups">備援：${escapeHtml(item.backupStops.join(' · '))}</div>`
+      : '';
+    const luggageHtml = item.luggageNote
+      ? `<div class="shop-item-luggage">🧳 ${escapeHtml(item.luggageNote)}</div>`
+      : '';
+    const spotLineHtml = showPrimarySpotPill
+      ? `<div class="shop-item-spot-pill"><span class="shop-day-badge">${escapeHtml(dayTag)}</span><span>${escapeHtml(item.primaryStoreHint)}</span></div>`
+      : '';
+
+    return `
+      <article class="shopping-item-card${bought ? ' is-bought' : ''}" data-shop-id="${escapeHtml(item.id)}">
+        <button type="button" class="shopping-item-photo-btn" data-shop-zoom="${escapeHtml(item.id)}" title="點擊放大「${escapeHtml(item.name)}」方便給店員看">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
+          <span class="shop-photo-zoom-tag">🔍 看大圖</span>
+        </button>
+        <div class="shopping-item-body">
+          <div class="shop-item-top-row">
+            <span class="shop-cat-badge cat-${escapeHtml(item.category)}">${escapeHtml(item.categoryLabel)}</span>
+            <span class="shop-price-hint">${escapeHtml(item.priceHint)}</span>
+          </div>
+          <h4 class="shop-item-title">${escapeHtml(item.name)}</h4>
+          <div class="shop-item-ja">${escapeHtml(item.nameJa)}</div>
+          <p class="shop-item-desc">${escapeHtml(item.highlight)}</p>
+          ${spotLineHtml}
+          ${backupsText}
+          ${luggageHtml}
+          <div class="shop-item-actions">
+            <button type="button" class="btn-shop-check${bought ? ' is-bought' : ''}" data-shop-toggle="${escapeHtml(item.id)}" aria-pressed="${bought}">
+              ${bought ? '✅ 已購得' : '⬜ 加入已買'}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderShoppingFilterBar() {
+    const bar = document.getElementById('shopping-filter-bar');
+    if (!bar) return;
+
+    if (state.shoppingView === 'by-stop') {
+      const stopFilters = [
+        { key: 'all', label: '✨ 全部站點 (10)' },
+        { key: 'd2', label: 'Day 2 國際通' },
+        { key: 'd3', label: 'Day 3 天久／MaxValu' },
+        { key: 'd4', label: 'Day 4 7-11／PARCO／MainPlace' },
+        { key: 'd5', label: 'Day 5 豐崎／AEON／機場' },
+        { key: 'anytime', label: '沿途全家超商' }
+      ];
+      bar.innerHTML = stopFilters.map(f => `
+        <button type="button" class="shopping-filter-pill${state.shoppingStopFilter === f.key ? ' active' : ''}" data-stop-filter="${f.key}">${f.label}</button>
+      `).join('');
+      bar.querySelectorAll('[data-stop-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingStopFilter = btn.dataset.stopFilter || 'all';
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    } else {
+      const catFilters = [
+        { key: 'all', label: '✨ 全部 24 項' },
+        { key: 'souvenir', label: '🎁 沖繩伴手禮 (7)' },
+        { key: 'seasoning', label: '🧂 調味料香料 (3)' },
+        { key: 'snack', label: '🍫 超市超商零食 (4)' },
+        { key: 'cosmetics', label: '💄 美妝保養 (6)' },
+        { key: 'health', label: '💊 藥妝＆服飾 (4)' },
+        { key: 'pending', label: '⬜ 只看未買' }
+      ];
+      bar.innerHTML = catFilters.map(f => `
+        <button type="button" class="shopping-filter-pill${state.shoppingCatFilter === f.key ? ' active' : ''}" data-cat-filter="${f.key}">${f.label}</button>
+      `).join('');
+      bar.querySelectorAll('[data-cat-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingCatFilter = btn.dataset.catFilter || 'all';
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    }
+  }
+
+  function renderShoppingGuide() {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined' || typeof SHOPPING_SPOT_GUIDES === 'undefined') return;
+    const container = document.getElementById('shopping-guide-content');
+    const progText = document.getElementById('shopping-progress-text');
+    const progFill = document.getElementById('shopping-progress-fill');
+
+    const total = SHOPPING_WISHLIST_DATA.length;
+    const boughtCount = SHOPPING_WISHLIST_DATA.filter(x => isShoppingItemBought(x.id)).length;
+    if (progText) progText.textContent = `已採購 ${boughtCount} / ${total} 項`;
+    if (progFill && progFill.style) {
+      progFill.style.width = `${total > 0 ? Math.round((boughtCount / total) * 100) : 0}%`;
+    }
+
+    if (!container) return;
+
+    const itemById = {};
+    SHOPPING_WISHLIST_DATA.forEach(x => { itemById[x.id] = x; });
+
+    if (state.shoppingView === 'by-stop') {
+      const hubs = SHOPPING_SPOT_GUIDES.filter(g => state.shoppingStopFilter === 'all' || g.filterGroup === state.shoppingStopFilter);
+      container.innerHTML = hubs.map(hub => {
+        const primaryItems = (hub.primaryItemIds || []).map(id => itemById[id]).filter(Boolean);
+        const backupItems = (hub.alsoAvailableIds || []).map(id => itemById[id]).filter(Boolean);
+        const dayBadge = hub.day === 0 ? '沿途補給' : `Day ${hub.day} · ${hub.time}`;
+        const mcBadge = hub.mapCode ? `<span class="shop-hub-mc">MC: ${escapeHtml(hub.mapCode)}</span>` : '';
+
+        const primaryGridHtml = primaryItems.length
+          ? `<div class="shopping-items-grid">${primaryItems.map(it => renderShoppingItemCardHtml(it, false)).join('')}</div>`
+          : `<div class="shopping-backup-only-note">此站以備援補貨／同商場順逛為主，可直接對照下方「同站可補貨項目」：</div>`;
+
+        const backupChipsHtml = backupItems.length
+          ? `<div class="shop-hub-backups">
+               <span class="shop-hub-backups-label">同站也可買到 (${backupItems.length})：</span>
+               <div class="shop-backup-chips">
+                 ${backupItems.map(b => `<button type="button" class="shop-backup-chip${isShoppingItemBought(b.id) ? ' is-bought' : ''}" data-shop-zoom="${escapeHtml(b.id)}">${isShoppingItemBought(b.id) ? '✅ ' : ''}${escapeHtml(b.name)}</button>`).join('')}
+               </div>
+             </div>`
+          : '';
+
+        return `
+          <section class="shopping-stop-block" id="shop-hub-${escapeHtml(hub.spotId)}">
+            <div class="shop-hub-header">
+              <div class="shop-hub-title-wrap">
+                <div class="shop-hub-badges">
+                  <span class="shop-hub-day">${escapeHtml(dayBadge)}</span>
+                  ${mcBadge}
+                  <span class="shop-hub-count">主打 ${primaryItems.length} 項${backupItems.length ? ` · 備援 ${backupItems.length} 項` : ''}</span>
+                </div>
+                <h3 class="shop-hub-title">${escapeHtml(hub.title)}</h3>
+                <div class="shop-hub-substores">🏬 對應店鋪：${escapeHtml(hub.subStores)}</div>
+                <p class="shop-hub-summary">${escapeHtml(hub.summary)}</p>
+              </div>
+            </div>
+            ${primaryGridHtml}
+            ${backupChipsHtml}
+          </section>
+        `;
+      }).join('');
+    } else {
+      let items = SHOPPING_WISHLIST_DATA.slice();
+      if (state.shoppingCatFilter === 'pending') {
+        items = items.filter(x => !isShoppingItemBought(x.id));
+      } else if (state.shoppingCatFilter !== 'all') {
+        items = items.filter(x => x.category === state.shoppingCatFilter);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="shopping-empty-box">🎉 這組篩選條件下已無待買項目！</div>`;
+      } else {
+        container.innerHTML = `<div class="shopping-items-grid is-flat">${items.map(it => renderShoppingItemCardHtml(it, true)).join('')}</div>`;
+      }
+    }
+
+    container.querySelectorAll('[data-shop-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        openShoppingLightbox(el.dataset.shopZoom);
+      });
+    });
+
+    container.querySelectorAll('[data-shop-toggle]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleShoppingItemBought(btn.dataset.shopToggle);
+      });
+    });
+  }
+
+  function jumpToShoppingForSpot(spotId) {
+    state.shoppingView = 'by-stop';
+    state.shoppingStopFilter = 'all';
+    const viewTabs = document.getElementById('shopping-view-tabs');
+    if (viewTabs) {
+      viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
+        const active = btn.dataset.shopView === 'by-stop';
+        if (btn.classList) {
+          if (active) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+        if (btn.setAttribute) btn.setAttribute('aria-selected', String(active));
+      });
+    }
+    renderShoppingFilterBar();
+    renderShoppingGuide();
+
+    const targetEl = document.getElementById(`shop-hub-${spotId}`) || document.getElementById('shopping-guide-section');
+    if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (targetEl && targetEl.classList) {
+      targetEl.classList.add('is-highlighted');
+      setTimeout(() => {
+        if (targetEl.classList) targetEl.classList.remove('is-highlighted');
+      }, 1800);
+    }
+  }
+
+  function initShoppingGuide() {
+    if (typeof SHOPPING_WISHLIST_DATA === 'undefined' || typeof SHOPPING_SPOT_GUIDES === 'undefined') return;
+
+    const viewTabs = document.getElementById('shopping-view-tabs');
+    if (viewTabs) {
+      viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shoppingView = btn.dataset.shopView || 'by-stop';
+          viewTabs.querySelectorAll('[data-shop-view]').forEach(b => {
+            const active = b === btn;
+            if (b.classList) {
+              if (active) b.classList.add('active');
+              else b.classList.remove('active');
+            }
+            if (b.setAttribute) b.setAttribute('aria-selected', String(active));
+          });
+          renderShoppingFilterBar();
+          renderShoppingGuide();
+        });
+      });
+    }
+
+    const resetBtn = document.getElementById('btn-shopping-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.boughtShoppingIds = [];
+        saveBoughtShopping();
+        renderShoppingGuide();
+        showToast('↺ 已清除沖繩買買清單勾選紀錄');
+      });
+    }
+
+    const closeBtn = document.getElementById('btn-close-shopping-lightbox');
+    if (closeBtn) closeBtn.addEventListener('click', closeShoppingLightbox);
+    const modal = document.getElementById('shopping-lightbox-modal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeShoppingLightbox();
+      });
+    }
+    const lbToggle = document.getElementById('btn-lightbox-toggle-bought');
+    if (lbToggle) {
+      lbToggle.addEventListener('click', () => {
+        if (state.currentLightboxShopId) {
+          toggleShoppingItemBought(state.currentLightboxShopId);
+        }
+      });
+    }
+
+    renderShoppingFilterBar();
+    renderShoppingGuide();
+  }
+
+  /* ==========================================================================
      Packing Checklist Logic (XSS Safe)
      ========================================================================== */
   function initChecklist() {
@@ -19882,6 +21376,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lockSensitiveVault,
     openPrivacyModal,
     isSensitiveSpot,
+    renderShoppingGuide,
+    jumpToShoppingForSpot,
     state
   };
   window.OKINAWA_GMAPS = window.__okinawaApp__;
