@@ -5043,13 +5043,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     } else {
+      const allShopItems = typeof SHOPPING_WISHLIST_DATA !== 'undefined' ? SHOPPING_WISHLIST_DATA : [];
+      const catCounts = {
+        all: allShopItems.length,
+        souvenir: allShopItems.filter(x => x.category === 'souvenir').length,
+        seasoning: allShopItems.filter(x => x.category === 'seasoning').length,
+        snack: allShopItems.filter(x => x.category === 'snack').length,
+        cosmetics: allShopItems.filter(x => x.category === 'cosmetics').length,
+        health: allShopItems.filter(x => x.category === 'health').length
+      };
       const catFilters = [
-        { key: 'all', label: '✨ 全部 24 項' },
-        { key: 'souvenir', label: '🎁 沖繩伴手禮 (7)' },
-        { key: 'seasoning', label: '🧂 調味料香料 (3)' },
-        { key: 'snack', label: '🍫 超市超商零食 (4)' },
-        { key: 'cosmetics', label: '💄 美妝保養 (6)' },
-        { key: 'health', label: '💊 藥妝＆服飾 (4)' },
+        { key: 'all', label: `✨ 全部 ${catCounts.all} 項` },
+        { key: 'souvenir', label: `🎁 沖繩伴手禮 (${catCounts.souvenir})` },
+        { key: 'seasoning', label: `🧂 調味料香料 (${catCounts.seasoning})` },
+        { key: 'snack', label: `🍫 超市超商零食 (${catCounts.snack})` },
+        { key: 'cosmetics', label: `💄 美妝保養 (${catCounts.cosmetics})` },
+        { key: 'health', label: `💊 藥妝＆服飾 (${catCounts.health})` },
         { key: 'pending', label: '⬜ 只看未買' }
       ];
       bar.innerHTML = catFilters.map(f => `

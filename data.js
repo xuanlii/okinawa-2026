@@ -3917,8 +3917,8 @@ const SHOPPING_SPOT_GUIDES = [
     "subStores": "塩屋 國際通店 · わしたショップ · 札幌藥妝 サツドラ 國際通店 · 松本清 / 大國藥妝 / 唐吉訶德",
     "mapCode": "33 157 382*41",
     "filterGroup": "d2",
-    "summary": "伴手禮與藥妝集中度最高的一站！建議一次買齊雪鹽系列、邊銀食堂辣油、南風堂蝦餅與札幌藥妝限定 8VC。",
-    "primaryItemIds": ["shop-01", "shop-02", "shop-03", "shop-04", "shop-05", "shop-06", "shop-07", "shop-21", "shop-22", "shop-23"],
+    "summary": "伴手禮與藥妝集中度最高的一站！建議一次買齊雪鹽系列、邊銀食堂辣油、南風堂蝦餅、札幌藥妝限定 8VC 與 Nature Conc 藥用足跟修護滾珠。",
+    "primaryItemIds": ["shop-01", "shop-02", "shop-03", "shop-04", "shop-05", "shop-06", "shop-07", "shop-21", "shop-22", "shop-23", "shop-25"],
     "alsoAvailableIds": ["shop-08", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20"]
   },
   {
@@ -3941,8 +3941,8 @@ const SHOPPING_SPOT_GUIDES = [
     "subStores": "永旺 MaxValu 生鮮／乾貨調味料／飲品貨架",
     "mapCode": "33 034 656*33",
     "filterGroup": "d3",
-    "summary": "離民宿車程僅十餘分鐘的超級補貨站！集中掃貨日本主婦神級調味料（Daisho、桃屋蒜片、塩部長、KEWPIE 煙燻美乃滋）與抹茶系列零食。",
-    "primaryItemIds": ["shop-10", "shop-11", "shop-12"],
+    "summary": "離民宿車程僅十餘分鐘的超級補貨站！集中掃貨日本主婦神級調味料（Daisho、桃屋蒜片、塩部長、KEWPIE 煙燻美乃滋）、抹茶系列零食與 Ginbis 雙重巧克力迷你蘆筍餅。",
+    "primaryItemIds": ["shop-10", "shop-11", "shop-12", "shop-26"],
     "alsoAvailableIds": ["shop-07", "shop-23"]
   },
   {
@@ -3955,7 +3955,7 @@ const SHOPPING_SPOT_GUIDES = [
     "filterGroup": "d4",
     "summary": "必買行程筆記提到的鮮奶茶，並直接在 7-11 零食架掃貨限定款「砂糖樹夾心餅乾・楓糖布蕾口味（3入輕巧袋）」！",
     "primaryItemIds": ["shop-13"],
-    "alsoAvailableIds": []
+    "alsoAvailableIds": ["shop-26"]
   },
   {
     "spotId": "spot-parco-city",
@@ -3967,7 +3967,7 @@ const SHOPPING_SPOT_GUIDES = [
     "filterGroup": "d4",
     "summary": "美妝控與服飾控主戰場！SNIDEL BEAUTY 請直接衝 2F「Fruit GATHERING」選品店；Biodance 眼膜與各款開架彩妝在 Loft / 藥妝區一次試色購足。",
     "primaryItemIds": ["shop-15", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-24"],
-    "alsoAvailableIds": ["shop-08", "shop-10", "shop-11", "shop-12"]
+    "alsoAvailableIds": ["shop-08", "shop-10", "shop-11", "shop-12", "shop-25", "shop-26"]
   },
   {
     "spotId": "spot-katsunoya",
@@ -3979,7 +3979,7 @@ const SHOPPING_SPOT_GUIDES = [
     "filterGroup": "d4",
     "summary": "吃かつ乃屋豬排時順道逛！全沖繩唯一的「Cosme Kitchen」就在 Main Place 1F，若 PARCO CITY 缺貨可於此補貨 SNIDEL BEAUTY 與超市零食。",
     "primaryItemIds": [],
-    "alsoAvailableIds": ["shop-15", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-10", "shop-11", "shop-12"]
+    "alsoAvailableIds": ["shop-15", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-10", "shop-11", "shop-12", "shop-25", "shop-26"]
   },
   {
     "spotId": "spot-toyosaki-roadside",
@@ -4003,7 +4003,7 @@ const SHOPPING_SPOT_GUIDES = [
     "filterGroup": "d5",
     "summary": "還車前 3 小時黃金最後衝刺！B1 超市補買 6 款神級調味料、抹茶餅乾與明治黑糖豆，1F 伴手禮區與藥妝區集中湊滿 ¥5,000（未稅）一次辦退稅。",
     "primaryItemIds": [],
-    "alsoAvailableIds": ["shop-01", "shop-02", "shop-03", "shop-06", "shop-07", "shop-10", "shop-11", "shop-12", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-22", "shop-23", "shop-24"]
+    "alsoAvailableIds": ["shop-01", "shop-02", "shop-03", "shop-06", "shop-07", "shop-10", "shop-11", "shop-12", "shop-16", "shop-17", "shop-18", "shop-19", "shop-20", "shop-22", "shop-23", "shop-24", "shop-25", "shop-26"]
   },
   {
     "spotId": "spot-naha-airport",
@@ -4027,7 +4027,7 @@ const SHOPPING_SPOT_GUIDES = [
     "filterGroup": "anytime",
     "summary": "沖繩全家密度極高，自駕途中看到綠色招牌即可進去買這款大推的 7 種綜合海鮮仙貝當車上零嘴或晚間下酒菜！",
     "primaryItemIds": ["shop-14"],
-    "alsoAvailableIds": []
+    "alsoAvailableIds": ["shop-26"]
   }
 ];
 
@@ -4391,5 +4391,35 @@ const SHOPPING_WISHLIST_DATA = [
     "primaryStoreHint": "Day 4 PARCO CITY「UNIQLO 旗艦店」款式最齊全（可免稅）",
     "backupStops": ["Day 3 天久樂市 UNIQLO（Sports Depo 旁）", "Day 5 AEON 那霸店"],
     "luggageNote": "提醒：XS (156cm) 日本門市多為網路限定尺碼，店內先試 S 確定長度與腰圍"
+  },
+  {
+    "id": "shop-25",
+    "name": "Nature Conc 藥用足跟修護滾珠精華（直塗式）",
+    "nameJa": "ネイチャーコンク 薬用フットケアローション 40mL（直塗りタイプ）",
+    "category": "health",
+    "categoryLabel": "藥妝＆服飾",
+    "image": "images/shopping/shop-25-nature-conc-footcare.jpg",
+    "priceHint": "約 ¥880–¥1,100（40mL／約3.5個月分）",
+    "highlight": "含尿素＋甘草酸二鉀＋薏仁萃取雙重保濕與角質護理（醫藥部外品）；不沾手直塗滾珠瓶設計，專攻足跟乾硬與龜裂。",
+    "primarySpotId": "spot-kokusai-dori",
+    "primaryDay": 2,
+    "primaryStoreHint": "Day 2 國際通藥妝店（松本清／大國藥妝／札幌藥妝／唐吉訶德）",
+    "backupStops": ["Day 4 PARCO CITY 藥妝 / Loft", "Day 4 那霸 Main Place 藥妝區", "Day 5 AEON 那霸店 藥妝區"],
+    "luggageNote": "40mL 滾珠瓶可隨身（放入 1L 透明夾鏈袋）或直接託運"
+  },
+  {
+    "id": "shop-26",
+    "name": "Ginbis 迷你蘆筍餅乾 雙重巧克力（夾鏈袋）",
+    "nameJa": "ギンビス ミニアスパラガス ビスケット ダブルショコラ",
+    "category": "snack",
+    "categoryLabel": "超市超商零食",
+    "image": "images/shopping/shop-26-ginbis-asparagus-choco.jpg",
+    "priceHint": "¥310（含稅 ¥334）",
+    "highlight": "超人氣酥脆迷你蘆筍餅乾升級「雙重濃厚巧克力」版（サクッ、チョコじゅわ〜），夾鏈袋設計方便自駕途中分食。",
+    "primarySpotId": "spot-maxvalu",
+    "primaryDay": 3,
+    "primaryStoreHint": "Day 3 MaxValu 豐見城店零食架（沿途 7-11／全家／Lawson 超商亦常見）",
+    "backupStops": ["沿途 7-11 / 全家 / Lawson 超商", "Day 4 那霸 Main Place 超市", "Day 5 AEON 那霸店 B1 超市"],
+    "luggageNote": "輕巧夾鏈袋裝，隨身登機或放行李箱上層防壓碎"
   }
 ];

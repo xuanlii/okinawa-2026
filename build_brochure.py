@@ -1929,40 +1929,54 @@ a {
   text-overflow: ellipsis;
 }
 
-/* Dense variant for Page 9 (7 rows = 14 items) */
+/* Dense variant for Page 9 (8 rows = 16 items) */
 .shop-cards-grid.is-p9 {
-  gap: 1.65mm 2mm;
+  gap: 1.25mm 2mm;
 }
 
 .shop-cards-grid.is-p9 .shop-card {
-  padding: 1.35mm 1.85mm;
-  gap: 1.9mm;
+  padding: 1.05mm 1.7mm;
+  gap: 1.65mm;
 }
 
 .shop-cards-grid.is-p9 .shop-card-thumb {
-  width: 16mm;
-  height: 22mm;
+  width: 14mm;
+  height: 18.6mm;
 }
 
 .shop-cards-grid.is-p9 .shop-card-head {
-  margin-bottom: 0.4mm;
+  margin-bottom: 0.3mm;
 }
 
 .shop-cards-grid.is-p9 .shop-card-title {
-  font-size: 7.45pt;
+  font-size: 7.2pt;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .shop-cards-grid.is-p9 .shop-card-meta {
-  margin-bottom: 0.45mm;
+  margin-bottom: 0.3mm;
 }
 
 .shop-cards-grid.is-p9 .shop-card-desc {
-  font-size: 6.35pt;
-  line-height: 1.24;
-  margin-bottom: 0.45mm;
+  font-size: 6.05pt;
+  line-height: 1.18;
+  margin-bottom: 0.3mm;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shop-cards-grid.is-p9 .shop-card-spot {
+  font-size: 6.1pt;
+  padding: 0.45mm 1.2mm;
+}
+
+.shop-cards-grid.is-p9 .shop-card-note {
+  font-size: 5.9pt;
+  margin-top: 0.3mm;
 }
 
 .shop-tax-callout {
@@ -1971,8 +1985,8 @@ a {
   border: 1px solid var(--hair);
   border-left: 3.5px solid var(--persimmon);
   border-radius: 8px;
-  padding: 1.8mm 2.8mm;
-  font-size: 6.95pt;
+  padding: 1.45mm 2.6mm;
+  font-size: 6.75pt;
   color: var(--ink2);
   line-height: 1.34;
 }
@@ -2078,7 +2092,7 @@ def build_cover_page(data):
     <div class="cover-cta-card">
       <div>
         <div class="cover-cta-top">{svg_icon('globe', 11)} 線上互動行程網站（手機即開即導航）</div>
-        <div class="cover-cta-sub">內建多航班時刻連動、SVG 路線圖、24 項沖繩買買圖鑑（P.08–09）、MapCode 複製與旅費換算。</div>
+        <div class="cover-cta-sub">內建多航班時刻連動、SVG 路線圖、26 項沖繩買買圖鑑（P.08–09）、MapCode 複製與旅費換算。</div>
       </div>
       <div>
         <a class="cover-cta-link" href="{SITE_URL}">xuanlii.github.io/okinawa-2026 ↗</a>
@@ -2483,9 +2497,9 @@ def render_shop_card_pdf(item, dense=False):
 def build_shopping_guide_page_1(data):
     items = data.get("SHOPPING_WISHLIST_DATA", [])[:10]
     matrix_rows_left = [
-        ("D2 11:30", "那霸國際通", "塩屋雪鹽、邊銀辣椒油、南風堂蝦餅、札幌藥妝 8VC／小林喉炎粉／津村藥湯"),
+        ("D2 11:30", "那霸國際通", "塩屋雪鹽、邊銀辣椒油、南風堂蝦餅、札幌藥妝 8VC／Nature Conc 足跟滾珠／津村藥湯"),
         ("D3 15:03", "Sports Depo 天久店", "露營區找「堀西白松露金瓶／沖繩香檬版」；同商場天久樂市有 UNIQLO"),
-        ("D3 17:37", "MaxValu 豐見城店", "24H 超市掃日本主婦 6 款神級調味料、AGF 抹茶拿鐵、明治濃抹茶餅乾"),
+        ("D3 17:37", "MaxValu 豐見城店", "24H 超市掃 6 款神級調味料、AGF 抹茶、明治濃抹茶、Ginbis 雙重巧克力蘆筍餅"),
         ("D4 10:36", "7-11 首里城下町店", "買鮮奶茶＋掃貨 7-11 限定「砂糖樹夾心餅乾・楓糖布蕾（3入）」"),
     ]
     matrix_rows_right = [
@@ -2533,7 +2547,7 @@ def build_shopping_guide_page_1(data):
   </div>
 
   <div class="sheet-foot">
-    <span>2026/12 沖繩買買購物攻略（上）· 共 24 項實圖對照</span>
+    <span>2026/12 沖繩買買購物攻略（上）· 共 26 項實圖對照</span>
     <a href="{SITE_URL}#shopping-guide-section">手機點大圖給店員看：{SITE_URL} ↗</a>
   </div>
 </section>
@@ -2548,14 +2562,14 @@ def build_shopping_guide_page_2(data):
 <section class="sheet">
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
-    <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 2 / SNACKS, BEAUTY &amp; DRUGSTORE (11–24)</span>
+    <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 2 / SNACKS, BEAUTY &amp; DRUGSTORE (11–26)</span>
     <span class="sheet-head-page">09 / 11</span>
   </div>
 
   <div class="sheet-body">
-    <div class="sec-title-row" style="margin-bottom:2mm;">
-      <h2 class="sec-title" style="font-size:12pt;">沖繩買買攻略（下）：零食、美妝與藥妝服飾（14項）</h2>
-      <span class="sec-title-sub">11–24 項實拍攻略，美妝與札幌藥妝限定櫃位已標示</span>
+    <div class="sec-title-row" style="margin-bottom:1.6mm;">
+      <h2 class="sec-title" style="font-size:12pt;">沖繩買買攻略（下）：零食、美妝與藥妝服飾（16項）</h2>
+      <span class="sec-title-sub">11–26 項實拍攻略，美妝與札幌藥妝限定櫃位已標示</span>
     </div>
 
     <div class="shop-cards-grid is-p9">
@@ -2571,7 +2585,7 @@ def build_shopping_guide_page_2(data):
   </div>
 
   <div class="sheet-foot">
-    <span>2026/12 沖繩買買購物攻略（下）· 共 24 項實圖對照</span>
+    <span>2026/12 沖繩買買購物攻略（下）· 共 26 項實圖對照</span>
     <a href="{SITE_URL}#shopping-guide-section">線上互動勾選紀錄：{SITE_URL} ↗</a>
   </div>
 </section>
