@@ -258,19 +258,19 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
      Universal Clipboard Copy with Automatic Textarea Fallback
      ========================================================================== */
-  function copyTextToClipboard(text, successMsg = '📋 已複製！') {
+  function copyTextToClipboard(text, successMsg = '📋 已複製！', fallbackHintMsg = '') {
     if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
         showToast(successMsg);
       }).catch(() => {
-        fallbackCopy(text, successMsg);
+        fallbackCopy(text, successMsg, fallbackHintMsg);
       });
     } else {
-      fallbackCopy(text, successMsg);
+      fallbackCopy(text, successMsg, fallbackHintMsg);
     }
   }
 
-  function fallbackCopy(text, successMsg) {
+  function fallbackCopy(text, successMsg, fallbackHintMsg = '') {
     try {
       const textArea = document.createElement('textarea');
       textArea.value = text;
@@ -284,11 +284,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.removeChild(textArea);
       if (successful) {
         showToast(successMsg);
+      } else if (fallbackHintMsg) {
+        showToast(fallbackHintMsg);
       } else {
         window.prompt('請手動複製以下內容：', text);
       }
     } catch (err) {
-      window.prompt('請手動複製以下內容：', text);
+      if (fallbackHintMsg) {
+        showToast(fallbackHintMsg);
+      } else {
+        window.prompt('請手動複製以下內容：', text);
+      }
     }
   }
 
@@ -762,7 +768,11 @@ document.addEventListener('DOMContentLoaded', () => {
     shoppingView: 'by-stop',
     shoppingStopFilter: 'all',
     shoppingCatFilter: 'all',
-    currentLightboxShopId: null
+    currentLightboxShopId: null,
+    activeToolkitTab: 'panel-crossgen',
+    activeSectionHash: '',
+    activeShopHubSpotId: '',
+    isRestoringFromUrl: false
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -1159,6 +1169,8 @@ document.addEventListener('DOMContentLoaded', () => {
         fitMapToCurrentMarkers();
       }, 150);
     }
+    state.activeSectionHash = '';
+    syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', hash: '' });
   }
 
   /* ==========================================================================
@@ -1192,6 +1204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (gen === 'young') {
           showToast('📸 年輕探索視角：聚焦IG美拍照、排隊話題美食、潮流服飾與夜生活');
         }
+        syncUrlToCurrentState();
       });
     });
   }
@@ -1342,6 +1355,10 @@ document.addEventListener('DOMContentLoaded', () => {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
+    if (!state.isRestoringFromUrl) {
+      state.activeSectionHash = '';
+      syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', hash: '' });
+    }
   }
 
   function resetAllOfficialFilters() {
@@ -1374,6 +1391,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTimeline();
     updateMapMarkers();
     syncFilterSummaryUI();
+    syncUrlToCurrentState({ spot: '', modal: false, hash: '' });
     showToast('↺ 已重設所有篩選條件');
   }
 
@@ -1635,6 +1653,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTimeline();
         updateMapMarkers();
         syncFilterSummaryUI();
+        syncUrlToCurrentState({ spot: '', modal: false });
       });
     });
     updateCategoryPillCounts();
@@ -2185,6 +2204,7 @@ document.addEventListener('DOMContentLoaded', () => {
           state.lazyCompactMode = !state.lazyCompactMode;
           safeStorageSet('okinawa_lazy_mode', state.lazyCompactMode ? '1' : '0');
           renderTimeline();
+          syncUrlToCurrentState();
           showToast(state.lazyCompactMode ? '⚡ 已切換為「懶人精簡清單」' : '📖 已切換為「完整圖文攻略」');
         });
       }
@@ -2345,6 +2365,9 @@ document.addEventListener('DOMContentLoaded', () => {
            </button>
            <button type="button" class="btn-card-action" data-action="add-to-custom" data-id="${escapeHtml(item.id)}" title="將此景點加入自訂行程">
              <span>＋ 規劃</span>
+           </button>
+           <button type="button" class="btn-card-action btn-card-share" data-action="share-spot" data-id="${escapeHtml(item.id)}" title="分享目前站點狀態網址">
+             <span>🔗 分享</span>
            </button>`
         : `<a href="${itemGmapLinks.navUrl}" target="_blank" rel="noopener" class="btn-gmap-action btn-gmap-nav" title="開啟 Google Maps 即時自駕導航">
              <span>📍 導航</span>
@@ -2361,6 +2384,9 @@ document.addEventListener('DOMContentLoaded', () => {
            </button>
            <button type="button" class="btn-card-action" data-action="add-to-custom" data-id="${escapeHtml(item.id)}" title="將此景點加入自訂行程">
              <span>＋ 規劃</span>
+           </button>
+           <button type="button" class="btn-card-action btn-card-share" data-action="share-spot" data-id="${escapeHtml(item.id)}" title="分享目前站點狀態網址">
+             <span>🔗 分享</span>
            </button>`;
 
       html += `
@@ -2510,6 +2536,28 @@ document.addEventListener('DOMContentLoaded', () => {
         e.stopPropagation();
         if (btn.dataset.shopSpot) {
           jumpToShoppingForSpot(btn.dataset.shopSpot);
+        }
+      });
+    });
+
+    listContainer.querySelectorAll('[data-action="share-spot"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const spotId = btn.dataset.id;
+        const spotItem = spotId ? findCatalogSpot(spotId) : null;
+        if (spotItem) {
+          shareCurrentState(
+            {
+              mode: 'official',
+              day: spotItem.day || state.activeDay,
+              spot: spotId,
+              modal: false,
+              shopItem: '',
+              hash: `#item-${spotId}`
+            },
+            btn,
+            `🔗 已複製「${spotItem.nameZh}」分享網址`
+          );
         }
       });
     });
@@ -4592,6 +4640,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.currentModalSpotId = null;
         modalOverlay.classList.remove('open');
         document.body.style.overflow = '';
+        syncUrlToCurrentState({ spot: '', modal: false });
       };
     }
 
@@ -4602,11 +4651,38 @@ document.addEventListener('DOMContentLoaded', () => {
         state.currentModalSpotId = null;
         modalOverlay.classList.remove('open');
         document.body.style.overflow = '';
+        syncUrlToCurrentState({ spot: '', modal: false });
+      };
+    }
+
+    const modalShareBtn = document.getElementById('modal-share-spot-btn');
+    if (modalShareBtn) {
+      modalShareBtn.onclick = () => {
+        shareCurrentState(
+          {
+            mode: 'official',
+            day: item.day || state.activeDay,
+            spot: id,
+            modal: true,
+            shopItem: '',
+            hash: ''
+          },
+          modalShareBtn,
+          `🔗 已複製「${item.nameZh}」攻略詳情頁分享網址`
+        );
       };
     }
 
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncUrlToCurrentState({
+      mode: 'official',
+      day: item.day || state.activeDay,
+      spot: id,
+      modal: true,
+      shopItem: '',
+      hash: ''
+    });
   };
 
   function initModal() {
@@ -4620,6 +4696,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (document.querySelectorAll('.modal-overlay.open').length === 0) {
         document.body.style.overflow = '';
       }
+      syncUrlToCurrentState({ spot: '', modal: false });
     }
 
     modalCloseBtn.addEventListener('click', closeSpotModal);
@@ -4795,6 +4872,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetId = btn.dataset.target;
         const panel = document.getElementById(targetId);
         if (panel) panel.classList.add('active');
+        state.activeToolkitTab = targetId || 'panel-crossgen';
+        state.activeSectionHash = '#toolkit-section';
+        syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', tab: state.activeToolkitTab, hash: '#toolkit-section' });
       });
     });
   }
@@ -4880,6 +4960,8 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'flex';
     if (modal.setAttribute) modal.setAttribute('aria-hidden', 'false');
     if (modal.classList) modal.classList.add('open');
+    state.activeSectionHash = '#shopping-guide-section';
+    syncUrlToCurrentState({ spot: '', modal: false, shopItem: itemId, hash: '#shopping-guide-section' });
   }
 
   function closeShoppingLightbox() {
@@ -4889,6 +4971,9 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.style.display = 'none';
     if (modal.setAttribute) modal.setAttribute('aria-hidden', 'true');
     state.currentLightboxShopId = null;
+    const nextHash = state.activeShopHubSpotId ? `#shop-hub-${state.activeShopHubSpotId}` : '#shopping-guide-section';
+    state.activeSectionHash = nextHash;
+    syncUrlToCurrentState({ shopItem: '', hash: nextHash });
   }
 
   function renderShoppingItemCardHtml(item, showPrimarySpotPill = true) {
@@ -4950,8 +5035,11 @@ document.addEventListener('DOMContentLoaded', () => {
       bar.querySelectorAll('[data-stop-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.shoppingStopFilter = btn.dataset.stopFilter || 'all';
+          state.activeShopHubSpotId = '';
+          state.activeSectionHash = '#shopping-guide-section';
           renderShoppingFilterBar();
           renderShoppingGuide();
+          syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', hash: '#shopping-guide-section' });
         });
       });
     } else {
@@ -4970,8 +5058,11 @@ document.addEventListener('DOMContentLoaded', () => {
       bar.querySelectorAll('[data-cat-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.shoppingCatFilter = btn.dataset.catFilter || 'all';
+          state.activeShopHubSpotId = '';
+          state.activeSectionHash = '#shopping-guide-section';
           renderShoppingFilterBar();
           renderShoppingGuide();
+          syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', hash: '#shopping-guide-section' });
         });
       });
     }
@@ -5029,6 +5120,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="shop-hub-substores">🏬 對應店鋪：${escapeHtml(hub.subStores)}</div>
                 <p class="shop-hub-summary">${escapeHtml(hub.summary)}</p>
               </div>
+              <button type="button" class="btn-shop-hub-share" data-shop-hub-share="${escapeHtml(hub.spotId)}" data-shop-hub-title="${escapeHtml(hub.title)}" title="分享此購物站點指南網址">
+                🔗 分享此站
+              </button>
             </div>
             ${primaryGridHtml}
             ${backupChipsHtml}
@@ -5062,11 +5156,37 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleShoppingItemBought(btn.dataset.shopToggle);
       });
     });
+
+    container.querySelectorAll('[data-shop-hub-share]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const hubSpotId = btn.dataset.shopHubShare;
+        const hubTitle = btn.dataset.shopHubTitle || '購物清單站點';
+        if (hubSpotId) {
+          state.activeShopHubSpotId = hubSpotId;
+          state.activeSectionHash = `#shop-hub-${hubSpotId}`;
+          shareCurrentState(
+            {
+              spot: '',
+              modal: false,
+              shopItem: '',
+              shopView: 'by-stop',
+              shopStop: hubSpotId,
+              hash: `#shop-hub-${hubSpotId}`
+            },
+            btn,
+            `🔗 已複製「${hubTitle}」購物清單分享網址`
+          );
+        }
+      });
+    });
   }
 
   function jumpToShoppingForSpot(spotId) {
     state.shoppingView = 'by-stop';
     state.shoppingStopFilter = 'all';
+    state.activeShopHubSpotId = spotId || '';
+    state.activeSectionHash = spotId ? `#shop-hub-${spotId}` : '#shopping-guide-section';
     const viewTabs = document.getElementById('shopping-view-tabs');
     if (viewTabs) {
       viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
@@ -5080,6 +5200,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderShoppingFilterBar();
     renderShoppingGuide();
+    syncUrlToCurrentState({
+      spot: '',
+      modal: false,
+      shopItem: '',
+      shopView: 'by-stop',
+      shopStop: spotId || 'all',
+      hash: state.activeSectionHash
+    });
 
     const targetEl = document.getElementById(`shop-hub-${spotId}`) || document.getElementById('shopping-guide-section');
     if (targetEl && typeof targetEl.scrollIntoView === 'function') {
@@ -5101,6 +5229,8 @@ document.addEventListener('DOMContentLoaded', () => {
       viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.shoppingView = btn.dataset.shopView || 'by-stop';
+          state.activeShopHubSpotId = '';
+          state.activeSectionHash = '#shopping-guide-section';
           viewTabs.querySelectorAll('[data-shop-view]').forEach(b => {
             const active = b === btn;
             if (b.classList) {
@@ -5111,6 +5241,7 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           renderShoppingFilterBar();
           renderShoppingGuide();
+          syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', hash: '#shopping-guide-section' });
         });
       });
     }
@@ -5138,6 +5269,23 @@ document.addEventListener('DOMContentLoaded', () => {
       lbToggle.addEventListener('click', () => {
         if (state.currentLightboxShopId) {
           toggleShoppingItemBought(state.currentLightboxShopId);
+        }
+      });
+    }
+    const lbShareBtn = document.getElementById('btn-lightbox-share-item');
+    if (lbShareBtn) {
+      lbShareBtn.addEventListener('click', () => {
+        if (state.currentLightboxShopId) {
+          shareCurrentState(
+            {
+              spot: '',
+              modal: false,
+              shopItem: state.currentLightboxShopId,
+              hash: '#shopping-guide-section'
+            },
+            lbShareBtn,
+            '🔗 已複製此必買商品的專屬分享網址'
+          );
         }
       });
     }
@@ -6049,6 +6197,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof renderTripOverviewBoard === 'function') renderTripOverviewBoard();
     if (typeof renderTimeline === 'function') renderTimeline();
     if (typeof renderPlannerStudio === 'function') renderPlannerStudio();
+    if (!state.isRestoringFromUrl) {
+      syncUrlToCurrentState();
+    }
 
     if (showToastMsg) {
       if (isEarlyDay5Departure) {
@@ -6332,6 +6483,341 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3200);
   }
 
+  /* ==========================================================================
+     URL State Sync & Deep-Link Share Engine (Privacy-Safe, JSC-Safe)
+     ========================================================================== */
+  function parseQueryParamsSafe(searchStr) {
+    const out = {};
+    if (!searchStr || typeof searchStr !== 'string') return out;
+    const trimmed = searchStr.charAt(0) === '?' ? searchStr.slice(1) : searchStr;
+    if (!trimmed) return out;
+    trimmed.split('&').forEach(part => {
+      if (!part) return;
+      const eqIdx = part.indexOf('=');
+      const rawKey = eqIdx >= 0 ? part.slice(0, eqIdx) : part;
+      const rawVal = eqIdx >= 0 ? part.slice(eqIdx + 1) : '';
+      try {
+        const key = decodeURIComponent(rawKey.replace(/\+/g, ' '));
+        const val = decodeURIComponent(rawVal.replace(/\+/g, ' '));
+        if (key) out[key] = val;
+      } catch (_) {
+        if (rawKey) out[rawKey] = rawVal;
+      }
+    });
+    return out;
+  }
+
+  function serializeQueryParamsSafe(pairs) {
+    if (!Array.isArray(pairs) || pairs.length === 0) return '';
+    return '?' + pairs.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join('&');
+  }
+
+  function getBaseShareUrlParts() {
+    if (typeof window === 'undefined' || !window.location) {
+      return {
+        fullBase: 'https://xuanlii.github.io/okinawa-2026/',
+        relBase: '/'
+      };
+    }
+    const loc = window.location;
+    const protocol = loc.protocol || '';
+    const origin = (loc.origin && loc.origin !== 'null') ? loc.origin : '';
+    const pathname = loc.pathname || '';
+    const fullBase = protocol === 'file:'
+      ? `${protocol}//${pathname}`
+      : (origin ? `${origin}${pathname || '/'}` : (pathname || 'https://xuanlii.github.io/okinawa-2026/'));
+    const relBase = pathname || '';
+    return { fullBase, relBase };
+  }
+
+  function buildShareableUrl(overrides = {}) {
+    const mode = overrides.mode !== undefined ? overrides.mode : (state.itineraryMode || 'official');
+    const spot = overrides.spot !== undefined ? overrides.spot : (state.currentModalSpotId || '');
+    const modal = overrides.modal !== undefined ? Boolean(overrides.modal) : Boolean(state.currentModalSpotId);
+    const dayVal = overrides.day !== undefined ? overrides.day : state.activeDay;
+    const cat = overrides.cat !== undefined ? overrides.cat : (state.activeCategory || 'all');
+    const gen = overrides.gen !== undefined ? overrides.gen : (state.generationPerspective || 'both');
+    const view = overrides.view !== undefined ? overrides.view : (state.lazyCompactMode ? 'lazy' : 'full');
+    const shopView = overrides.shopView !== undefined ? overrides.shopView : (state.shoppingView || 'by-stop');
+    const shopStop = overrides.shopStop !== undefined
+      ? overrides.shopStop
+      : (state.activeShopHubSpotId || (state.shoppingStopFilter && state.shoppingStopFilter !== 'all' ? state.shoppingStopFilter : ''));
+    const shopCat = overrides.shopCat !== undefined ? overrides.shopCat : (state.shoppingCatFilter || 'all');
+    const shopItem = overrides.shopItem !== undefined ? overrides.shopItem : (state.currentLightboxShopId || '');
+    const tab = overrides.tab !== undefined ? overrides.tab : (state.activeToolkitTab || 'panel-crossgen');
+    const defaultFlightId = (typeof OKINAWA_FLIGHTS !== 'undefined' && Array.isArray(OKINAWA_FLIGHTS) && OKINAWA_FLIGHTS[0])
+      ? OKINAWA_FLIGHTS[0].id
+      : 'ci-oka-morning-roundtrip';
+    const flight = overrides.flight !== undefined ? overrides.flight : (state.selectedFlightId || defaultFlightId);
+    const rawHash = overrides.hash !== undefined ? overrides.hash : (state.activeSectionHash || '');
+    const hash = rawHash ? (rawHash.charAt(0) === '#' ? rawHash : `#${rawHash}`) : '';
+
+    // Strict allowlist ensures sensitive PIN / Ocean Tree address / MapCode never leak into URLs
+    const pairs = [];
+    if (mode === 'planner') {
+      pairs.push(['mode', 'planner']);
+    } else {
+      const hasExplicitSpot = Boolean(spot);
+      if (overrides.explicitDay || hasExplicitSpot || dayVal !== 1) {
+        pairs.push(['day', dayVal === 0 ? 'all' : String(dayVal)]);
+      }
+      if (cat && cat !== 'all') pairs.push(['cat', cat]);
+      if (gen && gen !== 'both') pairs.push(['gen', gen]);
+      if (view === 'full') pairs.push(['view', 'full']);
+      if (spot) {
+        pairs.push(['spot', spot]);
+        if (modal) pairs.push(['modal', '1']);
+      }
+    }
+
+    if (shopView && shopView !== 'by-stop') pairs.push(['shopView', shopView]);
+    if (shopStop && shopStop !== 'all') pairs.push(['shopStop', shopStop]);
+    if (shopView === 'by-cat' && shopCat && shopCat !== 'all') pairs.push(['shopCat', shopCat]);
+    if (shopItem) pairs.push(['shopItem', shopItem]);
+    if (tab && tab !== 'panel-crossgen') pairs.push(['tab', tab]);
+    if (flight && flight !== defaultFlightId && !String(flight).startsWith('CUSTOM')) {
+      pairs.push(['flight', flight]);
+    }
+
+    const queryStr = serializeQueryParamsSafe(pairs);
+    const { fullBase, relBase } = getBaseShareUrlParts();
+    return {
+      url: `${fullBase}${queryStr}${hash}`,
+      relativeUrl: `${relBase}${queryStr}${hash}`
+    };
+  }
+
+  function syncUrlToCurrentState(overrides = {}) {
+    if (state.isRestoringFromUrl) return;
+    if (typeof window === 'undefined' || !window.location || !window.history || typeof window.history.replaceState !== 'function') {
+      return;
+    }
+    const { relativeUrl } = buildShareableUrl(overrides);
+    try {
+      window.history.replaceState(null, '', relativeUrl);
+    } catch (_) {
+      // Ignore if running in a restricted sandbox origin
+    }
+  }
+
+  function flashShareButtonFeedback(btnEl) {
+    if (!btnEl || !btnEl.classList) return;
+    if (!btnEl.dataset.origShareHtml) {
+      btnEl.dataset.origShareHtml = btnEl.innerHTML;
+    }
+    btnEl.classList.add('is-copied');
+    btnEl.innerHTML = (btnEl.id === 'btn-share-current-state')
+      ? '✓ <span class="share-btn-label">已複製</span>'
+      : '✓ 已複製';
+    if (btnEl._shareTimer) clearTimeout(btnEl._shareTimer);
+    btnEl._shareTimer = setTimeout(() => {
+      if (btnEl && btnEl.dataset && btnEl.dataset.origShareHtml) {
+        btnEl.innerHTML = btnEl.dataset.origShareHtml;
+      }
+      if (btnEl && btnEl.classList) btnEl.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  function shareCurrentState(overrides = {}, sourceBtn = null, customToastMsg = '') {
+    syncUrlToCurrentState(overrides);
+    const { url } = buildShareableUrl(overrides);
+    const msg = customToastMsg || '🔗 已複製目前瀏覽狀態的專屬分享網址！';
+    copyTextToClipboard(url, msg, '🔗 網址列已更新為目前狀態，可直接從瀏覽器複製分享！');
+    if (sourceBtn) flashShareButtonFeedback(sourceBtn);
+    return url;
+  }
+
+  function initShareUrlControls() {
+    const headerShareBtn = document.getElementById('btn-share-current-state');
+    if (headerShareBtn) {
+      headerShareBtn.addEventListener('click', () => {
+        const useExplicitDay = !state.activeSectionHash && !state.currentModalSpotId && !state.currentLightboxShopId;
+        shareCurrentState(
+          useExplicitDay ? { explicitDay: true } : {},
+          headerShareBtn,
+          '🔗 已複製目前頁面狀態的分享網址，可直接貼給旅伴！'
+        );
+      });
+    }
+  }
+
+  function highlightDeepLinkTarget(targetEl, highlightClass = 'is-deeplink-highlight', durationMs = 2800) {
+    if (!targetEl) return;
+    if (typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (targetEl.classList && typeof targetEl.classList.add === 'function') {
+      targetEl.classList.add(highlightClass);
+      setTimeout(() => {
+        if (targetEl && targetEl.classList && typeof targetEl.classList.remove === 'function') {
+          targetEl.classList.remove(highlightClass);
+        }
+      }, durationMs);
+    }
+  }
+
+  function applyUrlStateOnLoad() {
+    if (typeof window === 'undefined' || !window.location) return;
+    const rawSearch = window.location.search || '';
+    const rawHash = window.location.hash || '';
+    if (!rawSearch && !rawHash) return;
+
+    const params = parseQueryParamsSafe(rawSearch);
+    const supportedKeys = ['day', 'mode', 'cat', 'gen', 'view', 'spot', 'modal', 'shopView', 'shopStop', 'shopCat', 'shopItem', 'tab', 'flight'];
+    const hasSupportedParam = supportedKeys.some(k => Object.prototype.hasOwnProperty.call(params, k));
+    if (!hasSupportedParam && !rawHash) return;
+
+    state.isRestoringFromUrl = true;
+    try {
+      // 1. Flight preset restore (before rendering timeline)
+      if (params.flight && typeof OKINAWA_FLIGHTS !== 'undefined') {
+        const matchedFlight = OKINAWA_FLIGHTS.find(f => f.id === params.flight);
+        if (matchedFlight) {
+          syncFlightToItinerary(matchedFlight, false);
+        }
+      }
+
+      // 2. View density (lazy compact vs full detail)
+      if (params.view === 'full' || params.view === 'lazy') {
+        state.lazyCompactMode = params.view !== 'full';
+      }
+
+      // 3. Generation perspective
+      if (params.gen === 'both' || params.gen === 'senior' || params.gen === 'young') {
+        state.generationPerspective = params.gen;
+        const genBar = document.getElementById('generation-perspective-bar');
+        if (genBar) {
+          genBar.querySelectorAll('.gen-btn').forEach(b => {
+            if (b.classList) b.classList.toggle('active', b.dataset.gen === params.gen);
+          });
+        }
+      }
+
+      // 4. Category filter
+      const validCats = ['all', 'food', 'shopping', 'attraction', 'transport-hotel', 'senior', 'young', 'harmony', 'favorites'];
+      if (params.cat && validCats.includes(params.cat)) {
+        state.activeCategory = params.cat;
+        document.querySelectorAll('.cat-pill').forEach(p => {
+          if (p.classList) p.classList.toggle('active', p.dataset.category === params.cat);
+        });
+      }
+
+      // 5. Mode & Day / Spot resolution
+      const spotItem = params.spot ? findCatalogSpot(params.spot) : null;
+      if (params.mode === 'planner') {
+        switchItineraryMode('planner');
+      } else {
+        let targetDay = state.activeDay;
+        if (params.day === 'all' || params.day === '0') {
+          targetDay = 0;
+        } else if (params.day) {
+          const parsedDay = parseInt(params.day, 10);
+          if (parsedDay >= 1 && parsedDay <= 5) targetDay = parsedDay;
+        } else if (spotItem && spotItem.day) {
+          targetDay = spotItem.day;
+        }
+
+        // Ensure shared spot won't be hidden by an incompatible saved category filter
+        if (spotItem && state.activeCategory !== 'all') {
+          const prevDay = state.activeDay;
+          state.activeDay = targetDay;
+          const visibleIds = getFilteredItems().map(i => i.id);
+          if (!visibleIds.includes(spotItem.id)) {
+            state.activeCategory = 'all';
+            document.querySelectorAll('.cat-pill').forEach(p => {
+              if (p.classList) p.classList.toggle('active', p.dataset.category === 'all');
+            });
+          }
+          state.activeDay = prevDay;
+        }
+
+        selectOfficialDay(targetDay, false);
+      }
+
+      // 6. Toolkit tab restore
+      if (params.tab) {
+        const tabBtn = document.querySelector(`.toolkit-tab-btn[data-target="${params.tab}"]`);
+        const panel = document.getElementById(params.tab);
+        if (tabBtn && panel) {
+          state.activeToolkitTab = params.tab;
+          document.querySelectorAll('.toolkit-tab-btn').forEach(b => b.classList && b.classList.remove('active'));
+          document.querySelectorAll('.toolkit-panel').forEach(p => p.classList && p.classList.remove('active'));
+          tabBtn.classList.add('active');
+          panel.classList.add('active');
+        }
+      }
+
+      // 7. Shopping guide view/filter/hub/lightbox restore
+      const hasShoppingParam = Boolean(params.shopView || params.shopStop || params.shopCat || params.shopItem);
+      if (hasShoppingParam) {
+        if (params.shopView === 'by-cat' || params.shopView === 'by-stop') {
+          state.shoppingView = params.shopView;
+        } else if (params.shopStop) {
+          state.shoppingView = 'by-stop';
+        }
+
+        const viewTabs = document.getElementById('shopping-view-tabs');
+        if (viewTabs) {
+          viewTabs.querySelectorAll('[data-shop-view]').forEach(btn => {
+            const active = btn.dataset.shopView === state.shoppingView;
+            if (btn.classList) btn.classList.toggle('active', active);
+            if (btn.setAttribute) btn.setAttribute('aria-selected', String(active));
+          });
+        }
+
+        const validStopGroups = ['all', 'd2', 'd3', 'd4', 'd5', 'anytime'];
+        if (params.shopStop) {
+          if (validStopGroups.includes(params.shopStop)) {
+            state.shoppingStopFilter = params.shopStop;
+            state.activeShopHubSpotId = '';
+          } else {
+            state.shoppingStopFilter = 'all';
+            state.activeShopHubSpotId = params.shopStop;
+          }
+        }
+
+        const validShopCats = ['all', 'souvenir', 'seasoning', 'snack', 'cosmetics', 'health', 'pending'];
+        if (params.shopCat && validShopCats.includes(params.shopCat)) {
+          state.shoppingCatFilter = params.shopCat;
+        }
+
+        renderShoppingFilterBar();
+        renderShoppingGuide();
+      }
+
+      if (rawHash) {
+        state.activeSectionHash = rawHash;
+      }
+
+      // 8. Final focus: Modal / Shopping Lightbox / Spot Card / Shopping Hub / Hash Section
+      if (spotItem) {
+        const cardWrap = document.getElementById(`item-${spotItem.id}`);
+        const cardEl = cardWrap ? (cardWrap.querySelector('.timeline-card') || cardWrap) : null;
+        if (cardEl) highlightDeepLinkTarget(cardEl, 'is-deeplink-highlight', 3000);
+        if (params.modal === '1') {
+          window.appOpenModal(spotItem.id);
+        }
+      } else if (params.shopItem) {
+        const shopSec = document.getElementById('shopping-guide-section');
+        if (shopSec && typeof shopSec.scrollIntoView === 'function') {
+          shopSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        openShoppingLightbox(params.shopItem);
+      } else if (state.activeShopHubSpotId) {
+        const hubEl = document.getElementById(`shop-hub-${state.activeShopHubSpotId}`) || document.getElementById('shopping-guide-section');
+        highlightDeepLinkTarget(hubEl, 'is-highlighted', 2600);
+      } else if (rawHash && rawHash.length > 1) {
+        const hashId = rawHash.slice(1);
+        const targetEl = document.getElementById(hashId);
+        if (targetEl) {
+          highlightDeepLinkTarget(targetEl, hashId.startsWith('shop-hub-') ? 'is-highlighted' : 'is-deeplink-highlight', 2400);
+        }
+      }
+    } finally {
+      state.isRestoringFromUrl = false;
+    }
+  }
+
   /* Expose internal engine for testing and programmatic automation */
   window.__okinawaApp__ = {
     calcDistanceKm,
@@ -6361,7 +6847,13 @@ document.addEventListener('DOMContentLoaded', () => {
     isSensitiveSpot,
     renderShoppingGuide,
     jumpToShoppingForSpot,
+    buildShareableUrl,
+    syncUrlToCurrentState,
+    shareCurrentState,
+    applyUrlStateOnLoad,
     state
   };
   window.OKINAWA_GMAPS = window.__okinawaApp__;
+  initShareUrlControls();
+  applyUrlStateOnLoad();
 });

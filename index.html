@@ -62,6 +62,9 @@
         <button id="theme-toggle-btn" class="theme-toggle" aria-label="切換深淺模式" title="切換深淺模式">
           🌙
         </button>
+        <button id="btn-share-current-state" class="btn-icon btn-share-state" aria-label="分享目前狀態網址" title="複製目前瀏覽狀態的專屬分享網址">
+          🔗 <span class="share-btn-label">分享</span>
+        </button>
         <button class="btn-icon btn-print-itinerary header-print-btn" aria-label="列印或匯出PDF" title="列印或匯出PDF">
           🖨️
         </button>
@@ -946,6 +949,7 @@
           <button id="modal-copy-mapcode-btn" class="btn btn-secondary" style="font-size: 0.85rem;">📋 複製 MapCode</button>
           <a id="modal-nav-link" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 0.85rem;">📍 即時導航</a>
           <a id="modal-reviews-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size: 0.85rem;">🔍 老饕評價</a>
+          <button id="modal-share-spot-btn" type="button" class="btn btn-secondary" style="font-size: 0.85rem;">🔗 分享此站</button>
         </div>
       </div>
     </div>
@@ -1148,6 +1152,7 @@
           <div class="shopping-lightbox-where" id="shopping-lightbox-where"></div>
           <div class="shopping-lightbox-actions">
             <button type="button" class="btn btn-primary" id="btn-lightbox-toggle-bought" style="min-height:44px; flex:1;">⬜ 標記為已購買</button>
+            <button type="button" class="btn btn-secondary" id="btn-lightbox-share-item" style="min-height:44px;">🔗 分享商品</button>
           </div>
         </div>
       </div>

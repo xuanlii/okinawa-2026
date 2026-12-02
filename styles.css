@@ -9370,3 +9370,108 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   URL State Sync & Share Buttons
+   ========================================================================== */
+.btn-share-state {
+  width: auto !important;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.btn-share-state:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.btn-share-state.is-copied,
+.btn-card-share.is-copied,
+.btn-shop-hub-share.is-copied {
+  border-color: var(--emerald) !important;
+  color: var(--emerald) !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.btn-shop-hub-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.38rem 0.75rem;
+  min-height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.btn-shop-hub-share:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.shop-hub-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.timeline-card.is-deeplink-highlight,
+.shopping-stop-block.is-highlighted {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22), var(--shadow-md) !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] .btn-share-state,
+[data-theme="dark"] .btn-shop-hub-share {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .timeline-card.is-deeplink-highlight,
+[data-theme="dark"] .shopping-stop-block.is-highlighted {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), var(--shadow-md) !important;
+}
+
+@media (max-width: 768px) {
+  .btn-share-state {
+    width: 44px !important;
+    padding: 0;
+  }
+
+  .btn-share-state .share-btn-label {
+    display: none;
+  }
+
+  .shop-hub-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
