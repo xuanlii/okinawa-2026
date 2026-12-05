@@ -9731,3 +9731,99 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.parking-event-alert {
+  background: rgba(255, 247, 237, 0.92);
+  border: 1px solid rgba(234, 88, 12, 0.3);
+  border-left: 4px solid #ea580c;
+  border-radius: 11px;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.parking-event-headline {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #9a3412;
+  line-height: 1.35;
+}
+
+.parking-event-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.parking-route-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.parking-route-row {
+  font-size: 0.74rem;
+  color: var(--text-main);
+  line-height: 1.42;
+  word-break: break-word;
+}
+
+.btn-parking-detour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 0.2rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-parking-detour:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .parking-event-alert {
+  background: rgba(67, 20, 7, 0.42);
+  border-color: rgba(251, 146, 60, 0.38);
+  border-left-color: #fb923c;
+}
+
+[data-theme="dark"] .parking-event-headline {
+  color: #fdba74;
+}
+
+[data-theme="dark"] .parking-route-box {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+[data-theme="dark"] .btn-parking-detour {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+@media (max-width: 768px) {
+  .btn-parking-detour {
+    width: 100%;
+  }
+}

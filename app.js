@@ -2183,6 +2183,22 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
+    const alertData = KOKUSAI_PARKING_GUIDE.eventTrafficAlert;
+    const eventAlertHtml = alertData ? `
+      <div class="parking-event-alert">
+        <div class="parking-event-headline">${escapeHtml(alertData.headline)}</div>
+        <ul class="parking-event-list">
+          ${(alertData.events || []).map(ev => `<li>${escapeHtml(ev)}</li>`).join('')}
+        </ul>
+        <div class="parking-route-box">
+          <div class="parking-route-row"><strong>🚫 建議避開：</strong>${escapeHtml(alertData.avoidRoad)}</div>
+          <div class="parking-route-row"><strong>🛣️ ${escapeHtml(alertData.inboundRoute)}</strong></div>
+          <div class="parking-route-row">${escapeHtml(alertData.outboundRoute)}</div>
+          ${alertData.detourGmapUrl ? `<a href="${escapeHtml(alertData.detourGmapUrl)}" target="_blank" rel="noopener" class="btn-parking-detour">🛣️ 開啟內陸避塞最佳路線（Google Maps）</a>` : ''}
+        </div>
+      </div>
+    ` : '';
+
     return `
       <div class="kokusai-parking-box${isModal ? ' is-modal' : ''}">
         <div class="parking-box-header">
@@ -2194,6 +2210,7 @@ document.addEventListener('DOMContentLoaded', () => {
             參考：Kokoni 46場全覽 ↗
           </a>
         </div>
+        ${eventAlertHtml}
         <div class="parking-opt-grid">
           ${cardsHtml}
         </div>

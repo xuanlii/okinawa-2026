@@ -1335,9 +1335,12 @@ a {
 .day-stops-6 .stop-tips { padding: 0.5mm 1.8mm; margin-bottom: 0.65mm; }
 .day-stops-6 .transit-leg { height: 4.4mm; }
 
-.day-stops-7 .stop-card { padding: 2.35mm 2.9mm; }
-.day-stops-7 .stop-card-thumb-wrap { width: 31mm; height: 22mm; }
-.day-stops-7 .transit-leg { height: 4.5mm; }
+.day-stops-7 .day-banner { padding: 2.3mm 3.4mm; margin-bottom: 1.8mm; }
+.day-stops-7 .stop-card { padding: 1.55mm 2.5mm; }
+.day-stops-7 .stop-card-thumb-wrap { width: 27mm; height: 18mm; }
+.day-stops-7 .stop-desc { font-size: 7.2pt; line-height: 1.28; margin-bottom: 0.55mm; }
+.day-stops-7 .stop-tips { font-size: 6.8pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; line-height: 1.25; }
+.day-stops-7 .transit-leg { height: 3.3mm; }
 
 .day-stops-8 .stop-card { padding: 1.9mm 2.5mm; }
 .day-stops-8 .stop-card-thumb-wrap { width: 27mm; height: 18.8mm; }
@@ -1405,12 +1408,12 @@ a {
 }
 
 .day2-parking-box {
-  margin-top: 2.2mm;
+  margin-top: 1.5mm;
   background: var(--surface);
   border: 1px solid var(--hair);
   border-left: 3.5px solid var(--indigo);
   border-radius: 8px;
-  padding: 1.8mm 2.5mm;
+  padding: 1.4mm 2.2mm;
 }
 
 .day2-parking-head {
@@ -1488,6 +1491,22 @@ a {
   font-size: 5.95pt;
   color: var(--ink2);
   line-height: 1.24;
+}
+
+.day2-event-route-strip {
+  background: #fff7ed;
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  border-left: 3px solid #ea580c;
+  border-radius: 6px;
+  padding: 1.2mm 2mm;
+  margin-bottom: 1.4mm;
+  font-size: 6.1pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.day2-event-route-strip strong {
+  color: #9a3412;
 }
 
 /* ==========================================================================
@@ -2520,6 +2539,10 @@ def build_day_page(data, day_summary, page_num):
           <div class="day2-parking-head">
             <span class="day2-parking-title">{svg_icon('car', 9)} {h(pkg.get('title', 'Day 2 週日國際通停車 TOP 3'))}</span>
             <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}（kokoni-okinawa.com/parking）</span>
+          </div>
+          <div class="day2-event-route-strip">
+            <div><strong>活動與封路預警：</strong>12/13 無馬拉松（前週 12/6），但逢「國際通 12–18 時步行者天國封街」＋同日「那霸基地航空祭」（臨停在美麗 SUN 海灘，西岸國道 331 易大塞）＋「東口蔡溫廣場百攤跳蚤市場」（#46 易滿，改推西／南側 #01 縣民廣場 200 格地下場）。</div>
+            <div><strong>避塞最佳路線：</strong>去回程皆避開西岸國道 331 號！由糸滿魚市場走內陸「縣道 7 號 → 豐見城內陸／真玉橋 → 國道 329／330 號（古波藏・壺川）→ 泉崎／松尾南側」進出，15:40 取車原內陸線南返最順暢。</div>
           </div>
           <div class="day2-parking-grid">{''.join(p_cards)}</div>
         </div>

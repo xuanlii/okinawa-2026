@@ -1127,9 +1127,12 @@ a {
 .day-stops-6 .stop-tips { padding: 0.5mm 1.8mm; margin-bottom: 0.65mm; }
 .day-stops-6 .transit-leg { height: 4.4mm; }
 
-.day-stops-7 .stop-card { padding: 2.35mm 2.9mm; }
-.day-stops-7 .stop-card-thumb-wrap { width: 31mm; height: 22mm; }
-.day-stops-7 .transit-leg { height: 4.5mm; }
+.day-stops-7 .day-banner { padding: 2.3mm 3.4mm; margin-bottom: 1.8mm; }
+.day-stops-7 .stop-card { padding: 1.55mm 2.5mm; }
+.day-stops-7 .stop-card-thumb-wrap { width: 27mm; height: 18mm; }
+.day-stops-7 .stop-desc { font-size: 7.2pt; line-height: 1.28; margin-bottom: 0.55mm; }
+.day-stops-7 .stop-tips { font-size: 6.8pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; line-height: 1.25; }
+.day-stops-7 .transit-leg { height: 3.3mm; }
 
 .day-stops-8 .stop-card { padding: 1.9mm 2.5mm; }
 .day-stops-8 .stop-card-thumb-wrap { width: 27mm; height: 18.8mm; }
@@ -1197,12 +1200,12 @@ a {
 }
 
 .day2-parking-box {
-  margin-top: 2.2mm;
+  margin-top: 1.5mm;
   background: var(--surface);
   border: 1px solid var(--hair);
   border-left: 3.5px solid var(--indigo);
   border-radius: 8px;
-  padding: 1.8mm 2.5mm;
+  padding: 1.4mm 2.2mm;
 }
 
 .day2-parking-head {
@@ -1280,6 +1283,22 @@ a {
   font-size: 5.95pt;
   color: var(--ink2);
   line-height: 1.24;
+}
+
+.day2-event-route-strip {
+  background: #fff7ed;
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  border-left: 3px solid #ea580c;
+  border-radius: 6px;
+  padding: 1.2mm 2mm;
+  margin-bottom: 1.4mm;
+  font-size: 6.1pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.day2-event-route-strip strong {
+  color: #9a3412;
 }
 
 /* ==========================================================================
@@ -2711,7 +2730,7 @@ a {
             <span class="stop-name-ja">那覇国際通り商店街</span>
           </div>
           <p class="stop-desc">飯店、商店及餐廳林立的大道，週日會有街頭表演和小吃攤。全長 1.6 公里的「奇蹟的一英哩」匯聚沖繩代表性伴手禮名店、風獅爺手作與潮流選物；行程特別安排在星期日造訪，正逢「步行者天國」封街嘉年華，氛圍格外熱鬧！</p>
-          <div class="stop-tips"><strong>貼心提醒：</strong>星期日國際通主線實施步行者天國封街（12:00–18:00），且本團從糸滿北上並於 15:40 取車南返，下方精選 3 座免闖封街區、最高 CP 值之外圍停車場供一鍵複製 MapCode 與導航。</div>
+          <div class="stop-tips"><strong>貼心提醒：</strong>2026/12/13（日）無馬拉松封路，但有三大交通重點：① 國際通 12:00–18:00 步行者天國封街；② 同日那霸基地航空祭使西岸國道 331 號易塞；③ 東口蔡溫廣場舉辦百攤跳蚤市場，改停西／南側大場並走內陸避塞路線最佳！</div>
           
         </div>
         <div class="stop-card-foot">
@@ -2807,8 +2826,12 @@ a {
       
         <div class="day2-parking-box">
           <div class="day2-parking-head">
-            <span class="day2-parking-title"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> Day 2 週日國際通自駕停車 TOP 3（依本團 11:30–15:40 動線精選）</span>
+            <span class="day2-parking-title"><svg class="ico" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg> Day 2 週日國際通自駕停車 TOP 3（依 12/13 活動封路與 11:30–15:40 動線精選）</span>
             <span class="day2-parking-source">參考：玩轉沖繩 Kokoni Okinawa（國際通 46 個停車場大全）（kokoni-okinawa.com/parking）</span>
+          </div>
+          <div class="day2-event-route-strip">
+            <div><strong>活動與封路預警：</strong>12/13 無馬拉松（前週 12/6），但逢「國際通 12–18 時步行者天國封街」＋同日「那霸基地航空祭」（臨停在美麗 SUN 海灘，西岸國道 331 易大塞）＋「東口蔡溫廣場百攤跳蚤市場」（#46 易滿，改推西／南側 #01 縣民廣場 200 格地下場）。</div>
+            <div><strong>避塞最佳路線：</strong>去回程皆避開西岸國道 331 號！由糸滿魚市場走內陸「縣道 7 號 → 豐見城內陸／真玉橋 → 國道 329／330 號（古波藏・壺川）→ 泉崎／松尾南側」進出，15:40 取車原內陸線南返最順暢。</div>
           </div>
           <div class="day2-parking-grid">
                 <div class="day2-park-card">
@@ -2833,12 +2856,12 @@ a {
                 
                 <div class="day2-park-card">
                   <div class="day2-park-top">
-                    <span class="day2-park-rank">#46 · 173 格室內大場</span>
-                    <span class="day2-park-mc">MC 33 158 525*40</span>
+                    <span class="day2-park-rank">#01 · 200 格地下最大場</span>
+                    <span class="day2-park-mc">MC 33 156 087*63</span>
                   </div>
-                  <div class="day2-park-name">Times 蔡溫廣場立體停車場</div>
-                  <div class="day2-park-stats">車位 173 格 · 12 小時封頂 ¥700（最省） · 步行 2 分達國際通東口・約 8–9 分達牧志市場</div>
-                  <div class="day2-park-why">原網站「上限最低 × 大型車位」雙料推薦！173 格立體室內場免曬免淋、免鑽窄巷，週日中午最不怕客滿；由東向西逛至牧志市場，離場沿安里接國道 330 回糸滿避開封街。</div>
+                  <div class="day2-park-name">縣民廣場地下停車場（縣廳前）</div>
+                  <div class="day2-park-stats">車位 200 格 · 停 4 小時 ¥1,200 · 電梯直達國際通西口（步行 1 分）・約 8 分達牧志市場</div>
+                  <div class="day2-park-why">原網站 46 場中車位最多（200 格全地下室免日曬雨淋）！因 12/13 東口蔡溫廣場舉辦百攤跳蚤市場 #46 易滿車，改選西側最大地下場最穩妥；直連泉崎南側接內陸路線進出零封街。</div>
                 </div>
                 </div>
         </div>
