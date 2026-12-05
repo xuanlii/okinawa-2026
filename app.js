@@ -2218,6 +2218,76 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  function renderDayEventAdvisoryHtml(dayNum, isMasterView = false) {
+    if (typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) {
+      return '';
+    }
+    const adv = LOCAL_EVENTS_ADVISORY.find(x => x.day === dayNum);
+    if (!adv) return '';
+    const riskCls = adv.riskLevel === 'high' ? 'is-high' : (adv.riskLevel === 'low' ? 'is-low' : 'is-medium');
+    const itemsHtml = (adv.events || []).map(ev => `
+      <div class="day-event-item">
+        <div class="day-event-item-head">
+          <span class="day-event-name">${escapeHtml(ev.title)}</span>
+          <span class="day-event-time">${escapeHtml(ev.timeVenue)}</span>
+        </div>
+        <div class="day-event-impact"><strong>🚦 交通影響：</strong>${escapeHtml(ev.impact)}</div>
+        <div class="day-event-action"><strong>✅ 行程對策：</strong>${escapeHtml(ev.action)}</div>
+      </div>
+    `).join('');
+
+    const footerBtn = isMasterView
+      ? `<button type="button" class="btn-event-toolkit-link" data-jump-event-day="${adv.day}">🔎 切回 Day ${adv.day} 時間軸 →</button>`
+      : `<button type="button" class="btn-event-toolkit-link" data-action="open-events-toolkit">📋 查看 5 天完整活動＆交通總覽 →</button>`;
+
+    return `
+      <section class="day-events-advisory-card ${riskCls}${isMasterView ? ' is-master-card' : ''}" id="${isMasterView ? `master-events-day-${adv.day}` : `day-events-advisory-${adv.day}`}">
+        <div class="day-events-header">
+          <div>
+            <div class="day-events-kicker">Day ${adv.day} · ${escapeHtml(adv.dateLabel)}</div>
+            <h3 class="day-events-title">🎪 當地大型活動、交通壅塞與出發評估</h3>
+          </div>
+          <span class="event-risk-badge ${riskCls}">${escapeHtml(adv.riskLabel)}</span>
+        </div>
+        <div class="event-depart-banner">
+          <strong>⏰ 提早出門／動線結論：</strong>${escapeHtml(adv.departAdvice)}
+        </div>
+        ${adv.extraNotes ? `<div class="event-extra-notes">💡 ${escapeHtml(adv.extraNotes)}</div>` : ''}
+        <div class="day-events-list">${itemsHtml}</div>
+        <div class="day-events-footer">
+          <span class="day-events-region">行經：${escapeHtml(adv.region)}</span>
+          ${footerBtn}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderAllEventsToolkitBoard() {
+    const board = document.getElementById('events-advisory-board');
+    if (!board || typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) return;
+
+    const cards = LOCAL_EVENTS_ADVISORY.map(d => renderDayEventAdvisoryHtml(d.day, true)).join('');
+    board.innerHTML = `
+      <div class="toolkit-intro-banner">
+        <h3 class="toolkit-intro-title">🎪 2026/12/12–12/16 沖繩當地大型活動 × 交通壅塞預警總覽</h3>
+        <p class="toolkit-intro-desc">
+          已比對 12/12（六）至 12/16（三）全沖繩主要慶典、航空祭、市集、演唱會與平日公車專用道時段，整理每日<strong>是否塞車、是否需提早出門與避塞建議</strong>。
+        </p>
+      </div>
+      <div class="events-master-grid">${cards}</div>
+    `;
+
+    board.querySelectorAll('[data-jump-event-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = parseInt(btn.dataset.jumpEventDay, 10);
+        if (!isNaN(dNum)) {
+          switchItineraryMode('official');
+          selectOfficialDay(dNum, true);
+        }
+      });
+    });
+  }
+
   function renderTimeline() {
     const listContainer = document.getElementById('timeline-items-list');
     const bannerContainer = document.getElementById('active-day-banner');
@@ -2250,6 +2320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const dayInfo = DAY_SUMMARIES.find(d => d.day === state.activeDay);
         if (dayInfo) {
+          const eventJumpBtnHtml = `<button type="button" class="btn-event-jump" data-action="jump-day-events" title="查看當日大型活動與是否需提早出門評估">🎪 活動預警</button>`;
           bannerContainer.innerHTML = `
             <div>
               <div class="day-header-title">Day ${dayInfo.day} · ${escapeHtml(dayInfo.title)}</div>
@@ -2260,10 +2331,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
                 <span>📍 ${filtered.length} 站</span>
               </div>
+              ${eventJumpBtnHtml}
               ${densityBtnHtml}
             </div>
           `;
         }
+      }
+
+      const jumpEventsBtn = bannerContainer.querySelector('[data-action="jump-day-events"]');
+      if (jumpEventsBtn) {
+        jumpEventsBtn.addEventListener('click', () => {
+          const advEl = document.getElementById(`day-events-advisory-${state.activeDay}`);
+          if (advEl) highlightDeepLinkTarget(advEl, 'is-deeplink-highlight', 2200);
+        });
       }
 
       const densityBtn = bannerContainer.querySelector('#btn-toggle-card-density');
@@ -2528,6 +2608,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (state.activeDay >= 1 && state.activeDay <= 5 && typeof DAY_SUMMARIES !== 'undefined') {
+      html += renderDayEventAdvisoryHtml(state.activeDay, false);
       const prevSum = DAY_SUMMARIES.find(d => d.day === state.activeDay - 1);
       const nextSum = DAY_SUMMARIES.find(d => d.day === state.activeDay + 1);
       html += `
@@ -2551,6 +2632,17 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const targetDay = parseInt(btn.dataset.focusDay, 10);
         if (!isNaN(targetDay)) selectOfficialDay(targetDay, true);
+      });
+    });
+
+    listContainer.querySelectorAll('[data-action="open-events-toolkit"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabBtn = document.querySelector('.toolkit-tab-btn[data-target="panel-events"]');
+        if (tabBtn) tabBtn.click();
+        const tkEl = document.getElementById('toolkit-section');
+        if (tkEl && typeof tkEl.scrollIntoView === 'function') {
+          tkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
@@ -4967,6 +5059,8 @@ document.addEventListener('DOMContentLoaded', () => {
         syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', tab: state.activeToolkitTab, hash: '#toolkit-section' });
       });
     });
+
+    renderAllEventsToolkitBoard();
   }
 
   /* ==========================================================================

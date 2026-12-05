@@ -9827,3 +9827,248 @@ body {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Local Major Events, Traffic Congestion & Departure Advisory (Dec 12-16)
+   ========================================================================== */
+.btn-event-jump {
+  min-height: 44px;
+  padding: 0.35rem 0.72rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  background: rgba(255, 247, 237, 0.9);
+  color: #c2410c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.btn-event-jump:hover {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.day-events-advisory-card {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #f59e0b;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.day-events-advisory-card.is-high {
+  border-left-color: #dc2626;
+}
+
+.day-events-advisory-card.is-low {
+  border-left-color: #10b981;
+}
+
+.day-events-advisory-card.is-master-card {
+  margin-top: 0;
+}
+
+.day-events-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.day-events-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.day-events-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0.1rem 0 0;
+}
+
+.event-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.event-risk-badge.is-high {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.event-risk-badge.is-medium {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.event-risk-badge.is-low {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.event-depart-banner {
+  background: rgba(255, 247, 237, 0.92);
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.event-extra-notes {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.day-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.day-event-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.day-event-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.day-event-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.day-event-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.day-event-impact,
+.day-event-action {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.day-events-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+.day-events-region {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.btn-event-toolkit-link {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.btn-event-toolkit-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.events-master-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+[data-theme="dark"] .btn-event-jump {
+  background: rgba(67, 20, 7, 0.55);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+[data-theme="dark"] .event-depart-banner {
+  background: rgba(67, 20, 7, 0.42);
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fed7aa;
+}
+
+[data-theme="dark"] .event-risk-badge.is-high {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .event-risk-badge.is-medium {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.22);
+}
+
+[data-theme="dark"] .event-risk-badge.is-low {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.22);
+}
+
+[data-theme="dark"] .day-event-time,
+[data-theme="dark"] .btn-event-toolkit-link {
+  color: #38bdf8;
+}
+
+@media (min-width: 901px) {
+  .day-header-actions {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .day-events-advisory-card {
+    padding: 0.85rem;
+  }
+
+  .btn-event-toolkit-link {
+    width: 100%;
+  }
+}

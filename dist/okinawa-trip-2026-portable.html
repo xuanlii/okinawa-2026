@@ -9854,6 +9854,251 @@ body {
   }
 }
 
+/* ==========================================================================
+   Local Major Events, Traffic Congestion & Departure Advisory (Dec 12-16)
+   ========================================================================== */
+.btn-event-jump {
+  min-height: 44px;
+  padding: 0.35rem 0.72rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  background: rgba(255, 247, 237, 0.9);
+  color: #c2410c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.btn-event-jump:hover {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.day-events-advisory-card {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #f59e0b;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.day-events-advisory-card.is-high {
+  border-left-color: #dc2626;
+}
+
+.day-events-advisory-card.is-low {
+  border-left-color: #10b981;
+}
+
+.day-events-advisory-card.is-master-card {
+  margin-top: 0;
+}
+
+.day-events-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.day-events-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.day-events-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0.1rem 0 0;
+}
+
+.event-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.event-risk-badge.is-high {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.event-risk-badge.is-medium {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.event-risk-badge.is-low {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.event-depart-banner {
+  background: rgba(255, 247, 237, 0.92);
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.event-extra-notes {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.day-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.day-event-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.day-event-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.day-event-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.day-event-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.day-event-impact,
+.day-event-action {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.day-events-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+.day-events-region {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.btn-event-toolkit-link {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.btn-event-toolkit-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.events-master-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+[data-theme="dark"] .btn-event-jump {
+  background: rgba(67, 20, 7, 0.55);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
+[data-theme="dark"] .event-depart-banner {
+  background: rgba(67, 20, 7, 0.42);
+  border-color: rgba(251, 146, 60, 0.35);
+  color: #fed7aa;
+}
+
+[data-theme="dark"] .event-risk-badge.is-high {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="dark"] .event-risk-badge.is-medium {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.22);
+}
+
+[data-theme="dark"] .event-risk-badge.is-low {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.22);
+}
+
+[data-theme="dark"] .day-event-time,
+[data-theme="dark"] .btn-event-toolkit-link {
+  color: #38bdf8;
+}
+
+@media (min-width: 901px) {
+  .day-header-actions {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .day-events-advisory-card {
+    padding: 0.85rem;
+  }
+
+  .btn-event-toolkit-link {
+    width: 100%;
+  }
+}
+
 </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
@@ -10391,6 +10636,7 @@ body {
         <button class="toolkit-tab-btn" data-target="panel-checklist">🎒 必備行李清單</button>
         <button class="toolkit-tab-btn" data-target="panel-budget">💴 日圓記帳計算機</button>
         <button class="toolkit-tab-btn" data-target="panel-food">🍱 老饕必吃指南</button>
+        <button class="toolkit-tab-btn" data-target="panel-events">🎪 當地活動＆交通預警</button>
       </div>
 
       <!-- Tab: Cross-Generation Travel Handbook -->
@@ -10634,6 +10880,11 @@ body {
             <p><strong>行程推薦：</strong> 通堂拉麵 小祿本店 (AEON對面)。<br>經典濃郁豚骨男麵與清爽鹽味女麵，搭配無限供應的爽脆辣豆芽，完美收官！</p>
           </div>
         </div>
+      </div>
+
+      <!-- Tab: Dec 12-16 Local Events & Traffic Advisories -->
+      <div class="toolkit-panel" id="panel-events">
+        <div id="events-advisory-board"></div>
       </div>
 
     </div>
@@ -15576,6 +15827,139 @@ const KOKUSAI_PARKING_GUIDE = {
   ]
 };
 
+// ============================================================================
+// Dec 12–16 Okinawa Local Major Events, Traffic Congestion & Departure Advisory
+// ============================================================================
+const LOCAL_EVENTS_ADVISORY = [
+  {
+    "day": 1,
+    "dateLabel": "2026/12/12（週六）",
+    "region": "機場 ➔ 北谷美國村 ➔ 南城好市多 ➔ 糸滿 Ocean Tree",
+    "riskLevel": "medium",
+    "riskLabel": "🟠 黃昏起北谷＆西崎車多",
+    "departAdvice": "無須提早出門（依航班抵達取車）；但務必最晚 15:30 準時離開北谷美國村南下好市多，避開 17:00 點燈＆ 20:00 煙火進場車潮！",
+    "extraNotes": "白天逛美國村與好市多皆為離峰或非市區幹道，整體順暢；僅須留意黃昏北谷離場與 18:56 返抵糸滿西崎時避開美々ビーチ燈節正門排隊車流。",
+    "events": [
+      {
+        "title": "北谷美國村 冬季聖誕點燈 ＆ 週六冬日煙火（免費）",
+        "timeVenue": "17:00–24:00 點燈 · 20:00 約 3 分鐘煙火 @ 美濱美國村／Depot Island",
+        "impact": "17:00 起國道 58 號北谷段與國體道路大量湧入賞燈＆看煙火車流，美濱公共停車場極易滿位。",
+        "action": "本團 13:01–16:00 停留北谷，建議最晚 15:30–16:00 前提早離場前往好市多，完美錯開晚間塞車！"
+      },
+      {
+        "title": "糸滿和平祈念燈節 2026（糸満ピースフルイルミネーション）",
+        "timeVenue": "12/5–1/11 18:00–22:00 @ 美々ビーチいとまん（西崎町 1-6-15 · 大人 ¥1,300）",
+        "impact": "週六 18:00–20:30 糸滿西崎海岸正門口進場車較多；距民宿 Ocean Tree 僅 5–8 分鐘車程。",
+        "action": "18:56 回宿繞開美々ビーチ正門口進出不塞；若任一晚（尤推薦週一平日）體力充足可就近加碼散步賞燈！"
+      },
+      {
+        "title": "沖繩美麗海超級健走 2026 ＆ 首里城「しまじまの芸能祭」",
+        "timeVenue": "12/12–13 全日 那霸～名護健走 · 15:00–18:00 首里城公園（下之御庭）",
+        "impact": "無封路，但北谷國道 58 號沿線人行道偶有健走隊伍經過；首里城距離當日路線遠、無影響。",
+        "action": "進出北谷停車場轉彎處留意禮讓行人與健走參賽者，行車保持寬裕視線。"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "dateLabel": "2026/12/13（週日）",
+    "region": "糸滿魚市場 ➔ 國際通／牧志市場 ➔ 糸滿 Ocean Tree ➔ 漁民食堂",
+    "riskLevel": "high",
+    "riskLabel": "🔴 全程最塞・必提早＋內陸繞道",
+    "departAdvice": "建議 10:50–11:00 提早 10–15 分鐘離開糸滿魚市場（確保 12:00 封街前進場），且去回程全程避開西岸「國道 331 號」！",
+    "extraNotes": "NAHA 馬拉松已於前週 12/6 結束（當天無馬拉松封路），但那霸基地航空祭與東口市集疊加步行者天國，務必走內陸「縣道 7 號 → 豐見城／真玉橋 → 國道 329／330 → 泉崎／松尾南側」停 #06／#25／#01。",
+    "events": [
+      {
+        "title": "美ら島エアフェスタ 2026（航空自衛隊 那霸基地航空祭）",
+        "timeVenue": "09:00–15:00 @ 那霸基地（Blue Impulse 飛行展示・臨停設於豐崎美麗 SUN 海灘）",
+        "impact": "西岸國道 331 號（豐崎海灘 ～ 小祿／赤嶺 ～ 機場段）上午入場及 15:00–17:00 散場嚴重塞車！",
+        "action": "去程（10:55 魚市場出發）與回程（15:40 離那霸）皆禁走西岸 331 號，全段改走內陸 329／330 號！"
+      },
+      {
+        "title": "那霸國際通「週日步行者天國」封街管制",
+        "timeVenue": "12:00–18:00 @ 縣廳北口（Pallet 久茂地）～ 蔡溫橋（牧志站前）約 1.3 km",
+        "impact": "主線全面禁止一般車輛進入與直接橫越，主街沿線停車場封閉無法進出。",
+        "action": "務必於 12:00 前停妥國際通南側外圍停車場（#06 縣廳前、#25 松尾 2 丁目或 #01 縣民廣場地下），15:40 由南側離場。"
+      },
+      {
+        "title": "オキナワマルクト 2026 跳蚤市場 ＆ SIX LOUNGE 演唱會",
+        "timeVenue": "11:00–20:00 @ 牧志蔡溫廣場（百攤免費） · 17:00 @ 牧志櫻坂（完售）",
+        "impact": "牧志站東口車流與人潮爆量，蔡溫廣場周邊停車場極易客滿；傍晚糸滿和平燈節 18:00 開燈。",
+        "action": "已汰換東口 #46 改停西／南側大場（逛街仍可步行順訪市集）；17:12 提早開吃漁民食堂剛好錯開人潮。"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "dateLabel": "2026/12/14（週一）",
+    "region": "護國神社／波上宮 ➔ DFS ➔ EIBUN ➔ Sports Depo ➔ 瀨長島 ➔ MaxValu",
+    "riskLevel": "medium",
+    "riskLabel": "🟡 平日通勤尖峰・防誤闖公車道",
+    "departAdvice": "08:00 出發往護國神社＆波上宮無須大幅提早，但早晨務必改走「那霸海空隧道（うみそらトンネル）」避開國道 58 號早尖峰與公車專用道！",
+    "extraNotes": "週一全日無大型封路慶典；唯一重點為避開那霸平日「公車專用道（罰 ¥6,000）」，以及 17:37 瀨長島往 MaxValu 遇下班尖峰多抓 10 分鐘車程。",
+    "events": [
+      {
+        "title": "那霸市區平日「公車專用道管制（バス専用レーン）」",
+        "timeVenue": "週一～五 07:30–09:00 ＆ 17:30–19:00 @ 國道 58 號／國際通／久茂地等幹線左側車道",
+        "impact": "一般自小客與租賃車在管制時段誤駛最左側公車專用道，現場取締罰鍰 ¥6,000（反則金）！",
+        "action": "早晨 08:00 從糸滿北上建議走西岸海空隧道直切波之上最順；17:37 離瀨長島往豐見城留意內側車道行駛。"
+      },
+      {
+        "title": "平日夜遊加碼推薦：糸滿和平祈念燈節（低人潮日）",
+        "timeVenue": "18:00–22:00 @ 美々ビーチいとまん（距 Ocean Tree 僅約 5 分鐘）",
+        "impact": "平日晚間不需排隊進場、車位充足，體驗遠優於週六日。",
+        "action": "18:50 返抵民宿後，若長輩精神還不錯，可直接開車 5 分鐘去美々ビーチ拍琉球光之隧道！"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "dateLabel": "2026/12/15（週二）",
+    "region": "西來院達磨寺／首里 ➔ PARCO CITY（敘敘苑）➔ Workman ➔ 豬排",
+    "riskLevel": "high",
+    "riskLabel": "🟠 首里城正殿新開幕熱潮・必提早出門",
+    "departAdvice": "強烈建議 08:45–08:50 提早 10–15 分鐘從民宿出發上首里！並務必最晚 10:50 準時離開首里 7-11 赴 PARCO CITY，切勿錯過 11:17 敘敘苑訂位！",
+    "extraNotes": "2026/11/23「令和首里城正殿」剛正式復元開館！12 月適逢新落成後第一個冬季旺季＋修學旅行團，平日 09:30–11:30 首里山城周邊道路與官方停車場非常容易排隊回堵。",
+    "events": [
+      {
+        "title": "「令和首里城正殿」復元新開幕朝聖潮（2026/11/23 公開）",
+        "timeVenue": "平日 09:30–11:30 為修學旅行與參拜尖峰 @ 首里城公園・首里杜館 P1 地下場",
+        "impact": "官方地下場無事前預約制且上午極常滿位排隊；龍潭通、西來院達磨寺周邊雙線窄道早上有明顯車多現象。",
+        "action": "準時早發早撤！西來院達磨寺備有自家小停車場；若額外想入首里城正殿內部參觀，必須先至 Webket 預約 30 分鐘時段（成人 ¥1,000）。"
+      },
+      {
+        "title": "PARCO CITY 聖誕海景季 ＆ 週二傍晚通勤尖峰（17:30–19:00）",
+        "timeVenue": "17:39 離開 PARCO CITY ➔ 浦添經塚 ➔ 那霸 Main Place／國際通南口",
+        "impact": "17:30–19:00 適逢浦添／那霸下班尖峰與公車專用道管制，國道 330／安謝周邊車速明顯放慢。",
+        "action": "預留 10–15 分鐘通勤緩衝；若選定方案 B「豚かつ小やじ」（需提前預約或候位），建議 19:20 前先往安里／大道周邊停車。"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "dateLabel": "2026/12/16（週三）",
+    "region": "道之驛豐崎 ➔ AEON 那霸店 ➔ 通堂拉麵 ➔ Toyota 還車 ➔ 機場",
+    "riskLevel": "low",
+    "riskLabel": "🟢 錯開宜野灣演唱會・留還車緩衝",
+    "departAdvice": "全日在南區行程免繞路！但 15:00 後赤嶺～那霸機場店交車尖峰較忙，建議 14:23 吃完通堂拉麵後最晚 15:05 出發去加滿油，確保 15:27 準時還車！",
+    "extraNotes": "當天宜野灣海邊晚間有大型售完演唱會造成國道 58 號塞車，但本團動線全部在更南端（豐崎 → 小祿 → 那霸機場）且於 15:27 完成還車，空間與時間完全錯開。",
+    "events": [
+      {
+        "title": "葉加瀬太郎 30 週年音樂會 2026（已完售大場）",
+        "timeVenue": "17:30 開場／18:30 開演 @ 宜野灣 沖繩會議中心（沖縄コンベンションセンター）",
+        "impact": "16:00–19:00 宜野灣市區與國道 58 號バイパス北向／真志喜周邊預期嚴重塞車。",
+        "action": "本團 Day 5 全程在豐崎、小祿與那霸機場南區，完全不會經過宜野灣 58 號路段，只需專注小祿周邊準時加油還車即可。"
+      },
+      {
+        "title": "週三午後機場返台前加油 ＆ Toyota 還車尖峰",
+        "timeVenue": "15:05–15:27 @ 小祿 AEON ➔ 指定加油站 ➔ Toyota 那霸機場店",
+        "impact": "15:00–17:00 為國際線／國內線午後返台還車與下班初段混合車流。",
+        "action": "離開通堂拉麵後先就近加滿 Regular（普通汽油／紅槍）並索取加油收據給店員核對，預留 15 分鐘搭接駁車至那霸機場國際線報到。"
+      }
+    ]
+  }
+];
+
 </script>
 <script>
 /* ================= APP.JS INLINED ================= */
@@ -17799,6 +18183,76 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  function renderDayEventAdvisoryHtml(dayNum, isMasterView = false) {
+    if (typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) {
+      return '';
+    }
+    const adv = LOCAL_EVENTS_ADVISORY.find(x => x.day === dayNum);
+    if (!adv) return '';
+    const riskCls = adv.riskLevel === 'high' ? 'is-high' : (adv.riskLevel === 'low' ? 'is-low' : 'is-medium');
+    const itemsHtml = (adv.events || []).map(ev => `
+      <div class="day-event-item">
+        <div class="day-event-item-head">
+          <span class="day-event-name">${escapeHtml(ev.title)}</span>
+          <span class="day-event-time">${escapeHtml(ev.timeVenue)}</span>
+        </div>
+        <div class="day-event-impact"><strong>🚦 交通影響：</strong>${escapeHtml(ev.impact)}</div>
+        <div class="day-event-action"><strong>✅ 行程對策：</strong>${escapeHtml(ev.action)}</div>
+      </div>
+    `).join('');
+
+    const footerBtn = isMasterView
+      ? `<button type="button" class="btn-event-toolkit-link" data-jump-event-day="${adv.day}">🔎 切回 Day ${adv.day} 時間軸 →</button>`
+      : `<button type="button" class="btn-event-toolkit-link" data-action="open-events-toolkit">📋 查看 5 天完整活動＆交通總覽 →</button>`;
+
+    return `
+      <section class="day-events-advisory-card ${riskCls}${isMasterView ? ' is-master-card' : ''}" id="${isMasterView ? `master-events-day-${adv.day}` : `day-events-advisory-${adv.day}`}">
+        <div class="day-events-header">
+          <div>
+            <div class="day-events-kicker">Day ${adv.day} · ${escapeHtml(adv.dateLabel)}</div>
+            <h3 class="day-events-title">🎪 當地大型活動、交通壅塞與出發評估</h3>
+          </div>
+          <span class="event-risk-badge ${riskCls}">${escapeHtml(adv.riskLabel)}</span>
+        </div>
+        <div class="event-depart-banner">
+          <strong>⏰ 提早出門／動線結論：</strong>${escapeHtml(adv.departAdvice)}
+        </div>
+        ${adv.extraNotes ? `<div class="event-extra-notes">💡 ${escapeHtml(adv.extraNotes)}</div>` : ''}
+        <div class="day-events-list">${itemsHtml}</div>
+        <div class="day-events-footer">
+          <span class="day-events-region">行經：${escapeHtml(adv.region)}</span>
+          ${footerBtn}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderAllEventsToolkitBoard() {
+    const board = document.getElementById('events-advisory-board');
+    if (!board || typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) return;
+
+    const cards = LOCAL_EVENTS_ADVISORY.map(d => renderDayEventAdvisoryHtml(d.day, true)).join('');
+    board.innerHTML = `
+      <div class="toolkit-intro-banner">
+        <h3 class="toolkit-intro-title">🎪 2026/12/12–12/16 沖繩當地大型活動 × 交通壅塞預警總覽</h3>
+        <p class="toolkit-intro-desc">
+          已比對 12/12（六）至 12/16（三）全沖繩主要慶典、航空祭、市集、演唱會與平日公車專用道時段，整理每日<strong>是否塞車、是否需提早出門與避塞建議</strong>。
+        </p>
+      </div>
+      <div class="events-master-grid">${cards}</div>
+    `;
+
+    board.querySelectorAll('[data-jump-event-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = parseInt(btn.dataset.jumpEventDay, 10);
+        if (!isNaN(dNum)) {
+          switchItineraryMode('official');
+          selectOfficialDay(dNum, true);
+        }
+      });
+    });
+  }
+
   function renderTimeline() {
     const listContainer = document.getElementById('timeline-items-list');
     const bannerContainer = document.getElementById('active-day-banner');
@@ -17831,6 +18285,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const dayInfo = DAY_SUMMARIES.find(d => d.day === state.activeDay);
         if (dayInfo) {
+          const eventJumpBtnHtml = `<button type="button" class="btn-event-jump" data-action="jump-day-events" title="查看當日大型活動與是否需提早出門評估">🎪 活動預警</button>`;
           bannerContainer.innerHTML = `
             <div>
               <div class="day-header-title">Day ${dayInfo.day} · ${escapeHtml(dayInfo.title)}</div>
@@ -17841,10 +18296,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
                 <span>📍 ${filtered.length} 站</span>
               </div>
+              ${eventJumpBtnHtml}
               ${densityBtnHtml}
             </div>
           `;
         }
+      }
+
+      const jumpEventsBtn = bannerContainer.querySelector('[data-action="jump-day-events"]');
+      if (jumpEventsBtn) {
+        jumpEventsBtn.addEventListener('click', () => {
+          const advEl = document.getElementById(`day-events-advisory-${state.activeDay}`);
+          if (advEl) highlightDeepLinkTarget(advEl, 'is-deeplink-highlight', 2200);
+        });
       }
 
       const densityBtn = bannerContainer.querySelector('#btn-toggle-card-density');
@@ -18109,6 +18573,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (state.activeDay >= 1 && state.activeDay <= 5 && typeof DAY_SUMMARIES !== 'undefined') {
+      html += renderDayEventAdvisoryHtml(state.activeDay, false);
       const prevSum = DAY_SUMMARIES.find(d => d.day === state.activeDay - 1);
       const nextSum = DAY_SUMMARIES.find(d => d.day === state.activeDay + 1);
       html += `
@@ -18132,6 +18597,17 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const targetDay = parseInt(btn.dataset.focusDay, 10);
         if (!isNaN(targetDay)) selectOfficialDay(targetDay, true);
+      });
+    });
+
+    listContainer.querySelectorAll('[data-action="open-events-toolkit"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabBtn = document.querySelector('.toolkit-tab-btn[data-target="panel-events"]');
+        if (tabBtn) tabBtn.click();
+        const tkEl = document.getElementById('toolkit-section');
+        if (tkEl && typeof tkEl.scrollIntoView === 'function') {
+          tkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
@@ -20548,6 +21024,8 @@ document.addEventListener('DOMContentLoaded', () => {
         syncUrlToCurrentState({ spot: '', modal: false, shopItem: '', tab: state.activeToolkitTab, hash: '#toolkit-section' });
       });
     });
+
+    renderAllEventsToolkitBoard();
   }
 
   /* ==========================================================================

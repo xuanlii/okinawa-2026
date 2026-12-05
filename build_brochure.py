@@ -110,7 +110,8 @@ def load_trip_data():
       DEFAULT_OKINAWA_FLIGHT_ID: DEFAULT_OKINAWA_FLIGHT_ID,
       SHOPPING_SPOT_GUIDES: SHOPPING_SPOT_GUIDES,
       SHOPPING_WISHLIST_DATA: SHOPPING_WISHLIST_DATA,
-      KOKUSAI_PARKING_GUIDE: KOKUSAI_PARKING_GUIDE
+      KOKUSAI_PARKING_GUIDE: KOKUSAI_PARKING_GUIDE,
+      LOCAL_EVENTS_ADVISORY: LOCAL_EVENTS_ADVISORY
     }};
     print(JSON.stringify(payload));
     """
@@ -1342,28 +1343,28 @@ a {
 .day-stops-7 .stop-tips { font-size: 6.8pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; line-height: 1.25; }
 .day-stops-7 .transit-leg { height: 3.3mm; }
 
-.day-stops-8 .stop-card { padding: 1.9mm 2.5mm; }
-.day-stops-8 .stop-card-thumb-wrap { width: 27mm; height: 18.8mm; }
-.day-stops-8 .stop-desc { font-size: 7.2pt; line-height: 1.3; margin-bottom: 0.65mm; }
-.day-stops-8 .stop-tips { font-size: 6.85pt; padding: 0.5mm 1.8mm; margin-bottom: 0.65mm; }
-.day-stops-8 .transit-leg { height: 3.7mm; }
+.day-stops-8 .stop-card { padding: 1.65mm 2.35mm; }
+.day-stops-8 .stop-card-thumb-wrap { width: 26mm; height: 17mm; }
+.day-stops-8 .stop-desc { font-size: 7.05pt; line-height: 1.26; margin-bottom: 0.5mm; }
+.day-stops-8 .stop-tips { font-size: 6.7pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; }
+.day-stops-8 .transit-leg { height: 3.1mm; }
 
-.day-stops-9 .day-banner { padding: 2.1mm 3.2mm; margin-bottom: 1.7mm; }
-.day-stops-9 .day-num-val { font-size: 14.5pt; }
-.day-stops-9 .day-banner-title { font-size: 10.2pt; }
-.day-stops-9 .stop-anchor-bar { padding: 1.05mm 2.2mm; }
-.day-stops-9 .stop-anchor-thumb { width: 28px; height: 19px; }
-.day-stops-9 .stop-card { padding: 1.42mm 2.2mm; gap: 2.2mm; }
-.day-stops-9 .stop-card-thumb-wrap { width: 23.5mm; height: 16.5mm; }
-.day-stops-9 .stop-card-top { margin-bottom: 0.55mm; }
-.day-stops-9 .stop-time { font-size: 7.5pt; padding: 0.5px 5px; }
-.day-stops-9 .stop-titles { margin-bottom: 0.45mm; }
-.day-stops-9 .stop-name-zh { font-size: 8.2pt; }
-.day-stops-9 .stop-name-ja { font-size: 6.5pt; }
-.day-stops-9 .stop-desc { font-size: 6.95pt; line-height: 1.26; margin-bottom: 0.5mm; }
-.day-stops-9 .stop-tips { font-size: 6.65pt; padding: 0.4mm 1.6mm; margin-bottom: 0.55mm; line-height: 1.24; }
-.day-stops-9 .stop-card-foot { padding-top: 0.55mm; }
-.day-stops-9 .transit-leg { height: 3.1mm; }
+.day-stops-9 .day-banner { padding: 1.8mm 3mm; margin-bottom: 1.25mm; }
+.day-stops-9 .day-num-val { font-size: 14pt; }
+.day-stops-9 .day-banner-title { font-size: 10pt; }
+.day-stops-9 .stop-anchor-bar { padding: 0.9mm 2mm; }
+.day-stops-9 .stop-anchor-thumb { width: 26px; height: 18px; }
+.day-stops-9 .stop-card { padding: 1.22mm 2.1mm; gap: 2mm; }
+.day-stops-9 .stop-card-thumb-wrap { width: 22.5mm; height: 15.2mm; }
+.day-stops-9 .stop-card-top { margin-bottom: 0.4mm; }
+.day-stops-9 .stop-time { font-size: 7.4pt; padding: 0.5px 5px; }
+.day-stops-9 .stop-titles { margin-bottom: 0.35mm; }
+.day-stops-9 .stop-name-zh { font-size: 8.05pt; }
+.day-stops-9 .stop-name-ja { font-size: 6.4pt; }
+.day-stops-9 .stop-desc { font-size: 6.8pt; line-height: 1.22; margin-bottom: 0.4mm; }
+.day-stops-9 .stop-tips { font-size: 6.5pt; padding: 0.35mm 1.5mm; margin-bottom: 0.42mm; line-height: 1.2; }
+.day-stops-9 .stop-card-foot { padding-top: 0.45mm; }
+.day-stops-9 .transit-leg { height: 2.7mm; }
 
 .ab-choice-box {
   border: 1.2px dashed var(--persimmon);
@@ -1509,23 +1510,80 @@ a {
   color: #9a3412;
 }
 
+.day-event-callout {
+  margin-top: 1.6mm;
+  background: #fff7ed;
+  border: 1px solid rgba(234, 88, 12, 0.28);
+  border-left: 3.2px solid #ea580c;
+  border-radius: 7px;
+  padding: 1.35mm 2.3mm;
+  font-size: 6.35pt;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.day-event-callout strong {
+  color: #9a3412;
+}
+
+.events-summary-table-box {
+  margin-top: 1.8mm;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 3.5px solid #ea580c;
+  border-radius: 8px;
+  padding: 1.25mm 2mm;
+}
+
+.events-summary-title {
+  font-size: 7.4pt;
+  font-weight: 800;
+  color: #9a3412;
+  margin-bottom: 0.9mm;
+}
+
+.events-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 5.95pt;
+  line-height: 1.22;
+}
+
+.events-summary-table th,
+.events-summary-table td {
+  padding: 0.65mm 1.05mm;
+  border-bottom: 1px solid #EEF2F4;
+  text-align: left;
+  vertical-align: top;
+}
+
+.events-summary-table th {
+  font-weight: 800;
+  color: var(--indigo);
+  background: var(--surface-soft);
+}
+
+.events-summary-table tr:last-child td {
+  border-bottom: none;
+}
+
 /* ==========================================================================
    PAGE 8: GOURMET BUCKET LIST & CROSS-GENERATION RULES
    ========================================================================== */
 .food-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.5mm;
-  margin-bottom: 4mm;
+  gap: 1.8mm;
+  margin-bottom: 2.2mm;
 }
 
 .food-card {
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 9px;
-  padding: 2.1mm 2.5mm;
+  border-radius: 8px;
+  padding: 1.55mm 2.1mm;
   display: flex;
-  gap: 2.5mm;
+  gap: 2.1mm;
   align-items: center;
   min-width: 0;
   overflow: hidden;
@@ -1536,17 +1594,17 @@ a {
 }
 
 .food-thumb {
-  width: 24mm;
-  height: 18mm;
-  border-radius: 6px;
+  width: 21mm;
+  height: 14.5mm;
+  border-radius: 5px;
   object-fit: cover;
   border: 1px solid var(--hair);
   flex-shrink: 0;
 }
 
 .food-card-wide .food-thumb {
-  width: 30mm;
-  height: 16mm;
+  width: 26mm;
+  height: 13mm;
 }
 
 .food-info {
@@ -1583,15 +1641,15 @@ a {
 }
 
 .food-desc {
-  font-size: 7.3pt;
+  font-size: 6.95pt;
   color: var(--ink2);
-  line-height: 1.34;
-  margin-bottom: 0.9mm;
+  line-height: 1.26;
+  margin-bottom: 0.6mm;
 }
 
 .food-mc {
   font-family: var(--font-mono);
-  font-size: 6.5pt;
+  font-size: 6.2pt;
   color: var(--indigo);
   white-space: nowrap;
   overflow: hidden;
@@ -1601,16 +1659,16 @@ a {
 .rules-list {
   display: flex;
   flex-direction: column;
-  gap: 2.2mm;
+  gap: 1.45mm;
 }
 
 .rule-card {
   background: var(--surface);
   border: 1px solid var(--hair);
-  border-radius: 9px;
-  padding: 2.3mm 3mm;
+  border-radius: 8px;
+  padding: 1.5mm 2.5mm;
   display: flex;
-  gap: 3mm;
+  gap: 2.4mm;
   align-items: flex-start;
 }
 
@@ -2516,6 +2574,14 @@ def build_day_page(data, day_summary, page_num):
         timeline_parts.append(build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy, shop_counts=shop_counts))
         i += 1
 
+    extra_day1 = ""
+    if day_num == 1:
+        extra_day1 = """
+        <div class="day-event-callout">
+          <strong>12/12（六）當地活動與避塞提醒：</strong>北谷美國村 17:00 冬季點燈＆ 20:00 冬日煙火，17:00 後國道 58 號進場車潮多，請最晚 <strong>15:30–16:00 準時離場南下好市多</strong>即可完美避開；另糸滿「美々ビーチ和平祈念燈節（18:00–22:00）」距 Ocean Tree 僅 5 分鐘車程，18:56 回宿避開正門口後四晚皆可就近賞燈！
+        </div>
+        """
+
     extra_day2 = ""
     if day_num == 2 and data.get("KOKUSAI_PARKING_GUIDE"):
         pkg = data["KOKUSAI_PARKING_GUIDE"]
@@ -2541,10 +2607,26 @@ def build_day_page(data, day_summary, page_num):
             <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}（kokoni-okinawa.com/parking）</span>
           </div>
           <div class="day2-event-route-strip">
-            <div><strong>活動與封路預警：</strong>12/13 無馬拉松（前週 12/6），但逢「國際通 12–18 時步行者天國封街」＋同日「那霸基地航空祭」（臨停在美麗 SUN 海灘，西岸國道 331 易大塞）＋「東口蔡溫廣場百攤跳蚤市場」（#46 易滿，改推西／南側 #01 縣民廣場 200 格地下場）。</div>
-            <div><strong>避塞最佳路線：</strong>去回程皆避開西岸國道 331 號！由糸滿魚市場走內陸「縣道 7 號 → 豐見城內陸／真玉橋 → 國道 329／330 號（古波藏・壺川）→ 泉崎／松尾南側」進出，15:40 取車原內陸線南返最順暢。</div>
+            <div><strong>活動與封路預警：</strong>12/13 無馬拉松（前週 12/6），但逢「國際通 12–18 時步行者天國封街」＋同日「那霸基地航空祭」（臨停美麗 SUN 海灘，西岸國道 331 易大塞）＋「東口蔡溫廣場百攤跳蚤市場」（#46 易滿，改推西／南側 #01 縣民廣場 200 格地下場）。</div>
+            <div><strong>必提早＆避塞路線：建議 10:50–11:00 提早 15 分離魚市場</strong>，去回程皆避開西岸國道 331 號！改走內陸「縣道 7 號 → 豐見城／真玉橋 → 國道 329／330 號（古波藏・壺川）→ 泉崎／松尾南側」進出，15:40 原線南返最順暢。</div>
           </div>
           <div class="day2-parking-grid">{''.join(p_cards)}</div>
+        </div>
+        """
+
+    extra_day3 = ""
+    if day_num == 3:
+        extra_day3 = """
+        <div class="day-event-callout">
+          <strong>12/14（週一）活動與公車專用道預警：</strong>全日無大型封路活動；請特別留意平日 <strong>07:30–09:00 ＆ 17:30–19:00 那霸國道 58 號「公車專用道」管制</strong>（一般租車誤入最左側罰 ¥6,000），早晨赴波上宮走「那霸海空隧道」最快！晚間推薦開車 5 分鐘至美々ビーチ看平日人少清幽的糸滿和平燈節。
+        </div>
+        """
+
+    extra_day4 = ""
+    if day_num == 4:
+        extra_day4 = """
+        <div class="day-event-callout">
+          <strong>12/15（週二）首里城重開熱潮・強烈建議提早出門：</strong>「令和首里城正殿」2026/11/23 剛復元開幕，平日 09:30–11:30 修學旅行與參拜車流易回堵（入正殿須先至 Webket 預約 30 分時段 ¥1,000）。建議 <strong>08:45–08:50 提早出發、10:50 前離首里</strong>赴 PARCO 敘敘苑！17:39 往 Main Place 正值下班尖峰請留 15 分緩衝。
         </div>
         """
 
@@ -2552,7 +2634,7 @@ def build_day_page(data, day_summary, page_num):
     if day_num == 5:
         extra_day5 = f"""
         <div class="day5-summary-callout">
-          <strong>{svg_icon('fuel', 10)} 還車前加滿油提醒：</strong>前往 Toyota 租車那霸機場店還車前，請至營業所周邊指定加油站加滿 Regular（普通汽油 / 紅槍）並索取收據。通堂拉麵距離機場店車程僅約 8 分鐘，用餐後從容加油還車、搭乘接駁車前往那霸機場國際線航廈！
+          <strong>{svg_icon('fuel', 10)} 還車前加滿油與 12/16 演唱會錯峰提醒：</strong>當天 17:30 宜野灣「葉加瀬太郎 30 週年音樂會」造成宜野灣 58 號バイパス大塞，但與本團<strong>全日在南區（豐崎 → 小祿 → 機場）並於 15:27 還車</strong>方向與時段完全錯開零影響！唯 15:00 後小祿～赤嶺還車車流較多，請<strong>最晚 15:05 離通堂去加滿 Regular（紅槍）油箱並留收據</strong>，準時搭接駁車報到！
         </div>
         """
 
@@ -2585,7 +2667,10 @@ def build_day_page(data, day_summary, page_num):
 
     <div class="day-timeline">
       {''.join(timeline_parts)}
+      {extra_day1}
       {extra_day2}
+      {extra_day3}
+      {extra_day4}
       {extra_day5}
     </div>
   </div>
@@ -2780,6 +2865,30 @@ def build_gourmet_and_harmony_page(data):
             </div>"""
         )
 
+    event_rows_html = []
+    for adv in data.get("LOCAL_EVENTS_ADVISORY", []):
+        ev_names = " · ".join(e["title"].split("（")[0] for e in adv.get("events", []))
+        event_rows_html.append(
+            f"""<tr>
+              <td style="white-space:nowrap;font-weight:800;color:var(--indigo);">Day {adv['day']}<br><span style="font-weight:500;color:var(--mute);">{h(adv['dateLabel'])}</span></td>
+              <td>{h(ev_names)}</td>
+              <td style="white-space:nowrap;font-weight:700;">{h(adv['riskLabel'])}</td>
+              <td>{h(adv['departAdvice'])}</td>
+            </tr>"""
+        )
+
+    events_table_box = f"""
+    <div class="events-summary-table-box">
+      <div class="events-summary-title">2026/12/12–12/16 沖繩當地大型活動 × 交通壅塞 × 提早出門總表</div>
+      <table class="events-summary-table">
+        <thead>
+          <tr><th style="width:14%;">日期</th><th style="width:31%;">當地主要活動 / 管制</th><th style="width:17%;">壅塞評估</th><th style="width:38%;">是否提早出門與避塞策略</th></tr>
+        </thead>
+        <tbody>{''.join(event_rows_html)}</tbody>
+      </table>
+    </div>
+    """
+
     return f"""
 <section class="sheet">
   <div class="sheet-top-bar"></div>
@@ -2806,6 +2915,8 @@ def build_gourmet_and_harmony_page(data):
     <div class="rules-list">
       {''.join(rules_html)}
     </div>
+
+    {events_table_box}
   </div>
 
   <div class="sheet-foot">
