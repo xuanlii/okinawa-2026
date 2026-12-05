@@ -109,7 +109,8 @@ def load_trip_data():
       OKINAWA_FLIGHTS: OKINAWA_FLIGHTS,
       DEFAULT_OKINAWA_FLIGHT_ID: DEFAULT_OKINAWA_FLIGHT_ID,
       SHOPPING_SPOT_GUIDES: SHOPPING_SPOT_GUIDES,
-      SHOPPING_WISHLIST_DATA: SHOPPING_WISHLIST_DATA
+      SHOPPING_WISHLIST_DATA: SHOPPING_WISHLIST_DATA,
+      KOKUSAI_PARKING_GUIDE: KOKUSAI_PARKING_GUIDE
     }};
     print(JSON.stringify(payload));
     """
@@ -1403,6 +1404,92 @@ a {
   line-height: 1.34;
 }
 
+.day2-parking-box {
+  margin-top: 2.2mm;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 3.5px solid var(--indigo);
+  border-radius: 8px;
+  padding: 1.8mm 2.5mm;
+}
+
+.day2-parking-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 1.4mm;
+}
+
+.day2-parking-title {
+  font-size: 7.8pt;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.day2-parking-source {
+  font-size: 6.1pt;
+  color: var(--mute);
+}
+
+.day2-parking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8mm;
+}
+
+.day2-park-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: 1.35mm 1.7mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45mm;
+}
+
+.day2-park-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.day2-park-rank {
+  font-size: 5.9pt;
+  font-weight: 800;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 0.4px 4px;
+  border-radius: 999px;
+}
+
+.day2-park-mc {
+  font-family: var(--font-mono);
+  font-size: 5.8pt;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.day2-park-name {
+  font-size: 7.1pt;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.18;
+}
+
+.day2-park-stats {
+  font-size: 6pt;
+  font-weight: 700;
+  color: var(--persimmon-text);
+}
+
+.day2-park-why {
+  font-size: 5.95pt;
+  color: var(--ink2);
+  line-height: 1.24;
+}
+
 /* ==========================================================================
    PAGE 8: GOURMET BUCKET LIST & CROSS-GENERATION RULES
    ========================================================================== */
@@ -2410,6 +2497,34 @@ def build_day_page(data, day_summary, page_num):
         timeline_parts.append(build_stop_html(cur, is_dense=is_dense, is_roomy=is_roomy, shop_counts=shop_counts))
         i += 1
 
+    extra_day2 = ""
+    if day_num == 2 and data.get("KOKUSAI_PARKING_GUIDE"):
+        pkg = data["KOKUSAI_PARKING_GUIDE"]
+        p_cards = []
+        for opt in pkg.get("options", [])[:3]:
+            p_cards.append(
+                f"""
+                <div class="day2-park-card">
+                  <div class="day2-park-top">
+                    <span class="day2-park-rank">#{h(opt['no'])} · {h(opt['rankBadge'].split('・')[0])}</span>
+                    <span class="day2-park-mc">MC {h(opt['mapCode'])}</span>
+                  </div>
+                  <div class="day2-park-name">{h(opt['nameZh'])}</div>
+                  <div class="day2-park-stats">車位 {h(opt['spaces'])} 格 · {h(opt['sunday4hCost'])} · {h(opt['walkHint'])}</div>
+                  <div class="day2-park-why">{h(opt['whyBest'])}</div>
+                </div>
+                """
+            )
+        extra_day2 = f"""
+        <div class="day2-parking-box">
+          <div class="day2-parking-head">
+            <span class="day2-parking-title">{svg_icon('car', 9)} {h(pkg.get('title', 'Day 2 週日國際通停車 TOP 3'))}</span>
+            <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}（kokoni-okinawa.com/parking）</span>
+          </div>
+          <div class="day2-parking-grid">{''.join(p_cards)}</div>
+        </div>
+        """
+
     extra_day5 = ""
     if day_num == 5:
         extra_day5 = f"""
@@ -2447,6 +2562,7 @@ def build_day_page(data, day_summary, page_num):
 
     <div class="day-timeline">
       {''.join(timeline_parts)}
+      {extra_day2}
       {extra_day5}
     </div>
   </div>
@@ -3031,7 +3147,7 @@ def render_pdf_via_chrome(html_path, out_paths):
     cdp = None
     try:
         ws_url = None
-        for _ in range(60):
+        for _ in range(150):
             try:
                 with urllib.request.urlopen(f"http://127.0.0.1:{debug_port}/json/list", timeout=1) as resp:
                     targets = json.loads(resp.read().decode("utf-8"))

@@ -287,13 +287,13 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (fallbackHintMsg) {
         showToast(fallbackHintMsg);
       } else {
-        window.prompt('請手動複製以下內容：', text);
+        showToast(`📋 請長按複製：${text}`);
       }
     } catch (err) {
       if (fallbackHintMsg) {
         showToast(fallbackHintMsg);
       } else {
-        window.prompt('請手動複製以下內容：', text);
+        showToast(`📋 請長按複製：${text}`);
       }
     }
   }
@@ -2150,6 +2150,57 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
      Official Schedule Timeline Rendering
      ========================================================================== */
+  function renderKokusaiParkingHtml(isModal = false) {
+    if (typeof KOKUSAI_PARKING_GUIDE === 'undefined' || !KOKUSAI_PARKING_GUIDE || !Array.isArray(KOKUSAI_PARKING_GUIDE.options)) {
+      return '';
+    }
+    const cardsHtml = KOKUSAI_PARKING_GUIDE.options.map((opt, idx) => {
+      const tierCls = idx === 0 ? ' is-primary-pick' : '';
+      return `
+        <div class="parking-opt-card${tierCls}">
+          <div class="parking-opt-top">
+            <span class="parking-opt-rank">${escapeHtml(opt.rankBadge)}</span>
+            <span class="parking-opt-no">#${escapeHtml(opt.no)}</span>
+          </div>
+          <div class="parking-opt-name">${escapeHtml(opt.nameZh)}</div>
+          <div class="parking-opt-ja">${escapeHtml(opt.nameJa)} · ${escapeHtml(opt.area)}</div>
+          <div class="parking-opt-meta">
+            <span class="parking-meta-pill">🚘 車位 ${escapeHtml(String(opt.spaces))} 格</span>
+            <span class="parking-meta-pill is-cost">💴 ${escapeHtml(opt.sunday4hCost)}</span>
+            <span class="parking-meta-pill">⏱ ${escapeHtml(opt.fee)}</span>
+          </div>
+          <div class="parking-opt-walk">🚶 ${escapeHtml(opt.walkHint)}</div>
+          <p class="parking-opt-why">${escapeHtml(opt.whyBest)}</p>
+          <div class="parking-opt-actions">
+            <button type="button" class="btn-parking-mc" data-action="copy-mc" data-mapcode="${escapeHtml(opt.mapCode)}" title="複製日本車機導航 MapCode">
+              <span>📋 MC: ${escapeHtml(opt.mapCode)}</span>
+            </button>
+            <a href="${escapeHtml(opt.gmapUrl)}" target="_blank" rel="noopener" class="btn-parking-nav" title="開啟 Google Maps 導航至此停車場">
+              📍 Google 導航
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="kokusai-parking-box${isModal ? ' is-modal' : ''}">
+        <div class="parking-box-header">
+          <div class="parking-box-title-wrap">
+            <div class="parking-box-title">${escapeHtml(KOKUSAI_PARKING_GUIDE.title)}</div>
+            <div class="parking-box-subtitle">${escapeHtml(KOKUSAI_PARKING_GUIDE.subtitle)}</div>
+          </div>
+          <a href="${escapeHtml(KOKUSAI_PARKING_GUIDE.sourceUrl)}" target="_blank" rel="noopener" class="parking-source-link" title="查看 kokoni-okinawa.com 46 個國際通停車場完整攻略">
+            參考：Kokoni 46場全覽 ↗
+          </a>
+        </div>
+        <div class="parking-opt-grid">
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
   function renderTimeline() {
     const listContainer = document.getElementById('timeline-items-list');
     const bannerContainer = document.getElementById('active-day-banner');
@@ -2452,6 +2503,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="spot-gmap-actions-bar">
               ${gmapBarHtml}
             </div>
+            ${item.spotId === 'spot-kokusai-dori' ? renderKokusaiParkingHtml(false) : ''}
           </div>
           ${transitHtml}
         </div>
@@ -4507,6 +4559,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4>💡 實用攻略與注意事項</h4>
         <p>${escapeHtml(item.tips || '自駕導航請優先輸入MapCode，進入停車場請遵從引導。')}</p>
       </div>
+      ${(item.spotId === 'spot-kokusai-dori' || item.spotId === 'spot-makishi-market') ? renderKokusaiParkingHtml(true) : ''}
 
       <div style="margin-bottom: 1.15rem;">
         <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem;">景點介紹與特色亮點</h4>
@@ -4564,6 +4617,26 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const addr = btn.dataset.address;
         if (addr) copyTextToClipboard(addr, `📋 已複製民宿地址：${addr}`);
+      });
+    });
+
+    modalContentEl.querySelectorAll('[data-action="copy-mc"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mc = btn.dataset.mapcode;
+        if (mc) {
+          const cleanCode = mc.trim();
+          copyTextToClipboard(cleanCode, `📋 已複製 MapCode：${cleanCode}`);
+          const origHtml = btn.innerHTML;
+          btn.innerHTML = `<span>✓ 已複製 ${escapeHtml(cleanCode)}</span>`;
+          btn.style.borderColor = 'var(--emerald)';
+          btn.style.color = 'var(--emerald)';
+          setTimeout(() => {
+            btn.innerHTML = origHtml;
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 1600);
+        }
       });
     });
 

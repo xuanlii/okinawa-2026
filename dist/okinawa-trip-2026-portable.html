@@ -9502,6 +9502,262 @@ body {
   }
 }
 
+/* ==========================================================================
+   Day 2 Kokusai Dori Sunday Parking Top 3 Recommendations
+   ========================================================================== */
+.kokusai-parking-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.7rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.92), rgba(248, 250, 252, 0.95));
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kokusai-parking-box.is-modal {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+.parking-box-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.parking-box-title-wrap {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.parking-box-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1.35;
+}
+
+.parking-box-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.18rem;
+  line-height: 1.4;
+}
+
+.parking-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--primary-dark);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.parking-source-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.parking-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.kokusai-parking-box.is-modal .parking-opt-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.parking-opt-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.parking-opt-card.is-primary-pick {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08);
+}
+
+.parking-opt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.parking-opt-rank {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.parking-opt-no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.parking-opt-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.parking-opt-ja {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.parking-opt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.parking-meta-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.parking-meta-pill.is-cost {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.parking-opt-walk {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.35;
+}
+
+.parking-opt-why {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.parking-opt-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+  flex-wrap: wrap;
+}
+
+.btn-parking-mc,
+.btn-parking-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  transition: all var(--transition-fast);
+}
+
+.btn-parking-mc {
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.btn-parking-mc:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-parking-nav {
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.btn-parking-nav:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .kokusai-parking-box {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+[data-theme="dark"] .parking-box-title,
+[data-theme="dark"] .parking-opt-walk,
+[data-theme="dark"] .parking-source-link,
+[data-theme="dark"] .btn-parking-nav {
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .parking-opt-rank {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+}
+
+[data-theme="dark"] .parking-meta-pill.is-cost {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+[data-theme="dark"] .parking-opt-card {
+  background: var(--bg-surface);
+}
+
+@media (max-width: 768px) {
+  .kokusai-parking-box {
+    padding: 0.75rem;
+  }
+
+  .parking-opt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
@@ -11438,7 +11694,7 @@ const SCHEDULE_ITEMS = [
       }
     },
     desc: "飯店、商店及餐廳林立的大道，週日會有街頭表演和小吃攤。全長 1.6 公里的「奇蹟的一英哩」匯聚沖繩代表性伴手禮名店、風獅爺手作與潮流選物；行程特別安排在星期日造訪，正逢「步行者天國」封街嘉年華，氛圍格外熱鬧！",
-    tips: "星期日國際通主線會實施行人徒步區交通管制（多為 12:00 起），停車請使用外圍平面或立體收費停車場，步行銜接牧志市場超順路。"
+    tips: "星期日國際通主線實施步行者天國封街（12:00–18:00），且本團從糸滿北上並於 15:40 取車南返，下方精選 3 座免闖封街區、最高 CP 值之外圍停車場供一鍵複製 MapCode 與導航。"
   },
   {
     id: "d2-4",
@@ -15152,6 +15408,66 @@ const SHOPPING_WISHLIST_DATA = [
   }
 ];
 
+// ============================================================================
+// Day 2 Kokusai Dori Sunday Parking Top 3 (Source: kokoni-okinawa.com/parking)
+// ============================================================================
+const KOKUSAI_PARKING_GUIDE = {
+  "title": "🅿️ Day 2 週日國際通自駕停車 TOP 3（依本團 11:30–15:40 動線精選）",
+  "subtitle": "星期日 12:00–18:00 步行者天國全線禁車｜預計停 4 小時，並兼顧「糸滿北上進場／15:40 牧志散場取車南返」免繞封街區",
+  "sourceName": "玩轉沖繩 Kokoni Okinawa（國際通 46 個停車場大全）",
+  "sourceUrl": "https://www.kokoni-okinawa.com/parking",
+  "options": [
+    {
+      "no": "06",
+      "rankBadge": "🥇 首選・南口大車位＋假日封頂 ¥800",
+      "nameJa": "アップルパーク 沖縄県庁前第1",
+      "nameZh": "Apple Park 沖繩縣廳前第 1",
+      "area": "國際通西口南側（松尾 1 丁目・縣廳前）",
+      "spaces": 82,
+      "fee": "15 分 ¥200",
+      "cap": "12 小時上限 ¥1,300（假日 ¥800）",
+      "sunday4hCost": "假日封頂 ¥800",
+      "mapCode": "33 157 061*11",
+      "address": "沖縄県那覇市松尾1-9",
+      "gmapUrl": "https://www.google.com/maps?cid=3208594284627144852",
+      "walkHint": "步行 2 分達國際通西口＆札幌藥妝・約 7 分達牧志市場",
+      "whyBest": "原網站大型場推薦（82 格不易客滿）！位於國際通南側，從糸滿魚市場北上進出零封街干擾，假日 4 小時僅 ¥800，15:40 取車往南回糸滿最順暢。"
+    },
+    {
+      "no": "25",
+      "rankBadge": "🥈 最近牧志市場・長輩少走路",
+      "nameJa": "アップルパーク 松尾2丁目第1",
+      "nameZh": "Apple Park 松尾 2 丁目第 1",
+      "area": "國際通中段南側（平和通・牧志公設市場旁）",
+      "spaces": 40,
+      "fee": "15 分 ¥200",
+      "cap": "24 小時上限 ¥1,000",
+      "sunday4hCost": "停 4 小時封頂 ¥1,000",
+      "mapCode": "33 157 321*10",
+      "address": "沖縄県那覇市松尾2-8-40",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=26.21527%2C127.68746",
+      "walkHint": "步行 2 分直達第一牧志公設市場＆平和通中段",
+      "whyBest": "距 14:36 最後一站第一牧志公設市場僅約 100 公尺！買滿 11 項伴手禮藥妝提回車上最省力、長輩少走路；南側進出避開封街（滿位可改停旁 100m 的 #21 タイムズ 那覇まちぐゎ— 49 格）。"
+    },
+    {
+      "no": "46",
+      "rankBadge": "🥉 173 格室內大場・最省 ¥700 備案",
+      "nameJa": "タイムズ さいおんスクエア",
+      "nameZh": "Times 蔡溫廣場立體停車場",
+      "area": "國際通東口（安里 2 丁目・牧志站旁）",
+      "spaces": 173,
+      "fee": "首 60 分 ¥300・之後 20 分 ¥100",
+      "cap": "12 小時上限 ¥700",
+      "sunday4hCost": "12 小時封頂 ¥700（最省）",
+      "mapCode": "33 158 525*40",
+      "address": "沖縄県那覇市安里2-1-1",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=26.21732%2C127.69411",
+      "walkHint": "步行 2 分達國際通東口・約 8–9 分達牧志市場",
+      "whyBest": "原網站「上限最低 × 大型車位」雙料推薦！173 格立體室內場免曬免淋、免鑽窄巷，週日中午最不怕客滿；由東向西逛至牧志市場，離場沿安里接國道 330 回糸滿避開封街。"
+    }
+  ]
+};
+
 </script>
 <script>
 /* ================= APP.JS INLINED ================= */
@@ -15444,13 +15760,13 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (fallbackHintMsg) {
         showToast(fallbackHintMsg);
       } else {
-        window.prompt('請手動複製以下內容：', text);
+        showToast(`📋 請長按複製：${text}`);
       }
     } catch (err) {
       if (fallbackHintMsg) {
         showToast(fallbackHintMsg);
       } else {
-        window.prompt('請手動複製以下內容：', text);
+        showToast(`📋 請長按複製：${text}`);
       }
     }
   }
@@ -17307,6 +17623,57 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
      Official Schedule Timeline Rendering
      ========================================================================== */
+  function renderKokusaiParkingHtml(isModal = false) {
+    if (typeof KOKUSAI_PARKING_GUIDE === 'undefined' || !KOKUSAI_PARKING_GUIDE || !Array.isArray(KOKUSAI_PARKING_GUIDE.options)) {
+      return '';
+    }
+    const cardsHtml = KOKUSAI_PARKING_GUIDE.options.map((opt, idx) => {
+      const tierCls = idx === 0 ? ' is-primary-pick' : '';
+      return `
+        <div class="parking-opt-card${tierCls}">
+          <div class="parking-opt-top">
+            <span class="parking-opt-rank">${escapeHtml(opt.rankBadge)}</span>
+            <span class="parking-opt-no">#${escapeHtml(opt.no)}</span>
+          </div>
+          <div class="parking-opt-name">${escapeHtml(opt.nameZh)}</div>
+          <div class="parking-opt-ja">${escapeHtml(opt.nameJa)} · ${escapeHtml(opt.area)}</div>
+          <div class="parking-opt-meta">
+            <span class="parking-meta-pill">🚘 車位 ${escapeHtml(String(opt.spaces))} 格</span>
+            <span class="parking-meta-pill is-cost">💴 ${escapeHtml(opt.sunday4hCost)}</span>
+            <span class="parking-meta-pill">⏱ ${escapeHtml(opt.fee)}</span>
+          </div>
+          <div class="parking-opt-walk">🚶 ${escapeHtml(opt.walkHint)}</div>
+          <p class="parking-opt-why">${escapeHtml(opt.whyBest)}</p>
+          <div class="parking-opt-actions">
+            <button type="button" class="btn-parking-mc" data-action="copy-mc" data-mapcode="${escapeHtml(opt.mapCode)}" title="複製日本車機導航 MapCode">
+              <span>📋 MC: ${escapeHtml(opt.mapCode)}</span>
+            </button>
+            <a href="${escapeHtml(opt.gmapUrl)}" target="_blank" rel="noopener" class="btn-parking-nav" title="開啟 Google Maps 導航至此停車場">
+              📍 Google 導航
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="kokusai-parking-box${isModal ? ' is-modal' : ''}">
+        <div class="parking-box-header">
+          <div class="parking-box-title-wrap">
+            <div class="parking-box-title">${escapeHtml(KOKUSAI_PARKING_GUIDE.title)}</div>
+            <div class="parking-box-subtitle">${escapeHtml(KOKUSAI_PARKING_GUIDE.subtitle)}</div>
+          </div>
+          <a href="${escapeHtml(KOKUSAI_PARKING_GUIDE.sourceUrl)}" target="_blank" rel="noopener" class="parking-source-link" title="查看 kokoni-okinawa.com 46 個國際通停車場完整攻略">
+            參考：Kokoni 46場全覽 ↗
+          </a>
+        </div>
+        <div class="parking-opt-grid">
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
   function renderTimeline() {
     const listContainer = document.getElementById('timeline-items-list');
     const bannerContainer = document.getElementById('active-day-banner');
@@ -17609,6 +17976,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="spot-gmap-actions-bar">
               ${gmapBarHtml}
             </div>
+            ${item.spotId === 'spot-kokusai-dori' ? renderKokusaiParkingHtml(false) : ''}
           </div>
           ${transitHtml}
         </div>
@@ -19664,6 +20032,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4>💡 實用攻略與注意事項</h4>
         <p>${escapeHtml(item.tips || '自駕導航請優先輸入MapCode，進入停車場請遵從引導。')}</p>
       </div>
+      ${(item.spotId === 'spot-kokusai-dori' || item.spotId === 'spot-makishi-market') ? renderKokusaiParkingHtml(true) : ''}
 
       <div style="margin-bottom: 1.15rem;">
         <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem;">景點介紹與特色亮點</h4>
@@ -19721,6 +20090,26 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const addr = btn.dataset.address;
         if (addr) copyTextToClipboard(addr, `📋 已複製民宿地址：${addr}`);
+      });
+    });
+
+    modalContentEl.querySelectorAll('[data-action="copy-mc"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mc = btn.dataset.mapcode;
+        if (mc) {
+          const cleanCode = mc.trim();
+          copyTextToClipboard(cleanCode, `📋 已複製 MapCode：${cleanCode}`);
+          const origHtml = btn.innerHTML;
+          btn.innerHTML = `<span>✓ 已複製 ${escapeHtml(cleanCode)}</span>`;
+          btn.style.borderColor = 'var(--emerald)';
+          btn.style.color = 'var(--emerald)';
+          setTimeout(() => {
+            btn.innerHTML = origHtml;
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 1600);
+        }
       });
     });
 
