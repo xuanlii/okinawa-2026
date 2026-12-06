@@ -10413,6 +10413,152 @@ body {
   line-height: 1.48;
 }
 
+.taxfree-gemini-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.taxfree-gemini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.taxfree-gemini-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.taxfree-gemini-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.taxfree-gemini-desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.taxfree-gemini-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.taxfree-gemini-step {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.taxfree-gemini-step strong {
+  color: var(--primary);
+}
+
+.taxfree-prompt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.65rem;
+}
+
+.taxfree-prompt-tab {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.taxfree-prompt-tab.active {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border-color: var(--btn-indigo-bg);
+}
+
+.taxfree-prompt-box {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.taxfree-gemini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+
+.btn-taxfree-copy,
+.btn-taxfree-gemini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-taxfree-copy {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-taxfree-copy:hover {
+  background: var(--btn-indigo-hover);
+}
+
+.btn-taxfree-gemini {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-taxfree-gemini:hover {
+  border-color: var(--primary);
+}
+
 [data-theme="dark"] .shopping-taxapp-badge,
 [data-theme="dark"] .taxfree-reform-badge,
 [data-theme="dark"] .taxfree-special-badge {
@@ -10428,7 +10574,8 @@ body {
   .taxfree-reform-cols,
   .taxfree-apps-grid,
   .taxfree-steps-grid,
-  .taxfree-special-grid {
+  .taxfree-special-grid,
+  .taxfree-gemini-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -10437,7 +10584,10 @@ body {
   .shopping-taxapp-actions,
   .btn-taxapp-primary,
   .btn-taxapp-guide,
-  .taxfree-live-banner .btn-taxapp-hero {
+  .taxfree-live-banner .btn-taxapp-hero,
+  .taxfree-gemini-actions,
+  .btn-taxfree-copy,
+  .btn-taxfree-gemini {
     width: 100%;
   }
 }

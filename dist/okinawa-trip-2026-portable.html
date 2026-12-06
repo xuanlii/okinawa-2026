@@ -10439,6 +10439,152 @@ body {
   line-height: 1.48;
 }
 
+.taxfree-gemini-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.taxfree-gemini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.taxfree-gemini-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.taxfree-gemini-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.taxfree-gemini-desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.taxfree-gemini-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.taxfree-gemini-step {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.taxfree-gemini-step strong {
+  color: var(--primary);
+}
+
+.taxfree-prompt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.65rem;
+}
+
+.taxfree-prompt-tab {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.taxfree-prompt-tab.active {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border-color: var(--btn-indigo-bg);
+}
+
+.taxfree-prompt-box {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.taxfree-gemini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.75rem;
+}
+
+.btn-taxfree-copy,
+.btn-taxfree-gemini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-taxfree-copy {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-taxfree-copy:hover {
+  background: var(--btn-indigo-hover);
+}
+
+.btn-taxfree-gemini {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-taxfree-gemini:hover {
+  border-color: var(--primary);
+}
+
 [data-theme="dark"] .shopping-taxapp-badge,
 [data-theme="dark"] .taxfree-reform-badge,
 [data-theme="dark"] .taxfree-special-badge {
@@ -10454,7 +10600,8 @@ body {
   .taxfree-reform-cols,
   .taxfree-apps-grid,
   .taxfree-steps-grid,
-  .taxfree-special-grid {
+  .taxfree-special-grid,
+  .taxfree-gemini-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -10463,7 +10610,10 @@ body {
   .shopping-taxapp-actions,
   .btn-taxapp-primary,
   .btn-taxapp-guide,
-  .taxfree-live-banner .btn-taxapp-hero {
+  .taxfree-live-banner .btn-taxapp-hero,
+  .taxfree-gemini-actions,
+  .btn-taxfree-copy,
+  .btn-taxfree-gemini {
     width: 100%;
   }
 }
@@ -16480,7 +16630,18 @@ const TAX_FREE_APPS_GUIDE = {
       "title": "入關後免再排隊・坐等入帳",
       "detail": "通過稅關判定後系統自動回傳給 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund，約 3–14 個工作天自動退刷回原設定卡片。"
     }
-  ]
+  ],
+  "geminiPrompt": {
+    "title": "🤖 Gemini 專用退稅收據照片整理咒語（最完整退稅精算版）",
+    "subtitle": "一次上傳所有沖繩購物收據、明細與免稅單照片給 Gemini，自動辨識金額、診斷怎麼湊單或選對退稅 App 才能退到最完整稅金，並直接產出可貼回「沖繩退稅管家 App」一鍵匯入的資料！",
+    "steps": [
+      "點下方「📋 一鍵複製 Gemini 咒語」",
+      "打開 Gemini（手機 App 或網頁版），把這趟所有收據／免稅單照片批次上傳＋貼上咒語送出",
+      "看完 Gemini 整理的最完整退稅建議後，複製回覆最末端的 JSON 區塊貼回退稅管家即可自動分類歸檔"
+    ],
+    "fullPrompt": "你現在是專精「日本 2026/11/01 免稅先付後退新制（リファンド方式）」的沖繩旅遊退稅精算師。請仔細閱讀我上傳的所有購物收據、發票與免稅受付明細照片，協助我整理並規劃出「能退到最完整稅金、手續費損耗最低、海關檢查絕對不出錯」的實戰方案。\n\n【本次行程與 2026/11 新制基準】\n1. 行程日期：2026/12/12（Day 1）至 2026/12/16（Day 5，15:27 Toyota 那霸機場還車，18:15 班機起飛）。\n2. 退稅制度：門市先付含稅價（一般品 10%、食品飲料 8%），同店同日合計未稅滿 ¥5,000（約含稅 ¥5,500 / ¥5,400）即可辦理；一般品與消耗品已合併計算，無 ¥50 萬上限、無透明防拆袋，但 90 天內不可在日本境內拆封使用。\n3. 沖繩主要商店與退稅公司手續費基準：\n   - jtaxrefund（J-TaxRefund 免裝網頁）：唐吉訶德 0%、札幌藥妝 0–1%、松本清約 0.33%、GU 約 1%。\n   - globaltaxfree（GLOBAL TAX FREE / Planet）：SAN-A 浦添 PARCO CITY 1F 櫃台（可彙整當日專櫃發票）、AEON 那霸店、Sports Depo 約 1.5%；UNIQLO 約 1%。\n   - globalblue（Global Blue App）：約 1.55%–2.3%（強烈建議綁 JCB 卡退日元原幣，避開 Visa/MC DCC 匯差）。\n   - pievat（PIE VAT App）：約 1.5%–2.0%（須在購買當日 23:59 前拍照上傳申請）。\n   - jprefund（JPrefund / SmartDetax 20 碼 TX ID）：約 0.1%–0.5% 或固定扣 ¥320（例如 3COINS+plus，建議湊未稅 ¥8,000 以上才划算）。\n   - 特殊例外：Day 4 DFS Okinawa 為保稅直購機場提貨（不走先付後退、不扣手續費，勿計入退稅明細）；Day 2 COSTCO 南城無外國旅客退稅（若出現 COSTCO 收據請獨立列出提醒「無退稅」，不要計入 JSON 退稅總額）。\n\n【請你依序輸出以下 5 個部分（使用繁體中文）】\n一、逐張收據 OCR 辨識總表：\n   - 欄位：收據編號｜日期與對應行程日｜商店名稱｜10%含稅額(¥)｜8%含稅額(¥)｜未稅總額(¥)｜原始稅額(¥)｜所屬退稅 App／公司｜是否已達同店同日未稅 ¥5,000｜TX ID／備註。\n   - 若收據有模糊、反光、切邊或看不出 8%/10% 拆分的項目，請明確標記【需補拍確認】。\n二、「退到最完整稅金」優化戰術檢查：\n   - 檢查是否有同商場／同店同日未滿未稅 ¥5,000 但可合併湊單（特別提醒 PARCO CITY 各專櫃統一至 1F 免稅櫃台合算），算出「還差幾日圓達標」。\n   - 檢查是否有固定手續費不划算的小額單（如 3COINS 固定扣 ¥320 卻買不到 ¥8,000）、或可改走 0% J-TaxRefund 的採買建議。\n   - 檢查是否已過期／當日限時（PIE VAT 當晚上傳期限）、提醒綁定 JCB 原幣退還、切勿去那霸機場現金退稅機換現鈔。\n三、按退稅公司 App 分類淨退稅加總表：\n   - 依 J-TaxRefund / GLOBAL TAX FREE / Global Blue / PIE VAT / JPrefund / 其他，列出筆數、含稅消費合計、原始稅額合計、預估扣平台手續費、實領淨退稅（¥ 與 NT$，以 1 ¥ = 0.215 NT$ 估算）。\n四、Day 5 那霸機場託運前最終核對清單：\n   - 條列本次所有退稅商品託運前必掃 Visit Japan Web / KIOSK 護照綠燈注意點與可能須隨身／不密封備查品項。\n五、「沖繩 2026 退稅收據管家」一鍵匯入專用 JSON（請嚴格遵守格式放在回覆最末端）：\n   - 請輸出單一個 ```json ... ``` 程式碼區塊（只包含有資格辦先付後退的收據，排除 COSTCO 與 DFS）：\n```json\n{\n  \"receipts\": [\n    {\n      \"store\": \"商店名稱\",\n      \"day\": \"Day 4 (12/15)\",\n      \"operator\": \"jtaxrefund\",\n      \"status\": \"pending\",\n      \"amount10\": 22000,\n      \"amount8\": 10800,\n      \"feeMode\": \"pct\",\n      \"feeVal\": 0,\n      \"txId\": \"若照片看得到請填寫否則留空\",\n      \"note\": \"優化建議或付款卡別備註\"\n    }\n  ]\n}\n```\n- 格式規範：\n  1. day 僅能填：\"Day 1 (12/12)\"、\"Day 2 (12/13)\"、\"Day 3 (12/14)\"、\"Day 4 (12/15)\"、\"Day 5 (12/16)\"。\n  2. operator 僅能填：\"jtaxrefund\"、\"globaltaxfree\"、\"globalblue\"、\"pievat\"、\"jprefund\"、\"other\"。\n  3. status 僅能填：\"pending\"（尚未在平台登記）、\"uploaded\"（照片已看到條碼/TX ID 或已完成登記）、\"verified\"（已過海關確認）。\n  4. feeMode 僅能填：\"pct\"（未稅額百分比，例如 1.5 表示 1.5%）或 \"fixed\"（固定日圓手續費，例如 320）。\n  5. amount10、amount8、feeVal 請填純數字（不要加 ¥ 或逗號）。",
+    "quickPrompt": "請幫我辨識這幾張沖繩購物收據照片（適用 2026/11 日本先付後退免稅新制：一般品 10%、食品飲料 8%，同店同日未稅滿 ¥5,000 可退，一般品與消耗品已合併無上限）。\n\n請列出：\n1. 每張收據的店名、10%/8% 含稅額、未稅額、原始稅額，以及應歸屬哪家退稅平台（J-TaxRefund 0–1%／GLOBAL TAX FREE 1–1.5%／Global Blue 1.55–2.3%／PIE VAT 1.5–2%／JPrefund TX ID；另外 DFS 免走 App、COSTCO 無退稅請直接剔除）。\n2. 怎麼退才能退到最完整稅金：\n   - 哪些還沒湊滿未稅 ¥5,000（差幾日圓？哪幾張可在 PARCO CITY 1F 櫃台同日合算？）\n   - 哪些固定手續費太貴不划算（如 3COINS 固定扣 ¥320），或哪幾張一定要在當日 23:59 前上傳 PIE VAT\n   - 總結目前全部可實領的預估淨退稅金額（¥ 與 NT$，匯率 0.215），並提醒 Day 5 那霸機場託運行李前要掃 KIOSK / Visit Japan Web 綠燈、優先綁 JCB 卡避開 DCC 與機場換現機匯差。"
+  }
 };
 
 </script>
@@ -18776,150 +18937,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function readLocalTaxRefundSummary() {
-    let count = 0;
-    let totalNet = 0;
-    let totalSpent = 0;
-    let fxRate = 0.215;
-    try {
-      const sRaw = safeStorageGet('okinawa_tax_refund_settings_v1');
-      if (sRaw) {
-        const parsedSet = JSON.parse(sRaw);
-        if (parsedSet && typeof parsedSet.fxRate === 'number' && parsedSet.fxRate > 0) {
-          fxRate = parsedSet.fxRate;
-        }
-      }
-      const rRaw = safeStorageGet('okinawa_tax_refund_receipts_v1');
-      if (rRaw) {
-        const list = JSON.parse(rRaw);
-        if (Array.isArray(list)) {
-          count = list.length;
-          list.forEach(r => {
-            const a10 = Math.max(0, Math.round(Number(r.amount10) || 0));
-            const a8 = Math.max(0, Math.round(Number(r.amount8) || 0));
-            const tax10 = Math.floor((a10 * 10) / 110);
-            const tax8 = Math.floor((a8 * 8) / 108);
-            const grossTax = tax10 + tax8;
-            const spent = a10 + a8;
-            const taxExcl = (a10 - tax10) + (a8 - tax8);
-            const feeVal = Math.max(0, Number(r.feeVal) || 0);
-            const feeYen = r.feeMode === 'fixed'
-              ? (spent > 0 ? Math.round(feeVal) : 0)
-              : Math.round((taxExcl * feeVal) / 100);
-            totalSpent += spent;
-            totalNet += Math.max(0, grossTax - feeYen);
-          });
-        }
-      }
-    } catch (e) {}
-    return {
-      count,
-      totalNet,
-      totalSpent,
-      totalTwd: Math.round(totalNet * fxRate)
-    };
-  }
-
-  function updateShoppingTaxAppSummary() {
-    const el = document.getElementById('shopping-taxapp-live-summary');
-    if (!el) return;
-    const summary = readLocalTaxRefundSummary();
-    if (summary.count > 0) {
-      el.innerHTML = `目前退稅管家已收錄 <strong>${summary.count} 張收據</strong>，預估實領淨退稅 <strong>¥${summary.totalNet.toLocaleString('en-US')}</strong>（約 NT$ ${summary.totalTwd.toLocaleString('en-US')}）`;
-    } else {
-      el.textContent = '支援拍照上傳收據・按 6 大退稅公司歸檔・扣除手續費自動試算實領退稅總額';
-    }
-  }
-
-  function renderTaxFreeGuideBoard() {
-    updateShoppingTaxAppSummary();
-    const board = document.getElementById('taxfree-guide-board');
-    if (!board || typeof TAX_FREE_APPS_GUIDE === 'undefined') return;
-
-    const guide = TAX_FREE_APPS_GUIDE;
-    const ref = guide.reformSummary || {};
-    const live = readLocalTaxRefundSummary();
-
-    const keyChangesHtml = (ref.keyChanges || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-    const paymentTipsHtml = (ref.paymentTips || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-
-    const appCardsHtml = (guide.apps || []).map(app => `
-      <article class="taxfree-app-card is-${escapeHtml(app.badgeColor || 'blue')}">
-        <div class="taxfree-app-head">
-          <div>
-            <span class="taxfree-app-cat">${escapeHtml(app.category)}</span>
-            <h4 class="taxfree-app-name">${escapeHtml(app.name)}</h4>
-          </div>
-          <span class="taxfree-app-fee">${escapeHtml(app.feeRateText)}</span>
-        </div>
-        <div class="taxfree-app-row"><strong>支援方式：</strong>${escapeHtml(app.platform)}</div>
-        <div class="taxfree-app-row"><strong>本趟適用門市：</strong>${escapeHtml(app.tripStops)}</div>
-        <div class="taxfree-app-row"><strong>操作步驟：</strong>${escapeHtml(app.howToUse)}</div>
-        <div class="taxfree-app-tip">💡 ${escapeHtml(app.prosTips)}</div>
-      </article>
-    `).join('');
-
-    const specialHtml = (guide.specialStoreNotes || []).map(note => `
-      <div class="taxfree-special-item">
-        <div class="taxfree-special-head">
-          <strong>${escapeHtml(note.store)}</strong>
-          <span class="taxfree-special-badge">${escapeHtml(note.status)}</span>
-        </div>
-        <p>${escapeHtml(note.detail)}</p>
-      </div>
-    `).join('');
-
-    const stepsHtml = (guide.nahaAirportSteps || []).map(st => `
-      <div class="taxfree-step-card">
-        <span class="taxfree-step-num">STEP ${escapeHtml(st.step)}</span>
-        <h5 class="taxfree-step-title">${escapeHtml(st.title)}</h5>
-        <p class="taxfree-step-desc">${escapeHtml(st.detail)}</p>
-      </div>
-    `).join('');
-
-    board.innerHTML = `
-      <div class="taxfree-live-banner">
-        <div class="taxfree-live-copy">
-          <div class="taxfree-live-tag">🧾 退稅收據整理 App（與本機收據資料即時同步）</div>
-          <h3 class="taxfree-live-title">
-            ${live.count > 0
-              ? `已歸檔 ${live.count} 張收據 · 預估實領 ¥${live.totalNet.toLocaleString('en-US')}（約 NT$ ${live.totalTwd.toLocaleString('en-US')}）`
-              : '上傳沖繩戰利品收據照片・分類各退稅公司 App・試算實領稅金'}
-          </h3>
-          <p class="taxfree-live-desc">依 2026/11 日本新制先付後退公式計算（10% 一般品＋8% 食品飲料，並可依 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund 扣除實際手續費）。</p>
-        </div>
-        <a href="./tax-refund-app.html" class="btn-taxapp-hero">📱 立即開啟退稅收據管家 App ➔</a>
-      </div>
-
-      <div class="taxfree-reform-box">
-        <div class="taxfree-reform-head">
-          <span class="taxfree-reform-badge">${escapeHtml(ref.badge || '2026/11 新制')}</span>
-          <h4>${escapeHtml(ref.ruleName || '')}（${escapeHtml(ref.effectiveDate || '')}）</h4>
-        </div>
-        <p class="taxfree-threshold-note">📌 <strong>${escapeHtml(ref.thresholdNote || '')}</strong></p>
-        <div class="taxfree-reform-cols">
-          <div>
-            <h5>🔄 現場退稅＆打包規則變動</h5>
-            <ul>${keyChangesHtml}</ul>
-          </div>
-          <div>
-            <h5>💳 選卡與避坑防呆建議</h5>
-            <ul>${paymentTipsHtml}</ul>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="taxfree-section-sub">📱 本趟沖繩必備 6 大退稅 App 與退稅公司比較</h3>
-      <div class="taxfree-apps-grid">${appCardsHtml}</div>
-
-      <h3 class="taxfree-section-sub">🛫 Day 5 那霸機場出境海關 4 步驟（託運行李前必看）</h3>
-      <div class="taxfree-steps-grid">${stepsHtml}</div>
-
-      <h3 class="taxfree-section-sub">⚠️ 特殊門市規則＆避坑提醒（DFS／COSTCO／機場換現機）</h3>
-      <div class="taxfree-special-grid">${specialHtml}</div>
-    `;
-  }
-
   function renderTimeline() {
     const listContainer = document.getElementById('timeline-items-list');
     const bannerContainer = document.getElementById('active-day-banner');
@@ -19430,150 +19447,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
-  }
-
-  function readLocalTaxRefundSummary() {
-    let count = 0;
-    let totalNet = 0;
-    let totalSpent = 0;
-    let fxRate = 0.215;
-    try {
-      const sRaw = safeStorageGet('okinawa_tax_refund_settings_v1');
-      if (sRaw) {
-        const parsedSet = JSON.parse(sRaw);
-        if (parsedSet && typeof parsedSet.fxRate === 'number' && parsedSet.fxRate > 0) {
-          fxRate = parsedSet.fxRate;
-        }
-      }
-      const rRaw = safeStorageGet('okinawa_tax_refund_receipts_v1');
-      if (rRaw) {
-        const list = JSON.parse(rRaw);
-        if (Array.isArray(list)) {
-          count = list.length;
-          list.forEach(r => {
-            const a10 = Math.max(0, Math.round(Number(r.amount10) || 0));
-            const a8 = Math.max(0, Math.round(Number(r.amount8) || 0));
-            const tax10 = Math.floor((a10 * 10) / 110);
-            const tax8 = Math.floor((a8 * 8) / 108);
-            const grossTax = tax10 + tax8;
-            const spent = a10 + a8;
-            const taxExcl = (a10 - tax10) + (a8 - tax8);
-            const feeVal = Math.max(0, Number(r.feeVal) || 0);
-            const feeYen = r.feeMode === 'fixed'
-              ? (spent > 0 ? Math.round(feeVal) : 0)
-              : Math.round((taxExcl * feeVal) / 100);
-            totalSpent += spent;
-            totalNet += Math.max(0, grossTax - feeYen);
-          });
-        }
-      }
-    } catch (e) {}
-    return {
-      count,
-      totalNet,
-      totalSpent,
-      totalTwd: Math.round(totalNet * fxRate)
-    };
-  }
-
-  function updateShoppingTaxAppSummary() {
-    const el = document.getElementById('shopping-taxapp-live-summary');
-    if (!el) return;
-    const summary = readLocalTaxRefundSummary();
-    if (summary.count > 0) {
-      el.innerHTML = `目前退稅管家已收錄 <strong>${summary.count} 張收據</strong>，預估實領淨退稅 <strong>¥${summary.totalNet.toLocaleString('en-US')}</strong>（約 NT$ ${summary.totalTwd.toLocaleString('en-US')}）`;
-    } else {
-      el.textContent = '支援拍照上傳收據・按 6 大退稅公司歸檔・扣除手續費自動試算實領退稅總額';
-    }
-  }
-
-  function renderTaxFreeGuideBoard() {
-    updateShoppingTaxAppSummary();
-    const board = document.getElementById('taxfree-guide-board');
-    if (!board || typeof TAX_FREE_APPS_GUIDE === 'undefined') return;
-
-    const guide = TAX_FREE_APPS_GUIDE;
-    const ref = guide.reformSummary || {};
-    const live = readLocalTaxRefundSummary();
-
-    const keyChangesHtml = (ref.keyChanges || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-    const paymentTipsHtml = (ref.paymentTips || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-
-    const appCardsHtml = (guide.apps || []).map(app => `
-      <article class="taxfree-app-card is-${escapeHtml(app.badgeColor || 'blue')}">
-        <div class="taxfree-app-head">
-          <div>
-            <span class="taxfree-app-cat">${escapeHtml(app.category)}</span>
-            <h4 class="taxfree-app-name">${escapeHtml(app.name)}</h4>
-          </div>
-          <span class="taxfree-app-fee">${escapeHtml(app.feeRateText)}</span>
-        </div>
-        <div class="taxfree-app-row"><strong>支援方式：</strong>${escapeHtml(app.platform)}</div>
-        <div class="taxfree-app-row"><strong>本趟適用門市：</strong>${escapeHtml(app.tripStops)}</div>
-        <div class="taxfree-app-row"><strong>操作步驟：</strong>${escapeHtml(app.howToUse)}</div>
-        <div class="taxfree-app-tip">💡 ${escapeHtml(app.prosTips)}</div>
-      </article>
-    `).join('');
-
-    const specialHtml = (guide.specialStoreNotes || []).map(note => `
-      <div class="taxfree-special-item">
-        <div class="taxfree-special-head">
-          <strong>${escapeHtml(note.store)}</strong>
-          <span class="taxfree-special-badge">${escapeHtml(note.status)}</span>
-        </div>
-        <p>${escapeHtml(note.detail)}</p>
-      </div>
-    `).join('');
-
-    const stepsHtml = (guide.nahaAirportSteps || []).map(st => `
-      <div class="taxfree-step-card">
-        <span class="taxfree-step-num">STEP ${escapeHtml(st.step)}</span>
-        <h5 class="taxfree-step-title">${escapeHtml(st.title)}</h5>
-        <p class="taxfree-step-desc">${escapeHtml(st.detail)}</p>
-      </div>
-    `).join('');
-
-    board.innerHTML = `
-      <div class="taxfree-live-banner">
-        <div class="taxfree-live-copy">
-          <div class="taxfree-live-tag">🧾 退稅收據整理 App（與本機收據資料即時同步）</div>
-          <h3 class="taxfree-live-title">
-            ${live.count > 0
-              ? `已歸檔 ${live.count} 張收據 · 預估實領 ¥${live.totalNet.toLocaleString('en-US')}（約 NT$ ${live.totalTwd.toLocaleString('en-US')}）`
-              : '上傳沖繩戰利品收據照片・分類各退稅公司 App・試算實領稅金'}
-          </h3>
-          <p class="taxfree-live-desc">依 2026/11 日本新制先付後退公式計算（10% 一般品＋8% 食品飲料，並可依 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund 扣除實際手續費）。</p>
-        </div>
-        <a href="./tax-refund-app.html" class="btn-taxapp-hero">📱 立即開啟退稅收據管家 App ➔</a>
-      </div>
-
-      <div class="taxfree-reform-box">
-        <div class="taxfree-reform-head">
-          <span class="taxfree-reform-badge">${escapeHtml(ref.badge || '2026/11 新制')}</span>
-          <h4>${escapeHtml(ref.ruleName || '')}（${escapeHtml(ref.effectiveDate || '')}）</h4>
-        </div>
-        <p class="taxfree-threshold-note">📌 <strong>${escapeHtml(ref.thresholdNote || '')}</strong></p>
-        <div class="taxfree-reform-cols">
-          <div>
-            <h5>🔄 現場退稅＆打包規則變動</h5>
-            <ul>${keyChangesHtml}</ul>
-          </div>
-          <div>
-            <h5>💳 選卡與避坑防呆建議</h5>
-            <ul>${paymentTipsHtml}</ul>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="taxfree-section-sub">📱 本趟沖繩必備 6 大退稅 App 與退稅公司比較</h3>
-      <div class="taxfree-apps-grid">${appCardsHtml}</div>
-
-      <h3 class="taxfree-section-sub">🛫 Day 5 那霸機場出境海關 4 步驟（託運行李前必看）</h3>
-      <div class="taxfree-steps-grid">${stepsHtml}</div>
-
-      <h3 class="taxfree-section-sub">⚠️ 特殊門市規則＆避坑提醒（DFS／COSTCO／機場換現機）</h3>
-      <div class="taxfree-special-grid">${specialHtml}</div>
-    `;
   }
 
   function toggleFavorite(id) {
@@ -22232,6 +22105,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const guide = TAX_FREE_APPS_GUIDE;
     const ref = guide.reformSummary || {};
     const live = readLocalTaxRefundSummary();
+    const gp = guide.geminiPrompt || {};
+    const gpSteps = Array.isArray(gp.steps) ? gp.steps : [];
 
     const keyChangesHtml = (ref.keyChanges || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
     const paymentTipsHtml = (ref.paymentTips || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
@@ -22270,6 +22145,10 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
 
+    const geminiStepsHtml = gpSteps.map((s, idx) => `
+      <div class="taxfree-gemini-step"><strong>STEP ${idx + 1}</strong><br>${escapeHtml(s)}</div>
+    `).join('');
+
     board.innerHTML = `
       <div class="taxfree-live-banner">
         <div class="taxfree-live-copy">
@@ -22283,6 +22162,27 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <a href="./tax-refund-app.html" class="btn-taxapp-hero">📱 立即開啟退稅收據管家 App ➔</a>
       </div>
+
+      ${gp.fullPrompt ? `
+      <div class="taxfree-gemini-card">
+        <div class="taxfree-gemini-head">
+          <h4>${escapeHtml(gp.title || '🤖 Gemini 專用退稅收據照片整理咒語')}</h4>
+          <span class="taxfree-gemini-badge">批次拍照整理＋最佳退稅方案</span>
+        </div>
+        <p class="taxfree-gemini-desc">${escapeHtml(gp.subtitle || '')}</p>
+        <div class="taxfree-gemini-steps">${geminiStepsHtml}</div>
+        <div class="taxfree-prompt-tabs" role="tablist" aria-label="Gemini 咒語版本選擇">
+          <button type="button" class="taxfree-prompt-tab active" data-gemini-mode="full" role="tab" aria-selected="true">✨ 完整精算＋匯入 App 版（推薦）</button>
+          <button type="button" class="taxfree-prompt-tab" data-gemini-mode="quick" role="tab" aria-selected="false">⚡ 純策略快速檢視版</button>
+        </div>
+        <pre class="taxfree-prompt-box" data-gemini-prompt-box>${escapeHtml(gp.fullPrompt)}</pre>
+        <div class="taxfree-gemini-actions">
+          <button type="button" class="btn-taxfree-copy" data-action="copy-gemini-prompt">📋 一鍵複製 Gemini 咒語</button>
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn-taxfree-gemini">🚀 前往 Gemini 上傳照片 ↗</a>
+          <a href="./tax-refund-app.html#gemini-prompt-section" class="btn-taxfree-gemini">📥 前往退稅管家貼上匯入 ➔</a>
+        </div>
+      </div>
+      ` : ''}
 
       <div class="taxfree-reform-box">
         <div class="taxfree-reform-head">
@@ -22311,6 +22211,56 @@ document.addEventListener('DOMContentLoaded', () => {
       <h3 class="taxfree-section-sub">⚠️ 特殊門市規則＆避坑提醒（DFS／COSTCO／機場換現機）</h3>
       <div class="taxfree-special-grid">${specialHtml}</div>
     `;
+
+    if (gp.fullPrompt) {
+      let currentPromptMode = 'full';
+      const promptPre = board.querySelector('[data-gemini-prompt-box]');
+      board.querySelectorAll('[data-gemini-mode]').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          currentPromptMode = tabBtn.dataset.geminiMode === 'quick' ? 'quick' : 'full';
+          board.querySelectorAll('[data-gemini-mode]').forEach(other => {
+            const isAct = other === tabBtn;
+            if (other.classList) other.classList.toggle('active', isAct);
+            if (typeof other.setAttribute === 'function') other.setAttribute('aria-selected', isAct ? 'true' : 'false');
+          });
+          if (promptPre) {
+            promptPre.textContent = currentPromptMode === 'quick' ? (gp.quickPrompt || gp.fullPrompt) : gp.fullPrompt;
+          }
+        });
+      });
+
+      const copyPromptBtn = board.querySelector('[data-action="copy-gemini-prompt"]');
+      if (copyPromptBtn) {
+        copyPromptBtn.addEventListener('click', async () => {
+          const textToCopy = currentPromptMode === 'quick' ? (gp.quickPrompt || gp.fullPrompt) : gp.fullPrompt;
+          let copied = false;
+          if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+              await navigator.clipboard.writeText(textToCopy);
+              copied = true;
+            } catch (e) {}
+          }
+          if (!copied && typeof document !== 'undefined' && typeof document.createElement === 'function') {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = textToCopy;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.top = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand('copy');
+              ta.remove();
+            } catch (e) {}
+          }
+          if (copied) {
+            const orig = copyPromptBtn.textContent;
+            copyPromptBtn.textContent = '✅ 已複製咒語！請開啟 Gemini 貼上';
+            setTimeout(() => { copyPromptBtn.textContent = orig; }, 2400);
+          }
+        });
+      }
+    }
   }
 
   function jumpToShoppingForSpot(spotId) {
@@ -23168,150 +23118,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function readLocalTaxRefundSummary() {
-    let count = 0;
-    let totalNet = 0;
-    let totalSpent = 0;
-    let fxRate = 0.215;
-    try {
-      const sRaw = safeStorageGet('okinawa_tax_refund_settings_v1');
-      if (sRaw) {
-        const parsedSet = JSON.parse(sRaw);
-        if (parsedSet && typeof parsedSet.fxRate === 'number' && parsedSet.fxRate > 0) {
-          fxRate = parsedSet.fxRate;
-        }
-      }
-      const rRaw = safeStorageGet('okinawa_tax_refund_receipts_v1');
-      if (rRaw) {
-        const list = JSON.parse(rRaw);
-        if (Array.isArray(list)) {
-          count = list.length;
-          list.forEach(r => {
-            const a10 = Math.max(0, Math.round(Number(r.amount10) || 0));
-            const a8 = Math.max(0, Math.round(Number(r.amount8) || 0));
-            const tax10 = Math.floor((a10 * 10) / 110);
-            const tax8 = Math.floor((a8 * 8) / 108);
-            const grossTax = tax10 + tax8;
-            const spent = a10 + a8;
-            const taxExcl = (a10 - tax10) + (a8 - tax8);
-            const feeVal = Math.max(0, Number(r.feeVal) || 0);
-            const feeYen = r.feeMode === 'fixed'
-              ? (spent > 0 ? Math.round(feeVal) : 0)
-              : Math.round((taxExcl * feeVal) / 100);
-            totalSpent += spent;
-            totalNet += Math.max(0, grossTax - feeYen);
-          });
-        }
-      }
-    } catch (e) {}
-    return {
-      count,
-      totalNet,
-      totalSpent,
-      totalTwd: Math.round(totalNet * fxRate)
-    };
-  }
-
-  function updateShoppingTaxAppSummary() {
-    const el = document.getElementById('shopping-taxapp-live-summary');
-    if (!el) return;
-    const summary = readLocalTaxRefundSummary();
-    if (summary.count > 0) {
-      el.innerHTML = `目前退稅管家已收錄 <strong>${summary.count} 張收據</strong>，預估實領淨退稅 <strong>¥${summary.totalNet.toLocaleString('en-US')}</strong>（約 NT$ ${summary.totalTwd.toLocaleString('en-US')}）`;
-    } else {
-      el.textContent = '支援拍照上傳收據・按 6 大退稅公司歸檔・扣除手續費自動試算實領退稅總額';
-    }
-  }
-
-  function renderTaxFreeGuideBoard() {
-    updateShoppingTaxAppSummary();
-    const board = document.getElementById('taxfree-guide-board');
-    if (!board || typeof TAX_FREE_APPS_GUIDE === 'undefined') return;
-
-    const guide = TAX_FREE_APPS_GUIDE;
-    const ref = guide.reformSummary || {};
-    const live = readLocalTaxRefundSummary();
-
-    const keyChangesHtml = (ref.keyChanges || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-    const paymentTipsHtml = (ref.paymentTips || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-
-    const appCardsHtml = (guide.apps || []).map(app => `
-      <article class="taxfree-app-card is-${escapeHtml(app.badgeColor || 'blue')}">
-        <div class="taxfree-app-head">
-          <div>
-            <span class="taxfree-app-cat">${escapeHtml(app.category)}</span>
-            <h4 class="taxfree-app-name">${escapeHtml(app.name)}</h4>
-          </div>
-          <span class="taxfree-app-fee">${escapeHtml(app.feeRateText)}</span>
-        </div>
-        <div class="taxfree-app-row"><strong>支援方式：</strong>${escapeHtml(app.platform)}</div>
-        <div class="taxfree-app-row"><strong>本趟適用門市：</strong>${escapeHtml(app.tripStops)}</div>
-        <div class="taxfree-app-row"><strong>操作步驟：</strong>${escapeHtml(app.howToUse)}</div>
-        <div class="taxfree-app-tip">💡 ${escapeHtml(app.prosTips)}</div>
-      </article>
-    `).join('');
-
-    const specialHtml = (guide.specialStoreNotes || []).map(note => `
-      <div class="taxfree-special-item">
-        <div class="taxfree-special-head">
-          <strong>${escapeHtml(note.store)}</strong>
-          <span class="taxfree-special-badge">${escapeHtml(note.status)}</span>
-        </div>
-        <p>${escapeHtml(note.detail)}</p>
-      </div>
-    `).join('');
-
-    const stepsHtml = (guide.nahaAirportSteps || []).map(st => `
-      <div class="taxfree-step-card">
-        <span class="taxfree-step-num">STEP ${escapeHtml(st.step)}</span>
-        <h5 class="taxfree-step-title">${escapeHtml(st.title)}</h5>
-        <p class="taxfree-step-desc">${escapeHtml(st.detail)}</p>
-      </div>
-    `).join('');
-
-    board.innerHTML = `
-      <div class="taxfree-live-banner">
-        <div class="taxfree-live-copy">
-          <div class="taxfree-live-tag">🧾 退稅收據整理 App（與本機收據資料即時同步）</div>
-          <h3 class="taxfree-live-title">
-            ${live.count > 0
-              ? `已歸檔 ${live.count} 張收據 · 預估實領 ¥${live.totalNet.toLocaleString('en-US')}（約 NT$ ${live.totalTwd.toLocaleString('en-US')}）`
-              : '上傳沖繩戰利品收據照片・分類各退稅公司 App・試算實領稅金'}
-          </h3>
-          <p class="taxfree-live-desc">依 2026/11 日本新制先付後退公式計算（10% 一般品＋8% 食品飲料，並可依 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund 扣除實際手續費）。</p>
-        </div>
-        <a href="./tax-refund-app.html" class="btn-taxapp-hero">📱 立即開啟退稅收據管家 App ➔</a>
-      </div>
-
-      <div class="taxfree-reform-box">
-        <div class="taxfree-reform-head">
-          <span class="taxfree-reform-badge">${escapeHtml(ref.badge || '2026/11 新制')}</span>
-          <h4>${escapeHtml(ref.ruleName || '')}（${escapeHtml(ref.effectiveDate || '')}）</h4>
-        </div>
-        <p class="taxfree-threshold-note">📌 <strong>${escapeHtml(ref.thresholdNote || '')}</strong></p>
-        <div class="taxfree-reform-cols">
-          <div>
-            <h5>🔄 現場退稅＆打包規則變動</h5>
-            <ul>${keyChangesHtml}</ul>
-          </div>
-          <div>
-            <h5>💳 選卡與避坑防呆建議</h5>
-            <ul>${paymentTipsHtml}</ul>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="taxfree-section-sub">📱 本趟沖繩必備 6 大退稅 App 與退稅公司比較</h3>
-      <div class="taxfree-apps-grid">${appCardsHtml}</div>
-
-      <h3 class="taxfree-section-sub">🛫 Day 5 那霸機場出境海關 4 步驟（託運行李前必看）</h3>
-      <div class="taxfree-steps-grid">${stepsHtml}</div>
-
-      <h3 class="taxfree-section-sub">⚠️ 特殊門市規則＆避坑提醒（DFS／COSTCO／機場換現機）</h3>
-      <div class="taxfree-special-grid">${specialHtml}</div>
-    `;
-  }
-
   /* ==========================================================================
      Flight Selector & Dynamic Time Sync Module (華航/星宇/長榮)
      ========================================================================== */
@@ -23592,150 +23398,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
-  }
-
-  function readLocalTaxRefundSummary() {
-    let count = 0;
-    let totalNet = 0;
-    let totalSpent = 0;
-    let fxRate = 0.215;
-    try {
-      const sRaw = safeStorageGet('okinawa_tax_refund_settings_v1');
-      if (sRaw) {
-        const parsedSet = JSON.parse(sRaw);
-        if (parsedSet && typeof parsedSet.fxRate === 'number' && parsedSet.fxRate > 0) {
-          fxRate = parsedSet.fxRate;
-        }
-      }
-      const rRaw = safeStorageGet('okinawa_tax_refund_receipts_v1');
-      if (rRaw) {
-        const list = JSON.parse(rRaw);
-        if (Array.isArray(list)) {
-          count = list.length;
-          list.forEach(r => {
-            const a10 = Math.max(0, Math.round(Number(r.amount10) || 0));
-            const a8 = Math.max(0, Math.round(Number(r.amount8) || 0));
-            const tax10 = Math.floor((a10 * 10) / 110);
-            const tax8 = Math.floor((a8 * 8) / 108);
-            const grossTax = tax10 + tax8;
-            const spent = a10 + a8;
-            const taxExcl = (a10 - tax10) + (a8 - tax8);
-            const feeVal = Math.max(0, Number(r.feeVal) || 0);
-            const feeYen = r.feeMode === 'fixed'
-              ? (spent > 0 ? Math.round(feeVal) : 0)
-              : Math.round((taxExcl * feeVal) / 100);
-            totalSpent += spent;
-            totalNet += Math.max(0, grossTax - feeYen);
-          });
-        }
-      }
-    } catch (e) {}
-    return {
-      count,
-      totalNet,
-      totalSpent,
-      totalTwd: Math.round(totalNet * fxRate)
-    };
-  }
-
-  function updateShoppingTaxAppSummary() {
-    const el = document.getElementById('shopping-taxapp-live-summary');
-    if (!el) return;
-    const summary = readLocalTaxRefundSummary();
-    if (summary.count > 0) {
-      el.innerHTML = `目前退稅管家已收錄 <strong>${summary.count} 張收據</strong>，預估實領淨退稅 <strong>¥${summary.totalNet.toLocaleString('en-US')}</strong>（約 NT$ ${summary.totalTwd.toLocaleString('en-US')}）`;
-    } else {
-      el.textContent = '支援拍照上傳收據・按 6 大退稅公司歸檔・扣除手續費自動試算實領退稅總額';
-    }
-  }
-
-  function renderTaxFreeGuideBoard() {
-    updateShoppingTaxAppSummary();
-    const board = document.getElementById('taxfree-guide-board');
-    if (!board || typeof TAX_FREE_APPS_GUIDE === 'undefined') return;
-
-    const guide = TAX_FREE_APPS_GUIDE;
-    const ref = guide.reformSummary || {};
-    const live = readLocalTaxRefundSummary();
-
-    const keyChangesHtml = (ref.keyChanges || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-    const paymentTipsHtml = (ref.paymentTips || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-
-    const appCardsHtml = (guide.apps || []).map(app => `
-      <article class="taxfree-app-card is-${escapeHtml(app.badgeColor || 'blue')}">
-        <div class="taxfree-app-head">
-          <div>
-            <span class="taxfree-app-cat">${escapeHtml(app.category)}</span>
-            <h4 class="taxfree-app-name">${escapeHtml(app.name)}</h4>
-          </div>
-          <span class="taxfree-app-fee">${escapeHtml(app.feeRateText)}</span>
-        </div>
-        <div class="taxfree-app-row"><strong>支援方式：</strong>${escapeHtml(app.platform)}</div>
-        <div class="taxfree-app-row"><strong>本趟適用門市：</strong>${escapeHtml(app.tripStops)}</div>
-        <div class="taxfree-app-row"><strong>操作步驟：</strong>${escapeHtml(app.howToUse)}</div>
-        <div class="taxfree-app-tip">💡 ${escapeHtml(app.prosTips)}</div>
-      </article>
-    `).join('');
-
-    const specialHtml = (guide.specialStoreNotes || []).map(note => `
-      <div class="taxfree-special-item">
-        <div class="taxfree-special-head">
-          <strong>${escapeHtml(note.store)}</strong>
-          <span class="taxfree-special-badge">${escapeHtml(note.status)}</span>
-        </div>
-        <p>${escapeHtml(note.detail)}</p>
-      </div>
-    `).join('');
-
-    const stepsHtml = (guide.nahaAirportSteps || []).map(st => `
-      <div class="taxfree-step-card">
-        <span class="taxfree-step-num">STEP ${escapeHtml(st.step)}</span>
-        <h5 class="taxfree-step-title">${escapeHtml(st.title)}</h5>
-        <p class="taxfree-step-desc">${escapeHtml(st.detail)}</p>
-      </div>
-    `).join('');
-
-    board.innerHTML = `
-      <div class="taxfree-live-banner">
-        <div class="taxfree-live-copy">
-          <div class="taxfree-live-tag">🧾 退稅收據整理 App（與本機收據資料即時同步）</div>
-          <h3 class="taxfree-live-title">
-            ${live.count > 0
-              ? `已歸檔 ${live.count} 張收據 · 預估實領 ¥${live.totalNet.toLocaleString('en-US')}（約 NT$ ${live.totalTwd.toLocaleString('en-US')}）`
-              : '上傳沖繩戰利品收據照片・分類各退稅公司 App・試算實領稅金'}
-          </h3>
-          <p class="taxfree-live-desc">依 2026/11 日本新制先付後退公式計算（10% 一般品＋8% 食品飲料，並可依 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund 扣除實際手續費）。</p>
-        </div>
-        <a href="./tax-refund-app.html" class="btn-taxapp-hero">📱 立即開啟退稅收據管家 App ➔</a>
-      </div>
-
-      <div class="taxfree-reform-box">
-        <div class="taxfree-reform-head">
-          <span class="taxfree-reform-badge">${escapeHtml(ref.badge || '2026/11 新制')}</span>
-          <h4>${escapeHtml(ref.ruleName || '')}（${escapeHtml(ref.effectiveDate || '')}）</h4>
-        </div>
-        <p class="taxfree-threshold-note">📌 <strong>${escapeHtml(ref.thresholdNote || '')}</strong></p>
-        <div class="taxfree-reform-cols">
-          <div>
-            <h5>🔄 現場退稅＆打包規則變動</h5>
-            <ul>${keyChangesHtml}</ul>
-          </div>
-          <div>
-            <h5>💳 選卡與避坑防呆建議</h5>
-            <ul>${paymentTipsHtml}</ul>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="taxfree-section-sub">📱 本趟沖繩必備 6 大退稅 App 與退稅公司比較</h3>
-      <div class="taxfree-apps-grid">${appCardsHtml}</div>
-
-      <h3 class="taxfree-section-sub">🛫 Day 5 那霸機場出境海關 4 步驟（託運行李前必看）</h3>
-      <div class="taxfree-steps-grid">${stepsHtml}</div>
-
-      <h3 class="taxfree-section-sub">⚠️ 特殊門市規則＆避坑提醒（DFS／COSTCO／機場換現機）</h3>
-      <div class="taxfree-special-grid">${specialHtml}</div>
-    `;
   }
 
   function openFlightModal() {
