@@ -4628,3 +4628,140 @@ const LOCAL_EVENTS_ADVISORY = [
     ]
   }
 ];
+
+const TAX_FREE_APPS_GUIDE = {
+  "reformSummary": {
+    "effectiveDate": "2026 年 11 月 1 日起全面實施",
+    "ruleName": "日本免稅新制「先付後退（リファンド方式 / Refund Method）」",
+    "badge": "2026/11 新制必看",
+    "thresholdNote": "單店同日未稅滿 ¥5,000（含稅 10% ¥5,500／8% ¥5,400）即可辦理，一般品與消耗品已合併計算。",
+    "keyChanges": [
+      "結帳先付含稅價（一般品 10%、食品飲料 8%），不再當場扣稅。",
+      "廢除「消耗品 ¥50 萬上限」與「透明免稅防拆密封袋」，但仍須保持未開封狀態並於 90 天內攜出日本。",
+      "出境當天於那霸機場託運行李前，完成「海關電腦判定」後方由各退稅公司撥款退還（扣除各社手續費後之淨額）。"
+    ],
+    "paymentTips": [
+      "能用 JCB 信用卡優先綁 JCB：多數平台以日元（JPY）原幣退還，避開 Visa / MasterCard 跨幣種（DCC）額外匯差或 1.1%–3.5% 手續費。",
+      "避開那霸機場現金退稅機：現場改領外幣現金通常額外收取 1.1%–10% 匯差及手續費，直接退回信用卡或銀行帳戶最划算。"
+    ]
+  },
+  "apps": [
+    {
+      "id": "vjw",
+      "name": "Visit Japan Web（VJW）",
+      "category": "官方必備入口",
+      "platform": "免安裝 Web（需用機場出發廳指定 Wi-Fi 或登入帳戶）",
+      "feeRateText": "0%（日本數位廳官方免費）",
+      "feeMode": "pct",
+      "defaultFeeValue": 0,
+      "badgeColor": "emerald",
+      "tripStops": "全行程所有免稅商店 ＋ Day 5 那霸機場出境審查前",
+      "howToUse": "行前先登錄護照與退稅資料產生專屬 QR Code；於機場連接出發廳指定 Wi-Fi 開啟「出境稅關檢查確認」或配合 KIOSK 護照機完成判定。",
+      "prosTips": "2026/11 新制核心入口：可預先綁定退稅帳號／確認海關綠燈判定，並集中管理免稅購買記錄。"
+    },
+    {
+      "id": "jtaxrefund",
+      "name": "J-TaxRefund",
+      "category": "免安裝網頁掃 QR",
+      "platform": "免下載 App（手機相機掃店員給的 QR Code 開啟網頁）",
+      "feeRateText": "唐吉訶德 0% ｜ 札幌藥妝 0–1% ｜ 松本清 約 0.33% ｜ GU 約 1%",
+      "feeMode": "pct",
+      "defaultFeeValue": 0,
+      "badgeColor": "blue",
+      "tripStops": "Day 4 國際通唐吉訶德、國際通札幌藥妝／松本清、Day 5 AEON 那霸 GU",
+      "howToUse": "於合作門市結帳含稅金額並出示護照後，掃描店家提供的 J-TaxRefund QR Code 綁定 Visa / MasterCard / JCB 或指定收款帳戶，出境核驗後自動撥款。",
+      "prosTips": "本次行程藥妝＆唐吉訶德最省手續費！唐吉訶德維持 0% 手續費（實拿完整 10%/8% 稅額），務必優先使用。"
+    },
+    {
+      "id": "globaltaxfree",
+      "name": "GLOBAL TAX FREE / Planet",
+      "category": "百貨免稅櫃台＆門市",
+      "platform": "櫃台／店內 POS 掃 QR ＋ Web 追蹤進度",
+      "feeRateText": "PARCO／AEON／Sports Depo 約 1.5% ｜ UNIQLO 約 1%",
+      "feeMode": "pct",
+      "defaultFeeValue": 1.5,
+      "badgeColor": "amber",
+      "tripStops": "Day 3 SAN-A 浦添 PARCO CITY 1F 免稅櫃台、Sports Depo、Day 5 AEON 那霸店、UNIQLO",
+      "howToUse": "PARCO CITY 各專櫃可同日湊單統一至 1F 免稅櫃台辦理（需付該筆含稅全額＋所有發票＋護照）；AEON／UNIQLO／Sports Depo 於店內專用免稅收銀台綁定退稅。",
+      "prosTips": "注意：1.5% 手續費是按「未稅金額」計算（例：未稅 ¥10,000 總稅額 ¥1,000，扣 1.5% 手續費 ¥150 後實領 ¥850）。"
+    },
+    {
+      "id": "globalblue",
+      "name": "Global Blue（SHOP TAX FREE）",
+      "category": "官方 App 追蹤",
+      "platform": "iOS / Android 官方 App「Global Blue」＋ 行前建數位護照碼",
+      "feeRateText": "約 1.55% – 2.3%（視百貨級距調整）",
+      "feeMode": "pct",
+      "defaultFeeValue": 1.55,
+      "badgeColor": "indigo",
+      "tripStops": "PARCO CITY 部分精選品牌專櫃、國際通大型百貨與免稅合作選物店",
+      "howToUse": "行前先在 Global Blue App 建好護照與 JCB 退款卡號，結帳掃 App 內條碼後，系統自動入帳待機；出境通過那霸海關確認後 3–5 個工作天匯入信用卡。",
+      "prosTips": "實測在 Global Blue 內設定 JCB 卡可獲得日元（JPY）原幣退還，避免被轉換成台幣結算而多扣國際手續費。"
+    },
+    {
+      "id": "pievat",
+      "name": "PIE VAT",
+      "category": "數位拍照上傳 App",
+      "platform": "iOS / Android 官方 App「PIE VAT」",
+      "feeRateText": "約 1.5% – 2.0%",
+      "feeMode": "pct",
+      "defaultFeeValue": 1.5,
+      "badgeColor": "purple",
+      "tripStops": "國際通特色伴手禮門市、街邊潮流雜貨與部分沖繩合作藥妝",
+      "howToUse": "下載 PIE VAT App 掃描護照完成驗證，於「消費當天」拍下合作門市紙本收據與店家碼上傳 App 提交申請，待海關出境確認後撥款至信用卡或台灣銀行帳戶。",
+      "prosTips": "PIE VAT 規定收據通常須在「購物當日 23:59 前」於 App 內拍攝上傳申請！建議逛完國際通晚餐回飯店前先掃好。"
+    },
+    {
+      "id": "jprefund",
+      "name": "JPrefund / SmartDetax",
+      "category": "掃 TX ID 網頁登記",
+      "platform": "免下載 Web（掃店家 QR 輸入 20 碼 TX ID / 交易識別號）",
+      "feeRateText": "約 0.1%–0.5% 或固定 ¥320（例如 3COINS+plus）",
+      "feeMode": "fixed",
+      "defaultFeeValue": 320,
+      "badgeColor": "rose",
+      "tripStops": "Day 3 3COINS+plus（PARCO CITY）、部分 AEON 專櫃與小型雜貨選物店",
+      "howToUse": "結帳後店員會提供一張「免稅受付明細（含 20 碼 TX ID）」，當場掃 QR 進入 JPrefund 網頁輸入 TX ID 並登記收款信用卡，出境核驗後自動扣手續費退還。",
+      "prosTips": "若採固定 ¥320（如 3COINS+plus）消費建議一次湊到未稅 ¥8,000 以上再辦，避免小額未稅 ¥5,000（稅額 ¥500）被扣 ¥320 後只拿回 ¥180。"
+    }
+  ],
+  "specialStoreNotes": [
+    {
+      "store": "Day 4 DFS Okinawa T 廣場（新都心）",
+      "status": "免手續費・直接機場提貨",
+      "detail": "DFS 屬於保稅免稅直購（非一般街邊先付後退），結帳即為免稅價格；保養品／精品等外國商品須於 Day 5 那霸機場出境安檢後「DFS 提貨櫃台」憑提貨單與護照領取，不用額外扣退稅手續費，也不用塞進退稅 App 申請。"
+    },
+    {
+      "store": "Day 2 COSTCO 沖繩南城倉庫店",
+      "status": "無觀光客退稅服務",
+      "detail": "日本 COSTCO 全門市不參與外國短期旅客免稅（Tax-Free）制度，所有結帳皆含 8% 或 10% 消費稅。刷 Mastercard（台灣好市多聯名卡或高回饋海外卡）仍是本趟最高 CP 值採買方式，但不要列入退稅預計金額。"
+    },
+    {
+      "store": "機場現金自動退稅機（避坑提醒）",
+      "status": "多扣 1.1%–10% 匯差費",
+      "detail": "過關前／後看到「現場領台幣或美金現鈔」機器請跳過！於各退稅平台綁定 JCB／低匯差信用卡線上原幣退還才不會再被剝一層匯率差價。"
+    }
+  ],
+  "nahaAirportSteps": [
+    {
+      "step": "01",
+      "title": "預留時間先不寄行李",
+      "detail": "Day 5（12/16）15:27 Toyota 還車後搭接駁車約 15:45 抵那霸國際線航廈；18:15 起飛務必預留 20 分鐘先辦海關免稅判定。"
+    },
+    {
+      "step": "02",
+      "title": "報到前連線確認 / 掃 KIOSK",
+      "detail": "拖著行李先到那霸機場國際線「稅關免稅確認 KIOSK 機台」刷護照（或連出發廳指定 Wi-Fi 開啟 Visit Japan Web 完成連線判定）。"
+    },
+    {
+      "step": "03",
+      "title": "看燈號決定是否開箱",
+      "detail": "螢幕顯示「綠燈（緑色・承認）」即可直接帶行李去航空公司櫃台託運；若顯示「紅燈（紅色・檢查）」須走旁側人工海關櫃台開箱核對實體商品。"
+    },
+    {
+      "step": "04",
+      "title": "入關後免再排隊・坐等入帳",
+      "detail": "通過稅關判定後系統自動回傳給 J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund，約 3–14 個工作天自動退刷回原設定卡片。"
+    }
+  ]
+};

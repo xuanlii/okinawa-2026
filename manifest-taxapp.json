@@ -1,0 +1,17 @@
+{
+  "name": "沖繩 2026 退稅收據管家＆退稅金額計算器",
+  "short_name": "沖繩退稅管家",
+  "description": "上傳沖繩戰利品與免稅收據照片，分類歸檔所屬退稅 App（J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund）並自動試算 2026/11 日本先付後退新制實領退稅金額。",
+  "start_url": "./tax-refund-app.html",
+  "display": "standalone",
+  "background_color": "#F3F5F4",
+  "theme_color": "#1E3A5F",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231E3A5F'/%3E%3Crect x='24' y='24' width='144' height='144' rx='28' fill='%23B34722' opacity='0.18'/%3E%3Ctext x='96' y='118' font-size='84' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E%C2%A5%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

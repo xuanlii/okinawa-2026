@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>沖繩 2026 退稅收據管家｜照片上傳・公司歸類・實領稅額試算</title>
+  <meta name="description" content="針對 2026/11 日本先付後退免稅新制打造的沖繩旅遊專屬退稅收據 App：支援收據拍照上傳（本機 IndexedDB 保存）、依 6 大退稅平台歸檔、扣除各社手續費自動試算實領 JPY/TWD 總退稅額。" />
+  <meta name="theme-color" content="#1E3A5F" />
+  <link rel="manifest" href="./manifest-taxapp.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F3F5F4;
+      --surface: #FFFFFF;
+      --surface-soft: #EBF0F2;
+      --ink: #11161A;
+      --ink2: #2C353D;
+      --mute: #4A5560;
+      --hair: #D5DCE0;
+      --indigo: #1E3A5F;
+      --indigo-hover: #152B47;
+      --indigo-soft: rgba(30, 58, 95, 0.09);
+      --persimmon: #B34722;
+      --persimmon-hover: #8A2E0F;
+      --persimmon-soft: rgba(179, 71, 34, 0.10);
+      --sage: #1B5E3A;
+      --sage-soft: rgba(27, 94, 58, 0.11);
+      --amber: #B45309;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --purple: #6D28D9;
+      --purple-soft: rgba(109, 40, 217, 0.10);
+      --shadow-sm: 0 1px 3px rgba(17, 22, 26, 0.06);
+      --shadow-md: 0 6px 18px rgba(17, 22, 26, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --paper: #0F172A;
+      --surface: #1E293B;
+      --surface-soft: #263449;
+      --ink: #F1F5F9;
+      --ink2: #CBD5E1;
+      --mute: #94A3B8;
+      --hair: #334155;
+      --indigo: #38BDF8;
+      --indigo-hover: #0EA5E9;
+      --indigo-soft: rgba(56, 189, 248, 0.14);
+      --persimmon: #FB923C;
+      --persimmon-hover: #F97316;
+      --persimmon-soft: rgba(251, 146, 60, 0.15);
+      --sage: #34D399;
+      --sage-soft: rgba(52, 211, 153, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    input, select, textarea {
+      font-size: 16px; /* Prevent iOS auto-zoom */
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hair);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: 1px solid var(--hair);
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .back-link:hover {
+      background: var(--indigo-soft);
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--indigo);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Alert strip */
+    .reform-strip {
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-left: 5px solid var(--persimmon);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reform-strip-text {
+      font-size: 0.875rem;
+      color: var(--ink2);
+    }
+
+    .reform-strip-text strong {
+      color: var(--persimmon);
+    }
+
+    .fx-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+    }
+
+    .fx-control label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mute);
+      white-space: nowrap;
+    }
+
+    .fx-control input {
+      width: 78px;
+      min-height: 38px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.is-hero {
+      background: linear-gradient(135deg, #1E3A5F 0%, #274B7A 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    [data-theme="dark"] .kpi-card.is-hero {
+      background: linear-gradient(135deg, #0F3557 0%, #1E4E79 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mute);
+    }
+
+    .kpi-card.is-hero .kpi-label {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.is-hero .kpi-value {
+      color: #FFFFFF;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--ink2);
+    }
+
+    .kpi-card.is-hero .kpi-sub {
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-hint {
+      font-size: 0.8rem;
+      color: var(--mute);
+    }
+
+    /* Operator Breakdown Grid */
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .op-card {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 44px;
+      color: var(--ink);
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .op-card:hover {
+      border-color: var(--indigo);
+    }
+
+    .op-card.is-active {
+      border-color: var(--persimmon);
+      background: var(--persimmon-soft);
+    }
+
+    .op-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .op-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .op-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hair);
+      color: var(--ink2);
+    }
+
+    .op-net {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    .op-meta {
+      font-size: 0.74rem;
+      color: var(--mute);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Store Presets */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: var(--surface-soft);
+      color: var(--ink2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .preset-btn.is-zero {
+      border-color: rgba(27, 94, 58, 0.4);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink2);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .field textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    .fee-input-group {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    /* Upload Dropzone */
+    .upload-zone {
+      border: 2px dashed var(--indigo);
+      background: var(--indigo-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.is-dragover {
+      background: var(--persimmon-soft);
+      border-color: var(--persimmon);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-zone-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .upload-zone-sub {
+      font-size: 0.76rem;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    .photo-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .photo-thumb-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--hair);
+      background: var(--surface-soft);
+    }
+
+    .photo-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 22, 26, 0.8);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Live Preview Box */
+    .calc-preview {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--hair);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .calc-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--ink2);
+    }
+
+    .calc-preview-row.is-total {
+      border-top: 1px dashed var(--hair);
+      padding-top: 8px;
+      margin-top: 2px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    .threshold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .threshold-pill.is-ok {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .threshold-pill.is-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .form-submit-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1 1 180px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: #1E3A5F;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #152B47;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: #0284C7;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hair);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Filter Bar */
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row select,
+    .filter-row input {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--hair);
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    /* Receipt List */
+    .receipt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px dashed var(--hair);
+      color: var(--mute);
+      font-size: 0.9rem;
+    }
+
+    .receipt-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-store {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .receipt-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .badge.op {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .badge.day {
+      background: var(--surface);
+      border-color: var(--hair);
+      color: var(--ink2);
+    }
+
+    .badge.status-pending {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge.status-uploaded {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .badge.status-verified {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .receipt-net-box {
+      text-align: right;
+    }
+
+    .receipt-net-yen {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    .receipt-net-twd {
+      font-size: 0.75rem;
+      color: var(--mute);
+    }
+
+    .receipt-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink2);
+      background: var(--surface);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+    }
+
+    .receipt-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .receipt-photo-btn {
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: 1px solid var(--hair);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .receipt-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      color: var(--ink2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .btn-mini.is-danger:hover {
+      border-color: #DC2626;
+      color: #DC2626;
+    }
+
+    /* Tools & Reference Accordion */
+    .tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    details.ref-accordion summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      list-style: none;
+    }
+
+    details.ref-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ref-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ref-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--hair);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.82rem;
+    }
+
+    .ref-item h4 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      color: var(--indigo);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 15, 25, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #11161A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 120;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .op-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ref-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-value {
+        font-size: 1.32rem;
+      }
+
+      .op-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="header-left">
+        <a class="back-link" href="./index.html?tab=panel-taxfree#toolkit-section">← 回行程網站</a>
+        <div class="brand-title-wrap">
+          <h1 class="brand-title">🧾 沖繩 2026 退稅收據管家</h1>
+          <p class="brand-sub">上傳收據照片・分類退稅公司 App・實領稅額試算（2026/11 新制）</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="btn-theme-toggle" aria-label="切換深淺色主題">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Reform strip & FX setting -->
+    <section class="reform-strip" aria-label="匯率與退稅新制設定">
+      <div class="reform-strip-text">
+        <strong>2026/11 日本免稅先付後退新制：</strong>門市結帳付含稅價（一般品 10%／食品飲料 8%），同店當日未稅滿 <strong>¥5,000</strong> 即可退稅，於 Day 5 那霸機場託運前掃描護照／VJW 綠燈通過後由各退稅平台扣除手續費撥款。資料與照片 100% 存於本機，與行程網站即時同步。
+      </div>
+      <div class="fx-control">
+        <label for="fx-rate-input">換算匯率 1 ¥ = NT$</label>
+        <input id="fx-rate-input" type="number" step="0.001" min="0.05" max="1" value="0.215" />
+      </div>
+    </section>
+
+    <!-- KPI Dashboard -->
+    <section class="kpi-grid" aria-label="退稅統計總覽">
+      <article class="kpi-card is-hero">
+        <span class="kpi-label">預估實領淨退稅總額（扣手續費）</span>
+        <span class="kpi-value" id="kpi-net-yen">¥0</span>
+        <span class="kpi-sub" id="kpi-net-twd">約 NT$ 0（已匯入本機同步）</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">合計含稅消費 ／ 未稅總額</span>
+        <span class="kpi-value" id="kpi-spent-yen">¥0</span>
+        <span class="kpi-sub" id="kpi-excl-sub">未稅 ¥0（共 0 張收據）</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">原始稅額合計 ／ 平台手續費</span>
+        <span class="kpi-value" id="kpi-gross-yen">¥0</span>
+        <span class="kpi-sub" id="kpi-fee-sub">預估扣手續費 -¥0</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">海關與平台整理進度</span>
+        <span class="kpi-value" id="kpi-progress-count">0 / 0 已核</span>
+        <span class="kpi-sub" id="kpi-progress-sub">待整理 0 ｜ 已上傳 App 0</span>
+      </article>
+    </section>
+
+    <!-- Breakdown by Tax-Free Operator -->
+    <section class="card" aria-label="各退稅公司 App 分類統計">
+      <div class="card-head">
+        <h2 class="card-title">📊 按退稅公司 App 分類統計（點擊卡片快速篩選下方收據）</h2>
+        <span class="card-hint" id="active-filter-hint">目前顯示：全部退稅公司</span>
+      </div>
+      <div class="op-grid" id="operator-breakdown-grid"></div>
+    </section>
+
+    <!-- Form + List Workspace -->
+    <section class="workspace-grid">
+      <!-- Left: Add / Edit Receipt Form -->
+      <div class="card" id="receipt-form-card">
+        <div class="card-head">
+          <h2 class="card-title" id="form-title">📸 新增退稅收據＆自動計稅</h2>
+          <span class="card-hint">一鍵套用行程常逛門市手續費</span>
+        </div>
+
+        <div class="preset-row" aria-label="快速套用商店預設">
+          <button type="button" class="preset-btn is-zero" data-preset="donki">唐吉訶德 (J-Tax 0%)</button>
+          <button type="button" class="preset-btn is-zero" data-preset="satudora">札幌藥妝 (J-Tax 0%)</button>
+          <button type="button" class="preset-btn" data-preset="matsukiyo">松本清 (J-Tax 0.33%)</button>
+          <button type="button" class="preset-btn" data-preset="parco">PARCO 1F (GLOBAL 1.5%)</button>
+          <button type="button" class="preset-btn" data-preset="uniqlo">UNIQLO (GLOBAL 1%)</button>
+          <button type="button" class="preset-btn" data-preset="aeon">AEON那霸 (GLOBAL 1.5%)</button>
+          <button type="button" class="preset-btn" data-preset="depo">Sports Depo (GLOBAL 1.5%)</button>
+          <button type="button" class="preset-btn" data-preset="globalblue">Global Blue (1.55%)</button>
+          <button type="button" class="preset-btn" data-preset="pievat">PIE VAT (1.5%)</button>
+          <button type="button" class="preset-btn" data-preset="3coins">3COINS (JPrefund ¥320)</button>
+        </div>
+
+        <form id="receipt-form" novalidate>
+          <input type="hidden" id="editing-id" value="" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="input-store">消費商店名稱 *</label>
+              <input id="input-store" type="text" placeholder="例：國際通唐吉訶德" required />
+            </div>
+            <div class="field">
+              <label for="input-day">所屬行程天數</label>
+              <select id="input-day">
+                <option value="Day 1 (12/12)">Day 1 (12/12) 抵沖繩</option>
+                <option value="Day 2 (12/13)">Day 2 (12/13) 美麗海／北中部</option>
+                <option value="Day 3 (12/14)">Day 3 (12/14) PARCO CITY／美國村</option>
+                <option value="Day 4 (12/15)" selected>Day 4 (12/15) 國際通／新都心</option>
+                <option value="Day 5 (12/16)">Day 5 (12/16) 豐崎／AEON 那霸</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="input-operator">退稅公司 / App 歸屬</label>
+              <select id="input-operator">
+                <option value="jtaxrefund">J-TaxRefund（唐吉／札幌／松本清／GU）</option>
+                <option value="globaltaxfree">GLOBAL TAX FREE / Planet（PARCO／AEON／UNIQLO）</option>
+                <option value="globalblue">Global Blue（百貨專櫃官方 App）</option>
+                <option value="pievat">PIE VAT（拍照上傳專用 App）</option>
+                <option value="jprefund">JPrefund / SmartDetax（TX ID 網頁／3COINS）</option>
+                <option value="other">其他 / Visit Japan Web 獨立登錄</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-status">辦理進度狀態</label>
+              <select id="input-status">
+                <option value="uploaded">🛫 已綁定／上傳 App，待機場核驗</option>
+                <option value="pending">⏳ 剛領收據／待整理上傳</option>
+                <option value="verified">✅ 已過那霸海關綠燈確認</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="input-amount10">含稅金額 10% 一般品（¥）</label>
+              <input id="input-amount10" type="number" min="0" step="1" value="0" placeholder="藥妝／服飾／雜貨含稅額" />
+            </div>
+            <div class="field">
+              <label for="input-amount8">含稅金額 8% 食品飲料（¥）</label>
+              <input id="input-amount8" type="number" min="0" step="1" value="0" placeholder="零食／伴手禮／飲料含稅額" />
+            </div>
+
+            <div class="field is-full">
+              <label for="input-fee-val">退稅平台手續費計算方式（按未稅總額 % 或固定金額 ¥）</label>
+              <div class="fee-input-group">
+                <select id="input-fee-mode" aria-label="手續費計費單位">
+                  <option value="pct">未稅額 %</option>
+                  <option value="fixed">固定扣除 ¥</option>
+                </select>
+                <input id="input-fee-val" type="number" min="0" step="0.01" value="0" placeholder="例：0 或 1.5 或 320" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-txid">退稅單號 / TX ID（選填）</label>
+              <input id="input-txid" type="text" placeholder="例：20 碼 TX ID 或 Global Blue 單號" />
+            </div>
+            <div class="field">
+              <label for="input-note">備註／收款卡別（選填）</label>
+              <input id="input-note" type="text" placeholder="例：已綁 JCB 卡／PARCO 1F 辦妥" />
+            </div>
+
+            <div class="field is-full">
+              <label>收據＆退稅條碼照片（可多選／自動壓縮存本機 IndexedDB）</label>
+              <div class="upload-zone" id="upload-zone">
+                <input id="input-photos" type="file" accept="image/*" capture="environment" multiple aria-label="選擇或拍攝收據照片" />
+                <div class="upload-zone-title">📷 點擊拍照或選取多張收據照片</div>
+                <div class="upload-zone-sub">支援手機直接拍攝／相簿挑選或電腦拖曳，不佔雲端、不外傳隱私</div>
+              </div>
+              <div class="photo-preview-strip" id="photo-preview-strip"></div>
+            </div>
+          </div>
+
+          <div class="calc-preview" aria-live="polite">
+            <div class="calc-preview-row">
+              <span>含稅合計 / 未稅總額</span>
+              <span id="prev-spent">¥0（未稅 ¥0）</span>
+            </div>
+            <div class="calc-preview-row">
+              <span>原始消費稅（10% + 8%） / 平台手續費</span>
+              <span id="prev-tax-fee">稅 ¥0 / 扣 -¥0</span>
+            </div>
+            <div class="calc-preview-row">
+              <span>免稅門檻（同店單日未稅 ¥5,000）</span>
+              <span class="threshold-pill is-warn" id="prev-threshold">尚未達標</span>
+            </div>
+            <div class="calc-preview-row is-total">
+              <span>預估實領淨退稅額</span>
+              <span id="prev-net">¥0（約 NT$ 0）</span>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn-primary" id="btn-submit-receipt">💾 儲存收據並計入退稅統計</button>
+            <button type="button" class="btn-secondary" id="btn-reset-form">清空重填</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Filter + Receipt Cards + Tools -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">🗂️ 已登錄收據明細與照片歸檔</h2>
+          <span class="card-hint" id="list-count-badge">顯示 0 筆</span>
+        </div>
+
+        <div class="filter-row">
+          <select id="filter-operator" aria-label="依退稅公司篩選">
+            <option value="all">全部退稅公司</option>
+            <option value="jtaxrefund">J-TaxRefund</option>
+            <option value="globaltaxfree">GLOBAL TAX FREE</option>
+            <option value="globalblue">Global Blue</option>
+            <option value="pievat">PIE VAT</option>
+            <option value="jprefund">JPrefund / SmartDetax</option>
+            <option value="other">其他 / VJW</option>
+          </select>
+          <select id="filter-status" aria-label="依狀態篩選">
+            <option value="all">全部狀態</option>
+            <option value="pending">⏳ 待整理上傳</option>
+            <option value="uploaded">🛫 已上傳待核驗</option>
+            <option value="verified">✅ 已過海關核驗</option>
+          </select>
+          <select id="filter-day" aria-label="依行程天數篩選">
+            <option value="all">全部行程日</option>
+            <option value="Day 1 (12/12)">Day 1 (12/12)</option>
+            <option value="Day 2 (12/13)">Day 2 (12/13)</option>
+            <option value="Day 3 (12/14)">Day 3 (12/14)</option>
+            <option value="Day 4 (12/15)">Day 4 (12/15)</option>
+            <option value="Day 5 (12/16)">Day 5 (12/16)</option>
+          </select>
+          <input id="filter-search" type="search" placeholder="搜尋店名 / 單號..." aria-label="搜尋商店或退稅單號" />
+        </div>
+
+        <div class="receipt-list" id="receipt-list"></div>
+
+        <div class="tools-bar" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hair);">
+          <button type="button" class="btn-mini" id="btn-export-csv">📥 匯出退稅明細 CSV（Excel 可開）</button>
+          <button type="button" class="btn-mini" id="btn-export-json">💾 匯出備份檔 JSON（含照片）</button>
+          <label class="btn-mini" style="display:inline-flex;align-items:center;cursor:pointer;">
+            📂 還原 JSON 備份
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Quick Reference Accordion -->
+    <section class="card">
+      <details class="ref-accordion">
+        <summary>
+          <span>📘 隨身速查：沖繩 6 大退稅 App 手續費 ＆ 那霸機場海關流程（點此展開）</span>
+          <span>▾</span>
+        </summary>
+        <div class="ref-grid">
+          <div class="ref-item">
+            <h4>Visit Japan Web（0% 官方必用）</h4>
+            行前綁定護照產生 QR Code；Day 5 到那霸機場先別急著託運行李，連機場出發廳 Wi-Fi 或掃 KIOSK 確認綠燈通過後才托運。
+          </div>
+          <div class="ref-item">
+            <h4>J-TaxRefund（免裝 App｜0%–1%）</h4>
+            國際通唐吉訶德（0%）、札幌藥妝（0–1%）、松本清（約 0.33%）、GU（約 1%）掃店家 QR 直接網頁綁卡，實領率最高。
+          </div>
+          <div class="ref-item">
+            <h4>GLOBAL TAX FREE / Planet（約 1%–1.5%）</h4>
+            PARCO CITY 1F 免稅櫃台合算當日所有專櫃發票；AEON 那霸店、Sports Depo、UNIQLO（1%）專用免稅櫃台使用。
+          </div>
+          <div class="ref-item">
+            <h4>Global Blue（官方 App｜約 1.55%–2.3%）</h4>
+            百貨與選物品牌常見，強烈建議在 App 內優先綁定 JCB 信用卡收取日元原幣退款，避開 Visa/MC 動態匯率轉換費。
+          </div>
+          <div class="ref-item">
+            <h4>PIE VAT（官方 App｜約 1.5%–2.0%）</h4>
+            須下載 App 完成護照驗證，並務必於「購物當天 23:59 前」拍下收據照片上傳送出，適合街邊伴手禮店與合作藥妝。
+          </div>
+          <div class="ref-item">
+            <h4>JPrefund / SmartDetax（TX ID｜0.1%–0.5% 或 ¥320）</h4>
+            結帳掃 QR 輸入 20 碼 TX ID；3COINS+plus 為固定收 ¥320 手續費，建議湊滿未稅 ¥8,000 以上再辦。DFS 機場直提免走退稅 App；COSTCO 無退稅。
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="收據照片放大檢視">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="放大的收據照片" />
+      <button type="button" class="btn-secondary" id="btn-close-lightbox" style="min-width:140px;">✕ 關閉預覽</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'okinawa_tax_refund_receipts_v1';
+      const SETTINGS_KEY = 'okinawa_tax_refund_settings_v1';
+      const THEME_KEY = 'okinawa_theme';
+      const IDB_NAME = 'okinawa_tax_receipts_db';
+      const IDB_STORE = 'photos';
+      const DEFAULT_FX = 0.215;
+
+      const OPERATORS = [
+        { id: 'jtaxrefund', name: 'J-TaxRefund', sub: '唐吉 0% / 札幌 / 松本清' },
+        { id: 'globaltaxfree', name: 'GLOBAL TAX FREE / Planet', sub: 'PARCO 1F / AEON / UNIQLO' },
+        { id: 'globalblue', name: 'Global Blue', sub: '百貨專櫃 App（綁 JCB）' },
+        { id: 'pievat', name: 'PIE VAT', sub: '當日拍照上傳 App' },
+        { id: 'jprefund', name: 'JPrefund / SmartDetax', sub: 'TX ID / 3COINS 固定¥320' },
+        { id: 'other', name: '其他 / VJW 獨立登錄', sub: '未分類或其他平台' }
+      ];
+
+      const PRESETS = {
+        donki: { store: '國際通唐吉訶德', operator: 'jtaxrefund', feeMode: 'pct', feeVal: 0, day: 'Day 4 (12/15)', note: 'J-TaxRefund 0% 手續費' },
+        satudora: { store: '札幌藥妝 國際通', operator: 'jtaxrefund', feeMode: 'pct', feeVal: 0, day: 'Day 4 (12/15)', note: 'J-TaxRefund 免下載網頁綁卡' },
+        matsukiyo: { store: '松本清 國際通', operator: 'jtaxrefund', feeMode: 'pct', feeVal: 0.33, day: 'Day 4 (12/15)', note: 'J-TaxRefund 約 0.33%' },
+        parco: { store: 'SAN-A 浦添 PARCO CITY 1F', operator: 'globaltaxfree', feeMode: 'pct', feeVal: 1.5, day: 'Day 3 (12/14)', note: '各專櫃同日彙整至 1F 免稅櫃台' },
+        uniqlo: { store: 'UNIQLO', operator: 'globaltaxfree', feeMode: 'pct', feeVal: 1.0, day: 'Day 3 (12/14)', note: '店內退稅收銀台約 1%' },
+        aeon: { store: 'AEON 那霸店', operator: 'globaltaxfree', feeMode: 'pct', feeVal: 1.5, day: 'Day 5 (12/16)', note: '離境前採購（先別密封托運）' },
+        depo: { store: 'Sports Depo', operator: 'globaltaxfree', feeMode: 'pct', feeVal: 1.5, day: 'Day 3 (12/14)', note: '球鞋運動用品免稅' },
+        globalblue: { store: '百貨專櫃（Global Blue）', operator: 'globalblue', feeMode: 'pct', feeVal: 1.55, day: 'Day 3 (12/14)', note: 'Global Blue App 優先綁 JCB 收日元' },
+        pievat: { store: '合作門市（PIE VAT）', operator: 'pievat', feeMode: 'pct', feeVal: 1.5, day: 'Day 4 (12/15)', note: '務必於購買當日上傳收據' },
+        '3coins': { store: '3COINS+plus PARCO CITY', operator: 'jprefund', feeMode: 'fixed', feeVal: 320, day: 'Day 3 (12/14)', note: '固定扣 ¥320（20 碼 TX ID）' }
+      };
+
+      const STATUS_LABELS = {
+        pending: '⏳ 待整理上傳',
+        uploaded: '🛫 已上傳待核驗',
+        verified: '✅ 已過海關核驗'
+      };
+
+      const STATUS_CYCLE = ['pending', 'uploaded', 'verified'];
+
+      let receipts = [];
+      let fxRate = DEFAULT_FX;
+      let activePhotoDrafts = []; // [{ id, dataUrl }]
+      const photoCache = new Map();
+      let dbPromise = null;
+
+      /* ---------------- Utils ---------------- */
+      function formatYen(n) {
+        return '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
+      }
+
+      function formatTwd(yen) {
+        return 'NT$ ' + Math.round((Number(yen) || 0) * fxRate).toLocaleString('en-US');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      function computeReceiptMath(r) {
+        const a10 = Math.max(0, Math.round(Number(r.amount10) || 0));
+        const a8 = Math.max(0, Math.round(Number(r.amount8) || 0));
+        const tax10 = Math.floor((a10 * 10) / 110);
+        const tax8 = Math.floor((a8 * 8) / 108);
+        const grossTax = tax10 + tax8;
+        const totalSpent = a10 + a8;
+        const taxExcl = (a10 - tax10) + (a8 - tax8);
+        const feeVal = Math.max(0, Number(r.feeVal) || 0);
+        const feeYen = r.feeMode === 'fixed'
+          ? (totalSpent > 0 ? Math.round(feeVal) : 0)
+          : Math.round((taxExcl * feeVal) / 100);
+        const netRefund = Math.max(0, grossTax - feeYen);
+        const meetsThreshold = taxExcl >= 5000;
+        return { a10, a8, tax10, tax8, grossTax, totalSpent, taxExcl, feeYen, netRefund, meetsThreshold };
+      }
+
+      /* ---------------- Theme ---------------- */
+      function initTheme() {
+        let theme = 'light';
+        try {
+          theme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+        } catch (e) {}
+        applyTheme(theme);
+        const btn = document.getElementById('btn-theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+          });
+        }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+        const btn = document.getElementById('btn-theme-toggle');
+        if (btn) {
+          btn.textContent = theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+        }
+      }
+
+      /* ---------------- IndexedDB Photos ---------------- */
+      function openPhotoDb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+        return dbPromise;
+      }
+
+      async function savePhotoToDb(id, dataUrl) {
+        photoCache.set(id, dataUrl);
+        const db = await openPhotoDb();
+        if (!db) return;
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ id, dataUrl, updatedAt: Date.now() });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+
+      async function getPhotoFromDb(id) {
+        if (photoCache.has(id)) return photoCache.get(id);
+        const db = await openPhotoDb();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => {
+            const val = req.result ? req.result.dataUrl : null;
+            if (val) photoCache.set(id, val);
+            resolve(val);
+          };
+          req.onerror = () => resolve(null);
+        });
+      }
+
+      async function deletePhotoFromDb(id) {
+        photoCache.delete(id);
+        const db = await openPhotoDb();
+        if (!db) return;
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('讀取圖片失敗'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => resolve(reader.result);
+            img.onload = () => {
+              const maxW = 1200;
+              let w = img.width || 800;
+              let h = img.height || 600;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                resolve(reader.result);
+                return;
+              }
+              ctx.drawImage(img, 0, 0, w, h);
+              try {
+                resolve(canvas.toDataURL('image/jpeg', 0.78));
+              } catch (e) {
+                resolve(reader.result);
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ---------------- Persistence ---------------- */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) receipts = parsed;
+          }
+        } catch (e) {
+          receipts = [];
+        }
+        try {
+          const sraw = localStorage.getItem(SETTINGS_KEY);
+          if (sraw) {
+            const s = JSON.parse(sraw);
+            if (s && typeof s.fxRate === 'number' && s.fxRate > 0) fxRate = s.fxRate;
+          }
+        } catch (e) {
+          fxRate = DEFAULT_FX;
+        }
+        const fxInput = document.getElementById('fx-rate-input');
+        if (fxInput) fxInput.value = String(fxRate);
+      }
+
+      function saveReceipts() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));
+        } catch (e) {
+          showToast('⚠️ 瀏覽器儲存空間不足，請先匯出 JSON 備份');
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fxRate }));
+        } catch (e) {}
+      }
+
+      /* ---------------- Form Live Preview & Photo Strip ---------------- */
+      function readFormDraftValues() {
+        return {
+          amount10: document.getElementById('input-amount10').value,
+          amount8: document.getElementById('input-amount8').value,
+          feeMode: document.getElementById('input-fee-mode').value,
+          feeVal: document.getElementById('input-fee-val').value
+        };
+      }
+
+      function updateFormPreview() {
+        const m = computeReceiptMath(readFormDraftValues());
+        document.getElementById('prev-spent').textContent = `${formatYen(m.totalSpent)}（未稅 ${formatYen(m.taxExcl)}）`;
+        document.getElementById('prev-tax-fee').textContent = `稅 ${formatYen(m.grossTax)} / 扣 -${formatYen(m.feeYen)}`;
+        const pill = document.getElementById('prev-threshold');
+        if (m.meetsThreshold) {
+          pill.textContent = '✅ 已達未稅 ¥5,000 退稅門檻';
+          pill.className = 'threshold-pill is-ok';
+        } else {
+          const diff = Math.max(0, 5000 - m.taxExcl);
+          pill.textContent = m.totalSpent === 0 ? '請輸入消費金額試算' : `⏳ 同店還差未稅 ${formatYen(diff)}`;
+          pill.className = 'threshold-pill is-warn';
+        }
+        document.getElementById('prev-net').textContent = `${formatYen(m.netRefund)}（約 ${formatTwd(m.netRefund)}）`;
+      }
+
+      function renderPhotoDraftStrip() {
+        const strip = document.getElementById('photo-preview-strip');
+        if (!strip) return;
+        strip.innerHTML = '';
+        activePhotoDrafts.forEach((p, idx) => {
+          const item = document.createElement('div');
+          item.className = 'photo-thumb-item';
+          item.innerHTML = `
+            <img src="${escapeHtml(p.dataUrl)}" alt="待上傳收據預覽 ${idx + 1}" />
+            <button type="button" class="photo-thumb-del" aria-label="移除這張照片">✕</button>
+          `;
+          item.querySelector('img').addEventListener('click', () => openLightbox(p.dataUrl));
+          item.querySelector('button').addEventListener('click', () => {
+            activePhotoDrafts.splice(idx, 1);
+            renderPhotoDraftStrip();
+          });
+          strip.appendChild(item);
+        });
+      }
+
+      async function handleFilesSelected(files) {
+        if (!files || !files.length) return;
+        for (const file of Array.from(files)) {
+          if (!file.type || !file.type.startsWith('image/')) continue;
+          try {
+            const dataUrl = await compressImageFile(file);
+            const id = 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            activePhotoDrafts.push({ id, dataUrl });
+          } catch (e) {
+            showToast('圖片處理失敗：' + file.name);
+          }
+        }
+        renderPhotoDraftStrip();
+        showToast(`已載入 ${activePhotoDrafts.length} 張收據預覽，記得按儲存！`);
+      }
+
+      function resetForm() {
+        document.getElementById('editing-id').value = '';
+        document.getElementById('form-title').textContent = '📸 新增退稅收據＆自動計稅';
+        document.getElementById('btn-submit-receipt').textContent = '💾 儲存收據並計入退稅統計';
+        document.getElementById('input-store').value = '';
+        document.getElementById('input-day').value = 'Day 4 (12/15)';
+        document.getElementById('input-operator').value = 'jtaxrefund';
+        document.getElementById('input-status').value = 'uploaded';
+        document.getElementById('input-amount10').value = '0';
+        document.getElementById('input-amount8').value = '0';
+        document.getElementById('input-fee-mode').value = 'pct';
+        document.getElementById('input-fee-val').value = '0';
+        document.getElementById('input-txid').value = '';
+        document.getElementById('input-note').value = '';
+        document.getElementById('input-photos').value = '';
+        activePhotoDrafts = [];
+        renderPhotoDraftStrip();
+        updateFormPreview();
+      }
+
+      /* ---------------- Rendering Dashboard & List ---------------- */
+      function renderAll() {
+        renderKpis();
+        renderOperatorCards();
+        renderReceiptList();
+      }
+
+      function renderKpis() {
+        let totalSpent = 0, totalExcl = 0, totalGross = 0, totalFee = 0, totalNet = 0;
+        let pendingCnt = 0, uploadedCnt = 0, verifiedCnt = 0;
+
+        receipts.forEach(r => {
+          const m = computeReceiptMath(r);
+          totalSpent += m.totalSpent;
+          totalExcl += m.taxExcl;
+          totalGross += m.grossTax;
+          totalFee += m.feeYen;
+          totalNet += m.netRefund;
+          if (r.status === 'verified') verifiedCnt++;
+          else if (r.status === 'uploaded') uploadedCnt++;
+          else pendingCnt++;
+        });
+
+        document.getElementById('kpi-net-yen').textContent = formatYen(totalNet);
+        document.getElementById('kpi-net-twd').textContent = `約 ${formatTwd(totalNet)}（共 ${receipts.length} 張收據合計）`;
+        document.getElementById('kpi-spent-yen').textContent = formatYen(totalSpent);
+        document.getElementById('kpi-excl-sub').textContent = `未稅 ${formatYen(totalExcl)}（共 ${receipts.length} 張）`;
+        document.getElementById('kpi-gross-yen').textContent = formatYen(totalGross);
+        document.getElementById('kpi-fee-sub').textContent = `平台手續費預扣 -${formatYen(totalFee)}`;
+        document.getElementById('kpi-progress-count').textContent = `${verifiedCnt} / ${receipts.length} 已核`;
+        document.getElementById('kpi-progress-sub').textContent = `待整理 ${pendingCnt} ｜ 已上傳 App ${uploadedCnt}`;
+      }
+
+      function renderOperatorCards() {
+        const grid = document.getElementById('operator-breakdown-grid');
+        const activeFilter = document.getElementById('filter-operator').value;
+        const opStats = {};
+        OPERATORS.forEach(o => {
+          opStats[o.id] = { count: 0, net: 0, spent: 0, fee: 0 };
+        });
+
+        receipts.forEach(r => {
+          const id = opStats[r.operator] ? r.operator : 'other';
+          const m = computeReceiptMath(r);
+          opStats[id].count += 1;
+          opStats[id].net += m.netRefund;
+          opStats[id].spent += m.totalSpent;
+          opStats[id].fee += m.feeYen;
+        });
+
+        grid.innerHTML = '';
+        OPERATORS.forEach(op => {
+          const st = opStats[op.id];
+          const isSelected = activeFilter === op.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'op-card' + (isSelected ? ' is-active' : '');
+          btn.innerHTML = `
+            <div class="op-top">
+              <span class="op-name">${escapeHtml(op.name)}</span>
+              <span class="op-count">${st.count} 筆</span>
+            </div>
+            <div class="op-net">${formatYen(st.net)} <small style="font-size:0.75rem;color:var(--mute);font-weight:700;">(${formatTwd(st.net)})</small></div>
+            <div class="op-meta">${escapeHtml(op.sub)} ｜ 消費 ${formatYen(st.spent)}</div>
+          `;
+          btn.addEventListener('click', () => {
+            const sel = document.getElementById('filter-operator');
+            sel.value = sel.value === op.id ? 'all' : op.id;
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+
+        const hint = document.getElementById('active-filter-hint');
+        if (hint) {
+          if (activeFilter === 'all') {
+            hint.textContent = '目前顯示：全部退稅公司';
+          } else {
+            const matched = OPERATORS.find(o => o.id === activeFilter);
+            hint.textContent = `篩選中：${matched ? matched.name : activeFilter}（再點一次解除）`;
+          }
+        }
+      }
+
+      async function renderReceiptList() {
+        const listEl = document.getElementById('receipt-list');
+        const opF = document.getElementById('filter-operator').value;
+        const stF = document.getElementById('filter-status').value;
+        const dayF = document.getElementById('filter-day').value;
+        const q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+
+        const filtered = receipts.filter(r => {
+          if (opF !== 'all' && r.operator !== opF) return false;
+          if (stF !== 'all' && r.status !== stF) return false;
+          if (dayF !== 'all' && r.day !== dayF) return false;
+          if (q) {
+            const hay = `${r.store} ${r.txId || ''} ${r.note || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('list-count-badge').textContent = `顯示 ${filtered.length} / ${receipts.length} 筆`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-state">${receipts.length === 0
+            ? '目前尚未新增任何退稅收據！可在左側套用「唐吉訶德 / PARCO / 松本清」預設，上傳收據照片並計入統計。'
+            : '沒有符合目前篩選條件的收據，請調整上方篩選或搜尋關鍵字。'}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = '';
+        for (const r of filtered) {
+          const m = computeReceiptMath(r);
+          const opMeta = OPERATORS.find(o => o.id === r.operator) || OPERATORS[5];
+          const card = document.createElement('article');
+          card.className = 'receipt-card';
+          card.dataset.id = r.id;
+
+          const txHtml = r.txId ? `<span>單號：${escapeHtml(r.txId)}</span>` : '';
+          const noteHtml = r.note ? `<span>備註：${escapeHtml(r.note)}</span>` : '';
+          const warnHtml = !m.meetsThreshold ? `<span style="color:var(--amber);font-weight:700;">⚠️ 未稅尚未達 ¥5,000 門檻</span>` : '';
+
+          card.innerHTML = `
+            <div class="receipt-top">
+              <div>
+                <h3 class="receipt-store">${escapeHtml(r.store)}</h3>
+                <div class="receipt-badges">
+                  <span class="badge op">${escapeHtml(opMeta.name)}</span>
+                  <span class="badge day">${escapeHtml(r.day)}</span>
+                  <span class="badge status-${escapeHtml(r.status)}">${STATUS_LABELS[r.status] || STATUS_LABELS.pending}</span>
+                </div>
+              </div>
+              <div class="receipt-net-box">
+                <div class="receipt-net-yen">${formatYen(m.netRefund)}</div>
+                <div class="receipt-net-twd">${formatTwd(m.netRefund)} 實領</div>
+              </div>
+            </div>
+            <div class="receipt-nums">
+              <span>含稅：${formatYen(m.totalSpent)}（10% ${formatYen(m.a10)} / 8% ${formatYen(m.a8)}）</span>
+              <span>原稅：${formatYen(m.grossTax)}</span>
+              <span>手續費：-${formatYen(m.feeYen)}</span>
+              ${txHtml}${noteHtml}${warnHtml}
+            </div>
+            <div class="receipt-photos" data-photo-row="${escapeHtml(r.id)}"></div>
+            <div class="receipt-actions">
+              <button type="button" class="btn-mini" data-action="cycle">🔄 切換狀態</button>
+              <button type="button" class="btn-mini" data-action="edit">✏️ 編輯／補照</button>
+              <button type="button" class="btn-mini is-danger" data-action="delete">🗑️ 刪除</button>
+            </div>
+          `;
+
+          card.querySelector('[data-action="cycle"]').addEventListener('click', () => {
+            const curIdx = STATUS_CYCLE.indexOf(r.status);
+            r.status = STATUS_CYCLE[(curIdx + 1) % STATUS_CYCLE.length];
+            saveReceipts();
+            renderAll();
+            showToast(`已切換為：${STATUS_LABELS[r.status]}`);
+          });
+
+          card.querySelector('[data-action="edit"]').addEventListener('click', () => startEditReceipt(r.id));
+          card.querySelector('[data-action="delete"]').addEventListener('click', () => deleteReceipt(r.id));
+
+          listEl.appendChild(card);
+
+          if (Array.isArray(r.photoIds) && r.photoIds.length) {
+            const photoRow = card.querySelector(`[data-photo-row="${r.id}"]`);
+            for (const pid of r.photoIds) {
+              const dataUrl = await getPhotoFromDb(pid);
+              if (dataUrl && photoRow) {
+                const pBtn = document.createElement('button');
+                pBtn.type = 'button';
+                pBtn.className = 'receipt-photo-btn';
+                pBtn.ariaLabel = '點擊放大檢視收據照片';
+                pBtn.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="收據照片縮圖" />`;
+                pBtn.addEventListener('click', () => openLightbox(dataUrl));
+                photoRow.appendChild(pBtn);
+              }
+            }
+          }
+        }
+      }
+
+      async function startEditReceipt(id) {
+        const r = receipts.find(x => x.id === id);
+        if (!r) return;
+        document.getElementById('editing-id').value = r.id;
+        document.getElementById('form-title').textContent = `✏️ 編輯收據：${r.store}`;
+        document.getElementById('btn-submit-receipt').textContent = '✅ 更新此筆收據';
+        document.getElementById('input-store').value = r.store || '';
+        document.getElementById('input-day').value = r.day || 'Day 4 (12/15)';
+        document.getElementById('input-operator').value = r.operator || 'jtaxrefund';
+        document.getElementById('input-status').value = r.status || 'uploaded';
+        document.getElementById('input-amount10').value = String(r.amount10 || 0);
+        document.getElementById('input-amount8').value = String(r.amount8 || 0);
+        document.getElementById('input-fee-mode').value = r.feeMode || 'pct';
+        document.getElementById('input-fee-val').value = String(r.feeVal != null ? r.feeVal : 0);
+        document.getElementById('input-txid').value = r.txId || '';
+        document.getElementById('input-note').value = r.note || '';
+
+        activePhotoDrafts = [];
+        if (Array.isArray(r.photoIds)) {
+          for (const pid of r.photoIds) {
+            const dataUrl = await getPhotoFromDb(pid);
+            if (dataUrl) activePhotoDrafts.push({ id: pid, dataUrl });
+          }
+        }
+        renderPhotoDraftStrip();
+        updateFormPreview();
+        document.getElementById('receipt-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      async function deleteReceipt(id) {
+        const idx = receipts.findIndex(x => x.id === id);
+        if (idx < 0) return;
+        const target = receipts[idx];
+        receipts.splice(idx, 1);
+        saveReceipts();
+        if (Array.isArray(target.photoIds)) {
+          for (const pid of target.photoIds) {
+            await deletePhotoFromDb(pid);
+          }
+        }
+        if (document.getElementById('editing-id').value === id) {
+          resetForm();
+        }
+        renderAll();
+        showToast('已刪除該筆收據');
+      }
+
+      /* ---------------- Lightbox ---------------- */
+      function openLightbox(src) {
+        const lb = document.getElementById('photo-lightbox');
+        const img = document.getElementById('lightbox-img');
+        if (!lb || !img) return;
+        img.src = src;
+        lb.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        const lb = document.getElementById('photo-lightbox');
+        if (lb) lb.classList.remove('is-open');
+      }
+
+      /* ---------------- Export / Import ---------------- */
+      function exportCsv() {
+        const headers = ['商店', '行程日', '退稅App', '狀態', '含稅10%(¥)', '含稅8%(¥)', '未稅總額(¥)', '原始稅額(¥)', '手續費(¥)', '預估實領(¥)', '換算台幣(NT$)', '單號', '備註'];
+        const rows = receipts.map(r => {
+          const m = computeReceiptMath(r);
+          const opMeta = OPERATORS.find(o => o.id === r.operator);
+          return [
+            r.store,
+            r.day,
+            opMeta ? opMeta.name : r.operator,
+            STATUS_LABELS[r.status] || r.status,
+            m.a10,
+            m.a8,
+            m.taxExcl,
+            m.grossTax,
+            m.feeYen,
+            m.netRefund,
+            Math.round(m.netRefund * fxRate),
+            r.txId || '',
+            r.note || ''
+          ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',');
+        });
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `okinawa-2026-tax-refund-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已匯出 CSV（Excel 可直接開啟）');
+      }
+
+      async function exportJsonBackup() {
+        const photos = {};
+        for (const r of receipts) {
+          if (Array.isArray(r.photoIds)) {
+            for (const pid of r.photoIds) {
+              const dataUrl = await getPhotoFromDb(pid);
+              if (dataUrl) photos[pid] = dataUrl;
+            }
+          }
+        }
+        const payload = { version: 1, exportedAt: new Date().toISOString(), fxRate, receipts, photos };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `okinawa-2026-tax-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已匯出完整備份 JSON（含收據照片）');
+      }
+
+      async function importJsonBackup(file) {
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (!Array.isArray(data.receipts)) {
+            showToast('❌ 備份格式不正確');
+            return;
+          }
+          if (typeof data.fxRate === 'number' && data.fxRate > 0) {
+            fxRate = data.fxRate;
+            document.getElementById('fx-rate-input').value = String(fxRate);
+            saveSettings();
+          }
+          if (data.photos && typeof data.photos === 'object') {
+            for (const [pid, dataUrl] of Object.entries(data.photos)) {
+              await savePhotoToDb(pid, dataUrl);
+            }
+          }
+          const existingIds = new Set(receipts.map(x => x.id));
+          data.receipts.forEach(item => {
+            if (item && item.id && !existingIds.has(item.id)) {
+              receipts.push(item);
+            }
+          });
+          saveReceipts();
+          renderAll();
+          showToast(`✅ 已成功匯入備份（目前共 ${receipts.length} 筆）`);
+        } catch (e) {
+          showToast('❌ 匯入失敗：檔案格式錯誤');
+        }
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      function bindEvents() {
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            const storeInput = document.getElementById('input-store');
+            storeInput.value = p.store;
+            document.getElementById('input-operator').value = p.operator;
+            document.getElementById('input-fee-mode').value = p.feeMode;
+            document.getElementById('input-fee-val').value = String(p.feeVal);
+            document.getElementById('input-day').value = p.day;
+            if (!document.getElementById('input-note').value.trim()) {
+              document.getElementById('input-note').value = p.note;
+            }
+            updateFormPreview();
+            showToast(`已套用預設：${p.store}`);
+          });
+        });
+
+        ['input-amount10', 'input-amount8', 'input-fee-mode', 'input-fee-val'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', updateFormPreview);
+          if (el) el.addEventListener('change', updateFormPreview);
+        });
+
+        const fxInput = document.getElementById('fx-rate-input');
+        fxInput.addEventListener('input', () => {
+          const val = parseFloat(fxInput.value);
+          if (Number.isFinite(val) && val > 0 && val <= 1) {
+            fxRate = val;
+            saveSettings();
+            updateFormPreview();
+            renderAll();
+          }
+        });
+
+        const fileInput = document.getElementById('input-photos');
+        fileInput.addEventListener('change', () => handleFilesSelected(fileInput.files));
+
+        const zone = document.getElementById('upload-zone');
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('is-dragover'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('is-dragover'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('is-dragover');
+          if (e.dataTransfer && e.dataTransfer.files) handleFilesSelected(e.dataTransfer.files);
+        });
+
+        document.getElementById('btn-reset-form').addEventListener('click', resetForm);
+
+        document.getElementById('receipt-form').addEventListener('submit', async e => {
+          e.preventDefault();
+          const store = document.getElementById('input-store').value.trim();
+          const a10 = Math.max(0, Math.round(Number(document.getElementById('input-amount10').value) || 0));
+          const a8 = Math.max(0, Math.round(Number(document.getElementById('input-amount8').value) || 0));
+          if (!store) {
+            showToast('請填寫消費商店名稱！');
+            document.getElementById('input-store').focus();
+            return;
+          }
+          if (a10 === 0 && a8 === 0) {
+            showToast('請至少輸入 10% 或 8% 含稅消費金額！');
+            document.getElementById('input-amount10').focus();
+            return;
+          }
+
+          const photoIds = [];
+          for (const draft of activePhotoDrafts) {
+            await savePhotoToDb(draft.id, draft.dataUrl);
+            photoIds.push(draft.id);
+          }
+
+          const editId = document.getElementById('editing-id').value;
+          const record = {
+            id: editId || ('tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+            store,
+            day: document.getElementById('input-day').value,
+            operator: document.getElementById('input-operator').value,
+            status: document.getElementById('input-status').value,
+            amount10: a10,
+            amount8: a8,
+            feeMode: document.getElementById('input-fee-mode').value,
+            feeVal: Math.max(0, Number(document.getElementById('input-fee-val').value) || 0),
+            txId: document.getElementById('input-txid').value.trim(),
+            note: document.getElementById('input-note').value.trim(),
+            photoIds,
+            updatedAt: Date.now()
+          };
+
+          if (editId) {
+            const idx = receipts.findIndex(x => x.id === editId);
+            if (idx >= 0) receipts[idx] = record;
+            else receipts.unshift(record);
+            showToast('✅ 已更新收據並重新計入退稅額');
+          } else {
+            receipts.unshift(record);
+            showToast('💾 已儲存收據！退稅金額已累計');
+          }
+
+          saveReceipts();
+          resetForm();
+          renderAll();
+        });
+
+        ['filter-operator', 'filter-status', 'filter-day', 'filter-search'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('change', renderAll);
+            el.addEventListener('input', renderAll);
+          }
+        });
+
+        document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+        document.getElementById('btn-export-json').addEventListener('click', exportJsonBackup);
+        document.getElementById('input-import-json').addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) importJsonBackup(e.target.files[0]);
+        });
+
+        document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
+        document.getElementById('photo-lightbox').addEventListener('click', e => {
+          if (e.target.id === 'photo-lightbox') closeLightbox();
+        });
+      }
+
+      /* ---------------- Boot ---------------- */
+      initTheme();
+      loadState();
+      bindEvents();
+      updateFormPreview();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

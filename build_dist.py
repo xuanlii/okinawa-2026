@@ -52,7 +52,7 @@ print(f"Built portable single-file HTML: {portable_path} ({len(html):,} bytes)")
 zip_path = os.path.join(base_dir, 'okinawa-trip-2026.zip')
 spots_img_dir = os.path.join(base_dir, 'images', 'spots')
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
-    for filename in ['index.html', 'styles.css', 'data.js', 'app.js', 'README.md']:
+    for filename in ['index.html', 'styles.css', 'data.js', 'app.js', 'tax-refund-app.html', 'manifest-taxapp.json', 'README.md']:
         fpath = os.path.join(base_dir, filename)
         if os.path.exists(fpath):
             zf.write(fpath, arcname=filename)

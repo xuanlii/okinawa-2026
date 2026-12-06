@@ -111,7 +111,8 @@ def load_trip_data():
       SHOPPING_SPOT_GUIDES: SHOPPING_SPOT_GUIDES,
       SHOPPING_WISHLIST_DATA: SHOPPING_WISHLIST_DATA,
       KOKUSAI_PARKING_GUIDE: KOKUSAI_PARKING_GUIDE,
-      LOCAL_EVENTS_ADVISORY: LOCAL_EVENTS_ADVISORY
+      LOCAL_EVENTS_ADVISORY: LOCAL_EVENTS_ADVISORY,
+      TAX_FREE_APPS_GUIDE: TAX_FREE_APPS_GUIDE
     }};
     print(JSON.stringify(payload));
     """
@@ -2154,6 +2155,196 @@ a {
   color: var(--ink2);
   line-height: 1.34;
 }
+
+/* Page 12: Tax-Free Apps & Naha Exit Guide */
+.tax-reform-banner {
+  background: linear-gradient(135deg, rgba(30, 58, 95, 0.08), rgba(179, 71, 34, 0.07));
+  border: 1px solid var(--hair);
+  border-left: 4px solid var(--persimmon);
+  border-radius: 9px;
+  padding: 2.3mm 3mm;
+  margin-bottom: 2.4mm;
+}
+
+.tax-reform-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.1mm;
+}
+
+.tax-reform-title {
+  font-size: 8.8pt;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.tax-reform-tag {
+  font-size: 6.6pt;
+  font-weight: 800;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+}
+
+.tax-reform-threshold {
+  font-size: 7.2pt;
+  font-weight: 700;
+  color: var(--sage);
+  margin-bottom: 1.1mm;
+}
+
+.tax-reform-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.4mm;
+  font-size: 6.8pt;
+  color: var(--ink2);
+  line-height: 1.34;
+}
+
+.tax-reform-cols ul {
+  padding-left: 12px;
+  margin: 0;
+}
+
+.tax-reform-cols li + li {
+  margin-top: 0.7mm;
+}
+
+.tax-apps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.1mm;
+  margin-bottom: 2.4mm;
+}
+
+.tax-app-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 2mm 2.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+}
+
+.tax-app-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.tax-app-name {
+  font-size: 8.1pt;
+  font-weight: 800;
+  color: var(--indigo);
+  line-height: 1.2;
+}
+
+.tax-app-fee {
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  max-width: 58%;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.tax-app-meta {
+  font-size: 6.65pt;
+  color: var(--ink2);
+  line-height: 1.32;
+}
+
+.tax-app-tip {
+  font-size: 6.45pt;
+  font-weight: 600;
+  color: var(--persimmon-text);
+  background: var(--surface-soft);
+  padding: 0.9mm 1.6mm;
+  border-radius: 5px;
+  line-height: 1.3;
+}
+
+.tax-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.9mm;
+  margin-bottom: 2.4mm;
+}
+
+.tax-step-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 1.8mm 2mm;
+}
+
+.tax-step-num {
+  font-size: 6.3pt;
+  font-weight: 800;
+  color: var(--persimmon-text);
+  letter-spacing: 0.04em;
+}
+
+.tax-step-title {
+  font-size: 7.45pt;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 0.5mm 0 0.7mm;
+}
+
+.tax-step-desc {
+  font-size: 6.45pt;
+  color: var(--ink2);
+  line-height: 1.32;
+}
+
+.tax-special-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.9mm;
+  margin-bottom: 2.3mm;
+}
+
+.tax-special-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 1.8mm 2.2mm;
+}
+
+.tax-special-title {
+  font-size: 7.35pt;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 0.5mm;
+}
+
+.tax-special-status {
+  display: inline-block;
+  font-size: 6.2pt;
+  font-weight: 800;
+  color: var(--persimmon-text);
+  background: var(--persimmon-soft);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-bottom: 0.8mm;
+}
+
+.tax-special-desc {
+  font-size: 6.45pt;
+  color: var(--ink2);
+  line-height: 1.32;
+}
 """
 
 
@@ -2256,7 +2447,7 @@ def build_cover_page(data):
     <div class="cover-cta-card">
       <div>
         <div class="cover-cta-top">{svg_icon('globe', 11)} 線上互動行程網站（手機即開即導航）</div>
-        <div class="cover-cta-sub">內建多航班時刻連動、SVG 路線圖、26 項沖繩買買圖鑑（P.08–09）、MapCode 複製與旅費換算。</div>
+        <div class="cover-cta-sub">內建多航班時刻連動、SVG 路線圖、26 項沖繩買買圖鑑（P.08–09）、退稅 App 攻略＆收據試算器（P.12）與旅費換算。</div>
       </div>
       <div>
         <a class="cover-cta-link" href="{SITE_URL}">xuanlii.github.io/okinawa-2026 ↗</a>
@@ -2370,7 +2561,7 @@ def build_overview_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">OKINAWA 2026 · AT-A-GLANCE &amp; MAPCODE INDEX</span>
-    <span class="sheet-head-page">02 / 11</span>
+    <span class="sheet-head-page">02 / 12</span>
   </div>
 
   <div class="sheet-body">
@@ -2643,7 +2834,7 @@ def build_day_page(data, day_summary, page_num):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">DAY 0{day_num} · {h(day_summary['date'])} {h(day_summary['dayOfWeek'])} · DETAILED ROADMAP</span>
-    <span class="sheet-head-page">{page_num:02d} / 11</span>
+    <span class="sheet-head-page">{page_num:02d} / 12</span>
   </div>
 
   <div class="sheet-body day-stops-{stop_count}">
@@ -2746,7 +2937,7 @@ def build_shopping_guide_page_1(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 1 / STOP MATRIX &amp; SOUVENIRS (01–10)</span>
-    <span class="sheet-head-page">08 / 11</span>
+    <span class="sheet-head-page">08 / 12</span>
   </div>
 
   <div class="sheet-body">
@@ -2787,7 +2978,7 @@ def build_shopping_guide_page_2(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">OKINAWA SHOPPING GUIDE · PART 2 / SNACKS, BEAUTY &amp; DRUGSTORE (11–26)</span>
-    <span class="sheet-head-page">09 / 11</span>
+    <span class="sheet-head-page">09 / 12</span>
   </div>
 
   <div class="sheet-body">
@@ -2894,7 +3085,7 @@ def build_gourmet_and_harmony_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">GOURMET BUCKET LIST &amp; CROSS-GENERATION HARMONY GUIDE</span>
-    <span class="sheet-head-page">10 / 11</span>
+    <span class="sheet-head-page">10 / 12</span>
   </div>
 
   <div class="sheet-body">
@@ -2973,7 +3164,7 @@ def build_prep_and_packing_page(data):
   <div class="sheet-top-bar"></div>
   <div class="sheet-head">
     <span class="sheet-head-kicker">PRE-TRIP ESSENTIALS · DRIVING RULES · PACKING CHECKLIST</span>
-    <span class="sheet-head-page">11 / 11</span>
+    <span class="sheet-head-page">11 / 12</span>
   </div>
 
   <div class="sheet-body">
@@ -3022,8 +3213,132 @@ def build_prep_and_packing_page(data):
   </div>
 
   <div class="sheet-foot">
-    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊 · 完</span>
+    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊</span>
     <a href="{SITE_URL}">{SITE_URL}</a>
+  </div>
+</section>
+"""
+
+
+def build_taxfree_guide_page(data):
+    guide = data.get("TAX_FREE_APPS_GUIDE", {})
+    ref = guide.get("reformSummary", {})
+    apps = guide.get("apps", [])
+    specials = guide.get("specialStoreNotes", [])
+    steps = guide.get("nahaAirportSteps", [])
+
+    key_changes_li = "".join(f"<li>{h(x)}</li>" for x in ref.get("keyChanges", []))
+    payment_tips_li = "".join(f"<li>{h(x)}</li>" for x in ref.get("paymentTips", []))
+
+    app_cards_html = []
+    for app in apps:
+        app_cards_html.append(
+            f"""
+            <div class="tax-app-card">
+              <div class="tax-app-top">
+                <div class="tax-app-name">{h(app.get("name", ""))}</div>
+                <span class="tax-app-fee">{h(app.get("feeRateText", ""))}</span>
+              </div>
+              <div class="tax-app-meta"><strong>適用門市：</strong>{h(app.get("tripStops", ""))}</div>
+              <div class="tax-app-meta"><strong>操作方式：</strong>{h(app.get("howToUse", ""))}</div>
+              <div class="tax-app-tip">實戰要訣：{h(app.get("prosTips", ""))}</div>
+            </div>
+            """
+        )
+
+    steps_html = []
+    for st in steps:
+        steps_html.append(
+            f"""
+            <div class="tax-step-box">
+              <div class="tax-step-num">STEP {h(st.get("step", ""))}</div>
+              <div class="tax-step-title">{h(st.get("title", ""))}</div>
+              <div class="tax-step-desc">{h(st.get("detail", ""))}</div>
+            </div>
+            """
+        )
+
+    specials_html = []
+    for sp in specials:
+        specials_html.append(
+            f"""
+            <div class="tax-special-card">
+              <div class="tax-special-title">{h(sp.get("store", ""))}</div>
+              <span class="tax-special-status">{h(sp.get("status", ""))}</span>
+              <div class="tax-special-desc">{h(sp.get("detail", ""))}</div>
+            </div>
+            """
+        )
+
+    tax_app_url = f"{SITE_URL}tax-refund-app.html"
+
+    return f"""
+<section class="sheet">
+  <div class="sheet-head">
+    <div class="sheet-head-left">
+      <span class="sheet-head-kicker">TAX-FREE &amp; NAHA EXIT</span>
+      <span class="sheet-head-title">2026/11 日本免稅先付後退新制・沖繩 6 大退稅 App ＆ 海關攻略</span>
+    </div>
+    <span class="sheet-head-page">12 / 12</span>
+  </div>
+
+  <div class="sheet-body">
+    <div class="tax-reform-banner">
+      <div class="tax-reform-head">
+        <div class="tax-reform-title">{h(ref.get("ruleName", ""))}（{h(ref.get("effectiveDate", ""))}）</div>
+        <span class="tax-reform-tag">必讀新制</span>
+      </div>
+      <div class="tax-reform-threshold">{h(ref.get("thresholdNote", ""))}</div>
+      <div class="tax-reform-cols">
+        <div>
+          <strong>現場結帳＆包裝新規定：</strong>
+          <ul>{key_changes_li}</ul>
+        </div>
+        <div>
+          <strong>綁卡避坑與手續費原則：</strong>
+          <ul>{payment_tips_li}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title-row">
+      <span class="sec-title">{svg_icon('tag', 11)} 本趟可能使用之 6 大退稅 App 與公司費用總覽</span>
+      <span class="sec-title-sub">唐吉／札幌藥妝走 J-TaxRefund 省最多</span>
+    </div>
+    <div class="tax-apps-grid">
+      {''.join(app_cards_html)}
+    </div>
+
+    <div class="sec-title-row">
+      <span class="sec-title">{svg_icon('plane', 11)} Day 5 那霸機場出境退稅 4 步驟（託運行李前完成）</span>
+      <span class="sec-title-sub">15:27 還車 → 15:45 抵航廈先辦判定</span>
+    </div>
+    <div class="tax-steps-grid">
+      {''.join(steps_html)}
+    </div>
+
+    <div class="sec-title-row">
+      <span class="sec-title">{svg_icon('warning', 11)} 特殊門市例外規則與避坑重點</span>
+      <span class="sec-title-sub">DFS / COSTCO / 機場現金機留意事項</span>
+    </div>
+    <div class="tax-special-grid">
+      {''.join(specials_html)}
+    </div>
+
+    <div class="back-colophon">
+      <div>
+        <div class="colophon-title">{svg_icon('wallet', 12)} 專屬互動工具：沖繩 2026 退稅收據管家 App（免費線上／離線使用）</div>
+        <div class="colophon-desc">
+          手機掃描或點擊右側按鈕開啟退稅管家 App：可拍照上傳各門市收據、分類歸檔所屬退稅公司（J-TaxRefund / Global Blue / GLOBAL TAX FREE / PIE VAT / JPrefund），並自動依 10% / 8% 稅率扣除手續費試算實領日圓與台幣總額。
+        </div>
+      </div>
+      <a class="colophon-btn" href="{tax_app_url}">開啟退稅收據 App ↗</a>
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <span>2026/12 沖繩 5 天 4 夜自駕行程手冊 · 完</span>
+    <a href="{tax_app_url}">{tax_app_url}</a>
   </div>
 </section>
 """
@@ -3038,6 +3353,7 @@ def build_brochure_html(data):
         build_shopping_guide_page_2(data),
         build_gourmet_and_harmony_page(data),
         build_prep_and_packing_page(data),
+        build_taxfree_guide_page(data),
     ]
 
     html_doc = f"""<!DOCTYPE html>
@@ -3430,8 +3746,8 @@ def main():
     print(f"  - {PDF_ROOT_OUT}")
     print(f"  - {PDF_DIST_OUT}")
 
-    if page_count != 11:
-        raise RuntimeError(f"Expected 11 PDF pages, got {page_count}")
+    if page_count != 12:
+        raise RuntimeError(f"Expected 12 PDF pages, got {page_count}")
 
 
 if __name__ == "__main__":
