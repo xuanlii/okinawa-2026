@@ -11098,13 +11098,65 @@ body {
   border-top: 1px dashed var(--border);
 }
 
+.weather-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-jma-official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.btn-jma-official-link:hover {
+  border-color: var(--primary);
+}
+
+.w5-source-pill,
+.w5-jma-rel {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+
+.w5-source-pill.is-official {
+  background: rgba(30, 58, 95, 0.12);
+  color: var(--primary);
+}
+
+.w5-source-pill.is-gsm {
+  background: var(--bg-subtle);
+  color: var(--text-subtle);
+}
+
+.w5-jma-rel {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
 [data-theme="dark"] .twb-status-tag.is-storm {
   color: #FCA5A5;
 }
 
 [data-theme="dark"] .twb-status-tag.is-rain,
 [data-theme="dark"] .weather-crowd-pill.is-high,
-[data-theme="dark"] .twb-crowd-pill.is-high {
+[data-theme="dark"] .twb-crowd-pill.is-high,
+[data-theme="dark"] .w5-jma-rel {
   color: #FDBA74;
 }
 
@@ -11129,6 +11181,8 @@ body {
   .btn-twb-swap,
   .btn-twb-rain,
   .btn-twb-panel,
+  .weather-topbar-actions,
+  .btn-jma-official-link,
   .btn-refresh-weather {
     width: 100%;
   }

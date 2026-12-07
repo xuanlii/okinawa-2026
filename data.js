@@ -4778,101 +4778,123 @@ const TAX_FREE_APPS_GUIDE = {
 };
 
 const WEATHER_DYNAMIC_GUIDE = {
-  "snapshotUpdatedAt": "2026-12-07 11:58 (UTC+8)",
-  "apiEndpoint": "https://api.open-meteo.com/v1/forecast?latitude=26.2124,26.3167&longitude=127.6809,127.7578&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,precipitation_probability,precipitation,wind_speed_10m&timezone=Asia%2FTokyo&start_date=2026-12-12&end_date=2026-12-16",
+  "snapshotUpdatedAt": "2026-12-07 17:00 JST（日本氣象廳官方 471000 ＋ JMA GSM）",
+  "jmaOfficialEndpoint": "https://www.jma.go.jp/bosai/forecast/data/forecast/471000.json",
+  "jmaModelEndpoint": "https://api.open-meteo.com/v1/jma?latitude=26.2124,26.3167&longitude=127.6809,127.7578&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&hourly=weather_code,precipitation,wind_speed_10m&timezone=Asia%2FTokyo&start_date=2026-12-12&end_date=2026-12-16",
+  "jmaWebUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=471000",
   "fallbackForecast": {
     "naha": {
       "2026-12-12": {
-        "wmo": 55,
-        "tMin": 21.0,
-        "tMax": 24.0,
-        "pop": 53,
-        "rainSum": 4.2,
-        "windMax": 23.8,
-        "slots": { "09": { "wmo": 51, "pop": 53, "rain": 0.1 }, "12": { "wmo": 3, "pop": 43, "rain": 0.0 }, "15": { "wmo": 51, "pop": 41, "rain": 0.2 }, "18": { "wmo": 3, "pop": 35, "rain": 0.0 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "B",
+        "tMin": 18,
+        "tMax": 23,
+        "pop": 60,
+        "rainSum": 0.7,
+        "windMax": 33.3,
+        "slots": { "09": { "wmo": 3, "rain": 0.0, "wind": 29.3 }, "12": { "wmo": 3, "rain": 0.0, "wind": 29.9 }, "15": { "wmo": 3, "rain": 0.0, "wind": 30.7 }, "18": { "wmo": 3, "rain": 0.0, "wind": 32.2 } }
       },
       "2026-12-13": {
-        "wmo": 51,
-        "tMin": 21.1,
-        "tMax": 25.5,
-        "pop": 58,
-        "rainSum": 5.3,
-        "windMax": 18.9,
-        "slots": { "09": { "wmo": 51, "pop": 31, "rain": 0.1 }, "12": { "wmo": 51, "pop": 44, "rain": 0.3 }, "15": { "wmo": 51, "pop": 57, "rain": 0.3 }, "18": { "wmo": 51, "pop": 58, "rain": 0.3 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "C",
+        "tMin": 19,
+        "tMax": 24,
+        "pop": 50,
+        "rainSum": 25.7,
+        "windMax": 34.4,
+        "slots": { "09": { "wmo": 53, "rain": 0.8, "wind": 32.4 }, "12": { "wmo": 61, "rain": 1.5, "wind": 23.5 }, "15": { "wmo": 61, "rain": 1.5, "wind": 17.6 }, "18": { "wmo": 61, "rain": 1.6, "wind": 18.4 } }
       },
       "2026-12-14": {
-        "wmo": 95,
-        "tMin": 18.5,
-        "tMax": 23.7,
-        "pop": 73,
-        "rainSum": 11.0,
-        "windMax": 27.0,
-        "slots": { "09": { "wmo": 80, "pop": 73, "rain": 1.3 }, "12": { "wmo": 51, "pop": 66, "rain": 0.4 }, "15": { "wmo": 51, "pop": 53, "rain": 0.4 }, "18": { "wmo": 51, "pop": 41, "rain": 0.1 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "B",
+        "tMin": 19,
+        "tMax": 24,
+        "pop": 60,
+        "rainSum": 19.3,
+        "windMax": 39.3,
+        "slots": { "09": { "wmo": 61, "rain": 2.2, "wind": 25.6 }, "12": { "wmo": 51, "rain": 0.3, "wind": 24.6 }, "15": { "wmo": 51, "rain": 0.3, "wind": 37.1 }, "18": { "wmo": 2, "rain": 0.0, "wind": 38.8 } }
       },
       "2026-12-15": {
-        "wmo": 51,
-        "tMin": 16.6,
-        "tMax": 19.6,
-        "pop": 19,
-        "rainSum": 0.4,
-        "windMax": 26.8,
-        "slots": { "09": { "wmo": 3, "pop": 2, "rain": 0.0 }, "12": { "wmo": 2, "pop": 4, "rain": 0.0 }, "15": { "wmo": 1, "pop": 6, "rain": 0.0 }, "18": { "wmo": 0, "pop": 4, "rain": 0.0 } }
+        "sourceTag": "jma-gsm",
+        "jmaCode": "",
+        "reliability": "",
+        "tMin": 20.7,
+        "tMax": 21.6,
+        "pop": 10,
+        "rainSum": 0.1,
+        "windMax": 34.2,
+        "slots": { "09": { "wmo": 1, "rain": 0.0, "wind": 28.4 }, "12": { "wmo": 1, "rain": 0.0, "wind": 29.2 }, "15": { "wmo": 0, "rain": 0.0, "wind": 30.1 }, "18": { "wmo": 1, "rain": 0.0, "wind": 28.6 } }
       },
       "2026-12-16": {
-        "wmo": 3,
-        "tMin": 16.6,
-        "tMax": 22.5,
-        "pop": 16,
-        "rainSum": 0.0,
-        "windMax": 17.5,
-        "slots": { "09": { "wmo": 1, "pop": 8, "rain": 0.0 }, "12": { "wmo": 1, "pop": 13, "rain": 0.0 }, "15": { "wmo": 1, "pop": 16, "rain": 0.0 }, "18": { "wmo": 2, "pop": 14, "rain": 0.0 } }
+        "sourceTag": "jma-gsm",
+        "jmaCode": "",
+        "reliability": "",
+        "tMin": 20.7,
+        "tMax": 22.0,
+        "pop": 10,
+        "rainSum": 0.2,
+        "windMax": 26.4,
+        "slots": { "09": { "wmo": 1, "rain": 0.0, "wind": 26.3 }, "12": { "wmo": 1, "rain": 0.0, "wind": 25.2 }, "15": { "wmo": 1, "rain": 0.0, "wind": 24.1 }, "18": { "wmo": 1, "rain": 0.0, "wind": 23.1 } }
       }
     },
     "chatan": {
       "2026-12-12": {
-        "wmo": 80,
-        "tMin": 20.8,
-        "tMax": 23.3,
-        "pop": 53,
-        "rainSum": 9.8,
-        "windMax": 23.2,
-        "slots": { "09": { "wmo": 51, "pop": 53, "rain": 0.1 }, "12": { "wmo": 3, "pop": 43, "rain": 0.0 }, "15": { "wmo": 51, "pop": 41, "rain": 0.4 }, "18": { "wmo": 51, "pop": 35, "rain": 0.1 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "B",
+        "tMin": 18,
+        "tMax": 23,
+        "pop": 60,
+        "rainSum": 0.5,
+        "windMax": 13.9,
+        "slots": { "09": { "wmo": 3, "rain": 0.0, "wind": 13.3 }, "12": { "wmo": 3, "rain": 0.0, "wind": 13.5 }, "15": { "wmo": 2, "rain": 0.0, "wind": 13.5 }, "18": { "wmo": 3, "rain": 0.0, "wind": 13.5 } }
       },
       "2026-12-13": {
-        "wmo": 53,
-        "tMin": 20.8,
-        "tMax": 24.7,
-        "pop": 58,
-        "rainSum": 8.2,
-        "windMax": 20.5,
-        "slots": { "09": { "wmo": 51, "pop": 31, "rain": 0.3 }, "12": { "wmo": 51, "pop": 44, "rain": 0.2 }, "15": { "wmo": 51, "pop": 57, "rain": 0.2 }, "18": { "wmo": 51, "pop": 58, "rain": 0.4 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "C",
+        "tMin": 19,
+        "tMax": 24,
+        "pop": 50,
+        "rainSum": 33.4,
+        "windMax": 16.3,
+        "slots": { "09": { "wmo": 55, "rain": 1.2, "wind": 16.3 }, "12": { "wmo": 61, "rain": 2.0, "wind": 12.8 }, "15": { "wmo": 61, "rain": 2.0, "wind": 8.3 }, "18": { "wmo": 61, "rain": 1.9, "wind": 7.9 } }
       },
       "2026-12-14": {
-        "wmo": 95,
-        "tMin": 18.5,
-        "tMax": 23.2,
-        "pop": 73,
-        "rainSum": 20.4,
-        "windMax": 27.0,
-        "slots": { "09": { "wmo": 95, "pop": 73, "rain": 2.2 }, "12": { "wmo": 53, "pop": 66, "rain": 0.7 }, "15": { "wmo": 53, "pop": 53, "rain": 0.7 }, "18": { "wmo": 51, "pop": 41, "rain": 0.2 } }
+        "sourceTag": "jma-official",
+        "jmaCode": "202",
+        "reliability": "B",
+        "tMin": 19,
+        "tMax": 24,
+        "pop": 60,
+        "rainSum": 16.1,
+        "windMax": 15.2,
+        "slots": { "09": { "wmo": 61, "rain": 1.8, "wind": 11.5 }, "12": { "wmo": 51, "rain": 0.1, "wind": 9.5 }, "15": { "wmo": 51, "rain": 0.1, "wind": 14.4 }, "18": { "wmo": 2, "rain": 0.0, "wind": 14.8 } }
       },
       "2026-12-15": {
-        "wmo": 51,
-        "tMin": 16.7,
-        "tMax": 19.4,
-        "pop": 19,
-        "rainSum": 0.4,
-        "windMax": 27.0,
-        "slots": { "09": { "wmo": 3, "pop": 2, "rain": 0.0 }, "12": { "wmo": 2, "pop": 4, "rain": 0.0 }, "15": { "wmo": 1, "pop": 6, "rain": 0.0 }, "18": { "wmo": 1, "pop": 4, "rain": 0.0 } }
+        "sourceTag": "jma-gsm",
+        "jmaCode": "",
+        "reliability": "",
+        "tMin": 19.3,
+        "tMax": 21.1,
+        "pop": 10,
+        "rainSum": 0.6,
+        "windMax": 13.0,
+        "slots": { "09": { "wmo": 2, "rain": 0.0, "wind": 11.2 }, "12": { "wmo": 1, "rain": 0.0, "wind": 11.9 }, "15": { "wmo": 1, "rain": 0.0, "wind": 12.2 }, "18": { "wmo": 51, "rain": 0.1, "wind": 10.3 } }
       },
       "2026-12-16": {
-        "wmo": 3,
-        "tMin": 16.7,
-        "tMax": 22.5,
-        "pop": 16,
-        "rainSum": 0.0,
-        "windMax": 17.2,
-        "slots": { "09": { "wmo": 3, "pop": 8, "rain": 0.0 }, "12": { "wmo": 2, "pop": 13, "rain": 0.0 }, "15": { "wmo": 1, "pop": 16, "rain": 0.0 }, "18": { "wmo": 2, "pop": 14, "rain": 0.0 } }
+        "sourceTag": "jma-gsm",
+        "jmaCode": "",
+        "reliability": "",
+        "tMin": 19.3,
+        "tMax": 21.6,
+        "pop": 10,
+        "rainSum": 0.8,
+        "windMax": 12.3,
+        "slots": { "09": { "wmo": 0, "rain": 0.0, "wind": 11.6 }, "12": { "wmo": 51, "rain": 0.1, "wind": 12.1 }, "15": { "wmo": 51, "rain": 0.1, "wind": 12.2 }, "18": { "wmo": 51, "rain": 0.1, "wind": 11.5 } }
       }
     }
   },
@@ -4908,7 +4930,7 @@ const WEATHER_DYNAMIC_GUIDE = {
           "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Okinawa+Nanjo+Warehouse",
           "indoorBadge": "高挑室內賣場＋有頂連通購物",
           "elderFriendly": "少折返少淋雨，提早入住 Ocean Tree 休整",
-          "detail": "12/12 週六 12:00 降雨機率 43%(0mm)，趁午後較穩在美國村拍照用餐；15:00 起有零星陣雨前就先進室内 COSTCO 採買。"
+          "detail": "12/12 週六日本氣象廳官方預報陰有時短暫雨（信賴度 B、降雨率 60%），但 JMA GSM 顯示日間北谷雨量僅 0.0–0.5mm，趁中午較穩時段拍照逛街，15:00 後進室內 COSTCO 採買最保險。"
         }
       ]
     },
@@ -4934,7 +4956,7 @@ const WEATHER_DYNAMIC_GUIDE = {
           "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Okinawa",
           "indoorBadge": "100% 大型遮雨拱廊街",
           "elderFriendly": "全程不用撐傘、1F 海鮮魚貨＋2F 冷氣食堂座",
-          "detail": "12/13 週日午後降雨機率達 57–58%，把購物集中於從「唐吉訶德旁平和通入口」直進的遮雨拱廊區（鹽屋、藥妝、伴手禮一次買齊），完全不濕身。"
+          "detail": "日本氣象廳官方＋JMA GSM 預估 12/13 週日全島將有 25–33mm 顯著降雨（官方 50%、信賴度 C），把購物集中於從「唐吉訶德旁平和通入口」直進的遮雨拱廊區（鹽屋、藥妝、伴手禮一次買齊），完全不濕身。"
         },
         {
           "name": "新都心雨備：沖繩縣立博物館・美術館 ＋ 那霸 Main Place",
@@ -4959,7 +4981,7 @@ const WEATHER_DYNAMIC_GUIDE = {
       "crowdLabel": "🟢 週一平日（商場＆景點人最少）",
       "crowdNote": "本趟原定最具「海景戶外感」的一天（波上宮海崖＋瀨長島看海吹風夕陽），週一平日人潮極少，是與 Day 4 對調的最佳候選日！",
       "swappable": true,
-      "fixedWarning": "依目前氣象資料，12/14 白天出現陣雨／雷雨（最高 73%／11–20mm／陣風 27km/h），強烈建議與 12/15(週二晴天) 整日對調！",
+      "fixedWarning": "依日本氣象廳官方（471000）＋ JMA GSM 預報，12/14 週一那霸降雨率 60%（信賴度 B、累計 19.3mm、午後強風 37–39km/h），強烈建議與 12/15(週二 JMA 0.0mm 晴天) 整日對調！",
       "rainBackups": [
         {
           "name": "【最推薦對調】直接將 Day 4「PARCO CITY 狂逛 5 小時＋敘敘苑」移到 12/14 週一！",
@@ -5002,13 +5024,13 @@ const WEATHER_DYNAMIC_GUIDE = {
       "indoorRatioPct": 90,
       "crowdLevel": "low",
       "crowdLabel": "🟢 週二平日（全趟人潮最低＋大晴天首選）",
-      "crowdNote": "12/15 週二不僅平日人最少，且白天 09:00–18:00 降雨機率僅 2–6% (0.0mm)！把原本週二的「純室內商場日」浪費在晴天太可惜。",
+      "crowdNote": "依日本氣象廳 JMA GSM 數值模型，12/15 週二白天 09:00–18:00 降水量 0.0mm 完全放晴且屬週二平日人最少！把純室內商場日留給晴天太可惜。",
       "swappable": true,
-      "fixedWarning": "目前 12/15 清晨微雨後 09:00 起徹底放晴至日落，務必優先把「波上宮＋瀨長島海景夕陽」排在這天！提醒：週一～二早上先別走首里正殿若逢塞車請 08:45 出發。",
+      "fixedWarning": "12/15 週二白天為全趟最乾爽晴朗時段（0.0mm），務必優先把「波上宮＋瀨長島海景夕陽」排在這天！提醒：週一～二早上先別走首里正殿若逢塞車請 08:45 出發。",
       "rainBackups": [
         {
           "name": "【晴天承接首選】把「波上宮 ＋ 瀨長島夕陽」放來 12/15 週二！",
-          "replaceNote": "好天氣最大化：晴空 2% 降雨＋平日海景不排隊",
+          "replaceNote": "好天氣最大化：JMA GSM 白天 0.0mm＋平日海景不排隊",
           "driveTime": "市區往瀨長島僅 15 分鐘，順遊波上宮超順",
           "mapCode": "33 185 022*00",
           "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Naminoue+Shrine+and+Senagajima",
@@ -5039,7 +5061,7 @@ const WEATHER_DYNAMIC_GUIDE = {
       "crowdLabel": "🟢 週三平日（南區零阻塞・好還車）",
       "crowdNote": "週三宜野灣晚間雖有葉加瀬太郎演唱會，但本團全程在最南端（豐崎 → 小祿 → 機場）完全不受影響。",
       "swappable": false,
-      "fixedWarning": "Day 5 綁定 15:27 Toyota 還車與 18:15 班機，不得與其他天對調；若 Day 3 瀨長島被雨破壞，可趁 Day 5 上午好天氣（09:00 僅 8% 降雨、微風 12km/h）短暫補打卡！",
+      "fixedWarning": "Day 5 綁定 15:27 Toyota 還車與 18:15 班機，不得與其他天對調；若 Day 3 瀨長島因降雨風大受影響，可趁 Day 5 上午（JMA GSM 0.0mm 放晴）短暫補打卡！",
       "rainBackups": [
         {
           "name": "【晴天彈性補救】10:00–11:15 瀨長島藍天補考看飛機（距豐崎僅 8 分鐘）",
@@ -5047,9 +5069,9 @@ const WEATHER_DYNAMIC_GUIDE = {
           "driveTime": "道之驛豐崎北上 8 分鐘；11:15 離開赴 AEON 那霸僅 10 分",
           "mapCode": "33 002 605*44",
           "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Senagajima+Umikaji+Terrace",
-          "indoorBadge": "好天氣補票救星（16°C–22°C 微風晴朗）",
+          "indoorBadge": "好天氣補票救星（21–22°C 晴時多雲 0.0mm）",
           "elderFriendly": "純拍照喝杯咖啡 45 分鐘不累，緊接進 AEON 吃飯吹冷氣",
-          "detail": "12/16 週三上午全趟最乾爽（0.0mm、風速僅 12km/h），若前幾天因下雨錯過海景，趁早上快速拍藍天＋海峽飛機降落再進小祿吃通堂拉麵！"
+          "detail": "12/16 週三上午 JMA GSM 預估全段 0.0mm 晴時多雲，若前幾天因下雨錯過海景，趁早上快速拍藍天＋海峽飛機降落再進小祿吃通堂拉麵！"
         },
         {
           "name": "【雨天無縫備案】道之驛豐崎屋簷農產 ＋ iias 豐崎 ＋ AEON 那霸室內停車直通賣場",
