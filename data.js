@@ -4776,3 +4776,292 @@ const TAX_FREE_APPS_GUIDE = {
     "quickPrompt": "請幫我辨識這幾張沖繩購物收據照片（適用 2026/11 日本先付後退免稅新制：一般品 10%、食品飲料 8%，同店同日未稅滿 ¥5,000 可退，一般品與消耗品已合併無上限）。\n\n請列出：\n1. 每張收據的店名、10%/8% 含稅額、未稅額、原始稅額，以及應歸屬哪家退稅平台（J-TaxRefund 0–1%／GLOBAL TAX FREE 1–1.5%／Global Blue 1.55–2.3%／PIE VAT 1.5–2%／JPrefund TX ID；另外 DFS 免走 App、COSTCO 無退稅請直接剔除）。\n2. 怎麼退才能退到最完整稅金：\n   - 哪些還沒湊滿未稅 ¥5,000（差幾日圓？哪幾張可在 PARCO CITY 1F 櫃台同日合算？）\n   - 哪些固定手續費太貴不划算（如 3COINS 固定扣 ¥320），或哪幾張一定要在當日 23:59 前上傳 PIE VAT\n   - 總結目前全部可實領的預估淨退稅金額（¥ 與 NT$，匯率 0.215），並提醒 Day 5 那霸機場託運行李前要掃 KIOSK / Visit Japan Web 綠燈、優先綁 JCB 卡避開 DCC 與機場換現機匯差。"
   }
 };
+
+const WEATHER_DYNAMIC_GUIDE = {
+  "snapshotUpdatedAt": "2026-12-07 11:58 (UTC+8)",
+  "apiEndpoint": "https://api.open-meteo.com/v1/forecast?latitude=26.2124,26.3167&longitude=127.6809,127.7578&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,precipitation_probability,precipitation,wind_speed_10m&timezone=Asia%2FTokyo&start_date=2026-12-12&end_date=2026-12-16",
+  "fallbackForecast": {
+    "naha": {
+      "2026-12-12": {
+        "wmo": 55,
+        "tMin": 21.0,
+        "tMax": 24.0,
+        "pop": 53,
+        "rainSum": 4.2,
+        "windMax": 23.8,
+        "slots": { "09": { "wmo": 51, "pop": 53, "rain": 0.1 }, "12": { "wmo": 3, "pop": 43, "rain": 0.0 }, "15": { "wmo": 51, "pop": 41, "rain": 0.2 }, "18": { "wmo": 3, "pop": 35, "rain": 0.0 } }
+      },
+      "2026-12-13": {
+        "wmo": 51,
+        "tMin": 21.1,
+        "tMax": 25.5,
+        "pop": 58,
+        "rainSum": 5.3,
+        "windMax": 18.9,
+        "slots": { "09": { "wmo": 51, "pop": 31, "rain": 0.1 }, "12": { "wmo": 51, "pop": 44, "rain": 0.3 }, "15": { "wmo": 51, "pop": 57, "rain": 0.3 }, "18": { "wmo": 51, "pop": 58, "rain": 0.3 } }
+      },
+      "2026-12-14": {
+        "wmo": 95,
+        "tMin": 18.5,
+        "tMax": 23.7,
+        "pop": 73,
+        "rainSum": 11.0,
+        "windMax": 27.0,
+        "slots": { "09": { "wmo": 80, "pop": 73, "rain": 1.3 }, "12": { "wmo": 51, "pop": 66, "rain": 0.4 }, "15": { "wmo": 51, "pop": 53, "rain": 0.4 }, "18": { "wmo": 51, "pop": 41, "rain": 0.1 } }
+      },
+      "2026-12-15": {
+        "wmo": 51,
+        "tMin": 16.6,
+        "tMax": 19.6,
+        "pop": 19,
+        "rainSum": 0.4,
+        "windMax": 26.8,
+        "slots": { "09": { "wmo": 3, "pop": 2, "rain": 0.0 }, "12": { "wmo": 2, "pop": 4, "rain": 0.0 }, "15": { "wmo": 1, "pop": 6, "rain": 0.0 }, "18": { "wmo": 0, "pop": 4, "rain": 0.0 } }
+      },
+      "2026-12-16": {
+        "wmo": 3,
+        "tMin": 16.6,
+        "tMax": 22.5,
+        "pop": 16,
+        "rainSum": 0.0,
+        "windMax": 17.5,
+        "slots": { "09": { "wmo": 1, "pop": 8, "rain": 0.0 }, "12": { "wmo": 1, "pop": 13, "rain": 0.0 }, "15": { "wmo": 1, "pop": 16, "rain": 0.0 }, "18": { "wmo": 2, "pop": 14, "rain": 0.0 } }
+      }
+    },
+    "chatan": {
+      "2026-12-12": {
+        "wmo": 80,
+        "tMin": 20.8,
+        "tMax": 23.3,
+        "pop": 53,
+        "rainSum": 9.8,
+        "windMax": 23.2,
+        "slots": { "09": { "wmo": 51, "pop": 53, "rain": 0.1 }, "12": { "wmo": 3, "pop": 43, "rain": 0.0 }, "15": { "wmo": 51, "pop": 41, "rain": 0.4 }, "18": { "wmo": 51, "pop": 35, "rain": 0.1 } }
+      },
+      "2026-12-13": {
+        "wmo": 53,
+        "tMin": 20.8,
+        "tMax": 24.7,
+        "pop": 58,
+        "rainSum": 8.2,
+        "windMax": 20.5,
+        "slots": { "09": { "wmo": 51, "pop": 31, "rain": 0.3 }, "12": { "wmo": 51, "pop": 44, "rain": 0.2 }, "15": { "wmo": 51, "pop": 57, "rain": 0.2 }, "18": { "wmo": 51, "pop": 58, "rain": 0.4 } }
+      },
+      "2026-12-14": {
+        "wmo": 95,
+        "tMin": 18.5,
+        "tMax": 23.2,
+        "pop": 73,
+        "rainSum": 20.4,
+        "windMax": 27.0,
+        "slots": { "09": { "wmo": 95, "pop": 73, "rain": 2.2 }, "12": { "wmo": 53, "pop": 66, "rain": 0.7 }, "15": { "wmo": 53, "pop": 53, "rain": 0.7 }, "18": { "wmo": 51, "pop": 41, "rain": 0.2 } }
+      },
+      "2026-12-15": {
+        "wmo": 51,
+        "tMin": 16.7,
+        "tMax": 19.4,
+        "pop": 19,
+        "rainSum": 0.4,
+        "windMax": 27.0,
+        "slots": { "09": { "wmo": 3, "pop": 2, "rain": 0.0 }, "12": { "wmo": 2, "pop": 4, "rain": 0.0 }, "15": { "wmo": 1, "pop": 6, "rain": 0.0 }, "18": { "wmo": 1, "pop": 4, "rain": 0.0 } }
+      },
+      "2026-12-16": {
+        "wmo": 3,
+        "tMin": 16.7,
+        "tMax": 22.5,
+        "pop": 16,
+        "rainSum": 0.0,
+        "windMax": 17.2,
+        "slots": { "09": { "wmo": 3, "pop": 8, "rain": 0.0 }, "12": { "wmo": 2, "pop": 13, "rain": 0.0 }, "15": { "wmo": 1, "pop": 16, "rain": 0.0 }, "18": { "wmo": 2, "pop": 14, "rain": 0.0 } }
+      }
+    }
+  },
+  "dayProfiles": [
+    {
+      "day": 1,
+      "date": "2026-12-12",
+      "weekday": "週六",
+      "regionKey": "chatan",
+      "outdoorSensitivity": "high",
+      "indoorRatioPct": 45,
+      "crowdLevel": "high",
+      "crowdLabel": "🔴 假日＋點燈煙火高人潮",
+      "crowdNote": "週六下午北谷美國村＋聖誕燈飾＋20:00煙火車流極多，若同時飄雨 Depo 戶外動線會更顯擁擠。",
+      "swappable": false,
+      "fixedWarning": "Day 1 為抵沖繩取車與旅宿 Check-in 日無法整日對調；但美國村遇雨可立即無痛轉移至 12 分鐘車程的全室內商場。",
+      "rainBackups": [
+        {
+          "name": "AEON MALL Okinawa Rycom（沖繩最大全室內商場）",
+          "replaceNote": "取代或縮短：美國村戶外逛街",
+          "driveTime": "距北谷美國村約 12 分鐘車程",
+          "mapCode": "33 530 406*45",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+MALL+Okinawa+Rycom",
+          "indoorBadge": "100% 全室內冷暖氣",
+          "elderFriendly": "平緩推車電梯、免費大型立體室內停車、長輩座位超多",
+          "detail": "超過 220 間店鋪＋沖繩寶可夢中心＋大型食品館，週六雨天完全不淋雨，且避開美國村點燈後西岸國道 58 號大塞車。"
+        },
+        {
+          "name": "美國村室内店鋪群 ＋ 提早南下 COSTCO 南城全室內採買",
+          "replaceNote": "微調動線：15:00 前提早撤離美國村",
+          "driveTime": "走沖繩自動車道約 35 分鐘抵 COSTCO",
+          "mapCode": "232 527 424*82",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Okinawa+Nanjo+Warehouse",
+          "indoorBadge": "高挑室內賣場＋有頂連通購物",
+          "elderFriendly": "少折返少淋雨，提早入住 Ocean Tree 休整",
+          "detail": "12/12 週六 12:00 降雨機率 43%(0mm)，趁午後較穩在美國村拍照用餐；15:00 起有零星陣雨前就先進室内 COSTCO 採買。"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-13",
+      "weekday": "週日",
+      "regionKey": "naha",
+      "outdoorSensitivity": "medium",
+      "indoorRatioPct": 50,
+      "crowdLevel": "high",
+      "crowdLabel": "🔴 週日步行者天國＋航空祭爆量車潮",
+      "crowdNote": "12:00–18:00 國際通封街且適逢美軍基地航空祭周邊回堵；但牧志＆平和通皆為「全有頂拱廊」，小雨不影響逛街。",
+      "swappable": true,
+      "sundayLocked": true,
+      "fixedWarning": "注意：國際通步行者天國為「每週日限定」，週一～週三皆無封街體驗，建議原則保留週日逛拱廊街；惟須留意官方若宣布「大雨取消封街」即不封路。",
+      "rainBackups": [
+        {
+          "name": "平和通商店街 ➔ 市場本通 ➔ 第一牧志公設市場（全程有頂棚）",
+          "replaceNote": "取代：國際通主幹道露天段",
+          "driveTime": "牧志公園／D-Parking 步行 3 分鐘入棚區",
+          "mapCode": "33 158 273*22",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Okinawa",
+          "indoorBadge": "100% 大型遮雨拱廊街",
+          "elderFriendly": "全程不用撐傘、1F 海鮮魚貨＋2F 冷氣食堂座",
+          "detail": "12/13 週日午後降雨機率達 57–58%，把購物集中於從「唐吉訶德旁平和通入口」直進的遮雨拱廊區（鹽屋、藥妝、伴手禮一次買齊），完全不濕身。"
+        },
+        {
+          "name": "新都心雨備：沖繩縣立博物館・美術館 ＋ 那霸 Main Place",
+          "replaceNote": "重度大雨／長輩不想走市場時替換",
+          "driveTime": "離國際通北側約 8 分鐘車程（走內陸避國道 331）",
+          "mapCode": "33 188 643*55",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Okinawa+Prefectural+Museum+%26+Art+Museum",
+          "indoorBadge": "全室內文化展覽＋百貨",
+          "elderFriendly": "極致無障礙動線＋室內地下免費停車",
+          "detail": "若週日下雨＋航空祭交通過於壅塞，可捨棄國際通改走安謝／新都心，吹暖氣看琉球歷史文物並順逛 SAN-A Naha Main Place。"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-14",
+      "weekday": "週一",
+      "regionKey": "naha",
+      "outdoorSensitivity": "high",
+      "indoorRatioPct": 35,
+      "crowdLevel": "low",
+      "crowdLabel": "🟢 週一平日（商場＆景點人最少）",
+      "crowdNote": "本趟原定最具「海景戶外感」的一天（波上宮海崖＋瀨長島看海吹風夕陽），週一平日人潮極少，是與 Day 4 對調的最佳候選日！",
+      "swappable": true,
+      "fixedWarning": "依目前氣象資料，12/14 白天出現陣雨／雷雨（最高 73%／11–20mm／陣風 27km/h），強烈建議與 12/15(週二晴天) 整日對調！",
+      "rainBackups": [
+        {
+          "name": "【最推薦對調】直接將 Day 4「PARCO CITY 狂逛 5 小時＋敘敘苑」移到 12/14 週一！",
+          "replaceNote": "最佳解法：完全避開週一雷雨，且週一商場比週二更空曠",
+          "driveTime": "Ocean Tree 走西岸或自動車道約 28 分鐘進室內車庫",
+          "mapCode": "33 340 854*82",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY",
+          "indoorBadge": "95% 全室內（PARCO＋WORKMAN＋DFS）",
+          "elderFriendly": "車直接開進商場室內停車棟，零淋雨走 5 小時無壓力",
+          "detail": "將原本極度依賴藍天的「波上宮＋瀨長島」延後到 12/15 週二晴天！若敘敘苑可改期，這是最完美的一鍵晴雨對調方案。"
+        },
+        {
+          "name": "【若 12/15 敘敘苑不可改期】DMM Kariyushi 水族館 ＋ iias 沖繩豐崎（南區全室內）",
+          "replaceNote": "取代：12/14 午後瀨長島吹風戶外行程",
+          "driveTime": "距 Sports Depo / 那霸約 15–18 分鐘（回 Ocean Tree 僅 12 分）",
+          "mapCode": "232 543 341*66",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=DMM+Kariyushi+Aquarium",
+          "indoorBadge": "100% 全室內水上生態館＋大型購物中心",
+          "elderFriendly": "全館平緩坡道與大型電梯，看企鵝樹懶免淋雨",
+          "detail": "上午 08:30 先趁波上宮快速撐傘參拜後直奔有頂棚的 DFS＋Sports Depo 採買；下午 15:00 放棄濕冷的瀨長島，改逛緊鄰豐崎海灘的大型室內商場 iias 與 DMM 水族館。"
+        },
+        {
+          "name": "【備選地底奇景】沖繩世界 玉泉洞（30 萬年鐘乳石洞不受天候影響）",
+          "replaceNote": "取代：午後瀨長島戶外行程（順路回南城／糸滿）",
+          "driveTime": "距那霸約 25 分鐘，距 Ocean Tree 僅 18 分鐘",
+          "mapCode": "232 495 330*28",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Okinawa+World+Gyokusendo",
+          "indoorBadge": "恆溫 21°C 全天然地下洞穴＋有頂棚工藝村",
+          "elderFriendly": "洞內濕滑需扶欄杆慢行，長輩步行約 30–40 分鐘需穿止滑鞋",
+          "detail": "日本第二大鐘乳石洞，地底完全不受外頭強風大雨影響；參觀後可於園區有頂太鼓秀區休息，傍晚順路至 MaxValu 豐見城買晚餐食材。"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-15",
+      "weekday": "週二",
+      "regionKey": "naha",
+      "outdoorSensitivity": "low",
+      "indoorRatioPct": 90,
+      "crowdLevel": "low",
+      "crowdLabel": "🟢 週二平日（全趟人潮最低＋大晴天首選）",
+      "crowdNote": "12/15 週二不僅平日人最少，且白天 09:00–18:00 降雨機率僅 2–6% (0.0mm)！把原本週二的「純室內商場日」浪費在晴天太可惜。",
+      "swappable": true,
+      "fixedWarning": "目前 12/15 清晨微雨後 09:00 起徹底放晴至日落，務必優先把「波上宮＋瀨長島海景夕陽」排在這天！提醒：週一～二早上先別走首里正殿若逢塞車請 08:45 出發。",
+      "rainBackups": [
+        {
+          "name": "【晴天承接首選】把「波上宮 ＋ 瀨長島夕陽」放來 12/15 週二！",
+          "replaceNote": "好天氣最大化：晴空 2% 降雨＋平日海景不排隊",
+          "driveTime": "市區往瀨長島僅 15 分鐘，順遊波上宮超順",
+          "mapCode": "33 185 022*00",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Naminoue+Shrine+and+Senagajima",
+          "indoorBadge": "晴天必跑：懸崖海景神社＋沖繩小希臘日落",
+          "elderFriendly": "週二幸福鬆餅＆咖啡廳排隊時間比週末砍半，長輩坐海邊吹風超舒適",
+          "detail": "只要前一天（Day 3）有逛完 PARCO CITY，今天就可以用整天的好陽光徹底享受波上宮藍天、DFS 免稅與瀨長島金黃海景！"
+        },
+        {
+          "name": "【若原 Day 4 遇突發雨之微調】略過達磨寺戶外階梯 ➔ 直入 PARCO CITY 室內車庫",
+          "replaceNote": "原定行程 90% 已為室內，僅微調首里段",
+          "driveTime": "提早至 PARCO 室內 B1/2F 停車免撐傘",
+          "mapCode": "33 340 854*82",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY",
+          "indoorBadge": "95% 全室內商場連通",
+          "elderFriendly": "免爬達磨寺階梯，直接優雅吃敘敘苑＋逛街",
+          "detail": "若 12/15 當天預報突然轉雨且沒對調日期，只需跳過西來院達磨寺室外段，改早 30 分鐘直達 PARCO CITY 地下樓層避雨。"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-16",
+      "weekday": "週三",
+      "regionKey": "naha",
+      "outdoorSensitivity": "medium",
+      "indoorRatioPct": 80,
+      "crowdLevel": "low",
+      "crowdLabel": "🟢 週三平日（南區零阻塞・好還車）",
+      "crowdNote": "週三宜野灣晚間雖有葉加瀬太郎演唱會，但本團全程在最南端（豐崎 → 小祿 → 機場）完全不受影響。",
+      "swappable": false,
+      "fixedWarning": "Day 5 綁定 15:27 Toyota 還車與 18:15 班機，不得與其他天對調；若 Day 3 瀨長島被雨破壞，可趁 Day 5 上午好天氣（09:00 僅 8% 降雨、微風 12km/h）短暫補打卡！",
+      "rainBackups": [
+        {
+          "name": "【晴天彈性補救】10:00–11:15 瀨長島藍天補考看飛機（距豐崎僅 8 分鐘）",
+          "replaceNote": "若 Day 3 沒看到藍天瀨長島且 Day 5 上午放晴",
+          "driveTime": "道之驛豐崎北上 8 分鐘；11:15 離開赴 AEON 那霸僅 10 分",
+          "mapCode": "33 002 605*44",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Senagajima+Umikaji+Terrace",
+          "indoorBadge": "好天氣補票救星（16°C–22°C 微風晴朗）",
+          "elderFriendly": "純拍照喝杯咖啡 45 分鐘不累，緊接進 AEON 吃飯吹冷氣",
+          "detail": "12/16 週三上午全趟最乾爽（0.0mm、風速僅 12km/h），若前幾天因下雨錯過海景，趁早上快速拍藍天＋海峽飛機降落再進小祿吃通堂拉麵！"
+        },
+        {
+          "name": "【雨天無縫備案】道之驛豐崎屋簷農產 ＋ iias 豐崎 ＋ AEON 那霸室內停車直通賣場",
+          "replaceNote": "全程室內動線，行李鎖車廂安全乾爽",
+          "driveTime": "豐崎 ➔ AEON 那霸 ➔ 加油還車全段 15 分鐘內",
+          "mapCode": "33 095 274*13",
+          "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+Naha+Shopping+Center",
+          "indoorBadge": "100% 屋簷與室內商場",
+          "elderFriendly": "免淋雨裝箱打包免稅戰利品，準時 15:27 還車",
+          "detail": "AEON 那霸店附設室內多層立體停車場與單軌空橋，即使下雨也能乾爽完成最後退稅採買、通堂拉麵與加油還車。"
+        }
+      ]
+    }
+  ]
+};

@@ -772,7 +772,13 @@ document.addEventListener('DOMContentLoaded', () => {
     activeToolkitTab: 'panel-crossgen',
     activeSectionHash: '',
     activeShopHubSpotId: '',
-    isRestoringFromUrl: false
+    isRestoringFromUrl: false,
+    weatherData: null,
+    weatherSource: 'snapshot',
+    weatherLastChecked: '',
+    weatherLoading: false,
+    weatherSwapPair: JSON.parse(safeStorageGet('okinawa_weather_swap_pair_v1', 'null') || 'null'),
+    openRainBackupDays: {}
   };
 
   let mapGestureLocked = (typeof window !== 'undefined' && window.innerWidth <= 768);
@@ -1885,10 +1891,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   }
 
+  function getEffectiveSourceDay(displayDay) {
+    const pair = state.weatherSwapPair;
+    if (Array.isArray(pair) && pair.length === 2) {
+      if (displayDay === pair[0]) return pair[1];
+      if (displayDay === pair[1]) return pair[0];
+    }
+    return displayDay;
+  }
+
   function getFilteredItems() {
     if (typeof SCHEDULE_ITEMS === 'undefined') return [];
 
-    return SCHEDULE_ITEMS.filter(item => {
+    const mapped = SCHEDULE_ITEMS.map(item => {
+      const displayDay = getEffectiveSourceDay(item.day);
+      return displayDay === item.day ? item : Object.assign({}, item, { day: displayDay, originalDay: item.day });
+    });
+
+    const filtered = mapped.filter(item => {
       // Day Filter
       if (state.activeDay !== 0 && item.day !== state.activeDay) {
         return false;
@@ -1917,6 +1937,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       return true;
     });
+
+    if (state.activeDay === 0 && Array.isArray(state.weatherSwapPair) && state.weatherSwapPair.length === 2) {
+      return filtered.sort((a, b) => a.day - b.day);
+    }
+    return filtered;
   }
 
   /* ==========================================================================
@@ -2262,6 +2287,432 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  /* ==========================================================================
+     Live Weather Monitoring, Crowd-Aware Dynamic Swap & 5-Day Rain Backups
+     ========================================================================== */
+  function describeWmoWeather(wmo) {
+    const code = Number(wmo) || 0;
+    if (code >= 95) return { icon: '⛈️', label: '雷陣雨', severity: 'storm' };
+    if (code >= 80) return { icon: '🌦️', label: '陣雨', severity: 'rain' };
+    if (code >= 61) return { icon: '🌧️', label: '有雨', severity: 'rain' };
+    if (code >= 51) return { icon: '🌦️', label: '毛毛細雨', severity: 'rain' };
+    if (code === 3) return { icon: '☁️', label: '多雲陰天', severity: 'cloudy' };
+    if (code === 2) return { icon: '⛅', label: '多雲時晴', severity: 'partly' };
+    return { icon: '☀️', label: '晴朗好天氣', severity: 'sunny' };
+  }
+
+  function getActiveForecastDataset() {
+    if (state.weatherData && state.weatherData.naha && state.weatherData.chatan) {
+      return state.weatherData;
+    }
+    if (typeof WEATHER_DYNAMIC_GUIDE !== 'undefined' && WEATHER_DYNAMIC_GUIDE.fallbackForecast) {
+      return WEATHER_DYNAMIC_GUIDE.fallbackForecast;
+    }
+    return null;
+  }
+
+  function parseLiveOpenMeteoPayload(rawArr) {
+    if (!Array.isArray(rawArr) || rawArr.length < 2) return null;
+    const keys = ['naha', 'chatan'];
+    const result = { naha: {}, chatan: {} };
+
+    keys.forEach((locKey, idx) => {
+      const loc = rawArr[idx];
+      if (!loc || !loc.daily || !Array.isArray(loc.daily.time)) return;
+      const d = loc.daily;
+      const h = loc.hourly || {};
+      d.time.forEach((dateStr, i) => {
+        const slots = {};
+        if (Array.isArray(h.time)) {
+          ['09', '12', '15', '18'].forEach(hr => {
+            const targetPrefix = `${dateStr}T${hr}:00`;
+            const hi = h.time.indexOf(targetPrefix);
+            if (hi >= 0) {
+              slots[hr] = {
+                wmo: Number(h.weather_code && h.weather_code[hi]) || 0,
+                pop: Number(h.precipitation_probability && h.precipitation_probability[hi]) || 0,
+                rain: Number(h.precipitation && h.precipitation[hi]) || 0
+              };
+            }
+          });
+        }
+        result[locKey][dateStr] = {
+          wmo: Number(d.weather_code && d.weather_code[i]) || 0,
+          tMin: Number(d.temperature_2m_min && d.temperature_2m_min[i]) || 17,
+          tMax: Number(d.temperature_2m_max && d.temperature_2m_max[i]) || 22,
+          pop: Number(d.precipitation_probability_max && d.precipitation_probability_max[i]) || 0,
+          rainSum: Number(d.precipitation_sum && d.precipitation_sum[i]) || 0,
+          windMax: Number(d.wind_speed_10m_max && d.wind_speed_10m_max[i]) || 15,
+          slots
+        };
+      });
+    });
+
+    if (!Object.keys(result.naha).length) return null;
+    return result;
+  }
+
+  function computeDayForecastMetrics(profile, dataset) {
+    const locKey = profile.regionKey === 'chatan' ? 'chatan' : 'naha';
+    const raw = (dataset && dataset[locKey] && dataset[locKey][profile.date])
+      || (dataset && dataset.naha && dataset.naha[profile.date])
+      || null;
+    if (!raw) return null;
+
+    const slotVals = ['09', '12', '15', '18']
+      .map(hr => raw.slots && raw.slots[hr])
+      .filter(Boolean);
+    const daytimePop = slotVals.length ? Math.max(...slotVals.map(s => Number(s.pop) || 0)) : (Number(raw.pop) || 0);
+    const daytimeRain = slotVals.length
+      ? Math.round(slotVals.reduce((acc, s) => acc + (Number(s.rain) || 0), 0) * 10) / 10
+      : (Number(raw.rainSum) || 0);
+    const daytimeWmo = slotVals.length
+      ? (slotVals.reduce((worst, s) => (Number(s.wmo) > worst ? Number(s.wmo) : worst), 0))
+      : (Number(raw.wmo) || 0);
+
+    let level = 'sunny';
+    let badgeText = '☀️ 晴朗適宜戶外';
+    if (raw.wmo >= 95 || daytimePop >= 68 || raw.rainSum >= 10) {
+      level = 'storm';
+      badgeText = '⛈️ 明顯雷雨・強烈建議室內';
+    } else if (daytimePop >= 45 || daytimeRain >= 1.5 || raw.rainSum >= 4) {
+      level = 'rain';
+      badgeText = '🌦️ 有雨風險・備雨傘/雨備';
+    } else if (daytimePop >= 22) {
+      level = 'cloudy';
+      badgeText = '⛅ 多雲偶飄・戶外大致可行';
+    } else {
+      level = 'sunny';
+      badgeText = '☀️ 白天晴朗無雨・戶外黃金日';
+    }
+
+    const meta = describeWmoWeather(daytimePop <= 20 && raw.wmo >= 50 ? 2 : raw.wmo);
+    return {
+      raw,
+      daytimePop,
+      daytimeRain,
+      daytimeWmo,
+      level,
+      badgeText,
+      icon: meta.icon,
+      weatherLabel: daytimePop <= 20 && raw.wmo >= 50 ? '清晨零星雨・白天放晴' : meta.label
+    };
+  }
+
+  function analyzeDynamicWeatherPlan(dataset) {
+    if (typeof WEATHER_DYNAMIC_GUIDE === 'undefined' || !Array.isArray(WEATHER_DYNAMIC_GUIDE.dayProfiles)) {
+      return null;
+    }
+    const profiles = WEATHER_DYNAMIC_GUIDE.dayProfiles;
+    const byDay = {};
+    profiles.forEach(p => {
+      byDay[p.day] = { profile: p, fc: computeDayForecastMetrics(p, dataset) };
+    });
+
+    const d1 = byDay[1];
+    const d2 = byDay[2];
+    const d3 = byDay[3];
+    const d4 = byDay[4];
+    const d5 = byDay[5];
+
+    let recommendedSwapPair = null;
+    let headline = '✅ 原始行程順序已符合目前好天氣分布';
+    let summary = '各天降雨風險均溫和，維持原定 5 天順序即可；若臨時飄雨可隨時展開各日室內雨備。';
+    let crowdVerdict = '假日人潮集中於 Day 1（週六美國村）與 Day 2（週日國際通）；Day 3–5 平日（週一～三）商場與海景景點人潮明顯較少。';
+    let planBNote = '';
+
+    if (d3 && d3.fc && d4 && d4.fc) {
+      const p3 = d3.fc.daytimePop;
+      const p4 = d4.fc.daytimePop;
+      if (p3 >= 48 && (p4 <= 25 || (p3 - p4 >= 22))) {
+        recommendedSwapPair = [3, 4];
+        headline = `🚨 強烈建議：將 Day 3 (12/14 週一) 與 Day 4 (12/15 週二) 整日對調！`;
+        summary = `最新預報顯示 12/14 週一那霸／浦添降雨機率高達 ${p3}%（全日約 ${d3.fc.raw.rainSum}mm 雷陣雨、強風 ${d3.fc.raw.windMax}km/h），不適合去波上宮與瀨長島吹風看夕陽；反觀 12/15 週二白天 09:00–18:00 降雨僅 ${p4}%（0.0mm）完全放晴！對調後週一去 PARCO CITY 全室內避雨、週二大晴天再去波上宮＋瀨長島看夕陽，玩得乾爽又拍得到藍天！`;
+        crowdVerdict = '人潮加分考量：12/14(週一) 與 12/15(週二) 同屬平日低人潮時段，把 90% 室內商場（PARCO CITY／敘敘苑／DFS／WORKMAN）移到週一不僅避雨、逛街人更少；不建議把國際通從 12/13(週日) 移走，因「週日步行者天國」僅週日限定！';
+        planBNote = `若 12/15 週二敘敘苑／PARCO 訂位已鎖定不可改期（方案 B）：Day 3 (12/14 週一) 下午勿去瀨長島，改用室內雨備「DMM Kariyushi 水族館 ＋ iias 豐崎」或「玉泉洞＋DFS」；把「瀨長島晴空看飛機」改挪至 12/16 週三上午 10:00（降雨僅 ${d5 && d5.fc ? d5.fc.daytimePop : 16}%、0.0mm、微風晴朗，距豐崎僅 8 分鐘車程）！`;
+      } else if (p4 >= 55 && p3 <= 25) {
+        recommendedSwapPair = [3, 4];
+        headline = `🔄 預報反轉：建議保持或調度好天氣那一天跑 Day 3 海景戶外行程`;
+        summary = `目前 12/14(週一) 白天較乾爽(${p3}%)，12/15(週二) 反而降雨較高(${p4}%)；把戶外海景優先安排於晴天(週一)，下雨天待室內(週二)。`;
+      }
+    }
+
+    if (d2 && d2.fc && d2.fc.daytimePop >= 45) {
+      crowdVerdict += ` 另外 Day 2 (12/13 週日) 午後降雨機率達 ${d2.fc.daytimePop}% 且逢步行者天國＋航空祭人潮，務必走有頂棚的「平和通＋市場本通＋第一牧志市場」，避雨又不誤踩塞車路段。`;
+    }
+
+    return { byDay, recommendedSwapPair, headline, summary, crowdVerdict, planBNote };
+  }
+
+  function applyWeatherSwapPair(pair) {
+    state.weatherSwapPair = Array.isArray(pair) && pair.length === 2 ? pair : null;
+    if (state.weatherSwapPair) {
+      safeStorageSet('okinawa_weather_swap_pair_v1', JSON.stringify(state.weatherSwapPair));
+      showToast(`✅ 已套用晴雨動態對調（Day ${state.weatherSwapPair[0]} ↔ Day ${state.weatherSwapPair[1]}）！時間軸與地圖導航已同步切換`);
+    } else {
+      safeStorageRemove('okinawa_weather_swap_pair_v1');
+      showToast('↺ 已還原為原定 Day 1–5 行程順序');
+    }
+    renderWeatherMonitorBoard();
+    renderTimeline();
+    updateMapMarkers();
+  }
+
+  function fetchLiveOkinawaWeather(isManual = false) {
+    if (typeof fetch !== 'function' || typeof WEATHER_DYNAMIC_GUIDE === 'undefined' || !WEATHER_DYNAMIC_GUIDE.apiEndpoint) {
+      return;
+    }
+    if (state.weatherLoading) return;
+    state.weatherLoading = true;
+    renderWeatherMonitorBoard();
+
+    fetch(WEATHER_DYNAMIC_GUIDE.apiEndpoint)
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(json => {
+        const parsed = parseLiveOpenMeteoPayload(json);
+        if (parsed) {
+          state.weatherData = parsed;
+          state.weatherSource = 'live';
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          state.weatherLastChecked = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${hh}:${mm}`;
+          if (isManual) showToast('🟢 已更新 Open-Meteo 最新沖繩 5 日逐時天氣預報！');
+        }
+      })
+      .catch(() => {
+        state.weatherSource = 'snapshot';
+        if (isManual) showToast('ℹ️ 暫時無法連線即時氣象 API，目前顯示離線最新氣象快照');
+      })
+      .finally(() => {
+        state.weatherLoading = false;
+        renderWeatherMonitorBoard();
+        renderTimeline();
+      });
+  }
+
+  function renderRainBackupCardsHtml(profile) {
+    return (profile.rainBackups || []).map(rb => `
+      <div class="rain-backup-card">
+        <div class="rain-backup-head">
+          <span class="rain-backup-badge">${escapeHtml(rb.indoorBadge)}</span>
+          ${rb.mapCode ? `<span class="rain-backup-mc">MapCode ${escapeHtml(rb.mapCode)}</span>` : ''}
+        </div>
+        <h5 class="rain-backup-title">${escapeHtml(rb.name)}</h5>
+        <div class="rain-backup-meta">🔁 ${escapeHtml(rb.replaceNote)} ｜ 🚗 ${escapeHtml(rb.driveTime)}</div>
+        <div class="rain-backup-elder">👴 <strong>長輩／家庭友善：</strong>${escapeHtml(rb.elderFriendly)}</div>
+        <p class="rain-backup-detail">${escapeHtml(rb.detail)}</p>
+        ${rb.gmapUrl ? `<a href="${escapeHtml(rb.gmapUrl)}" target="_blank" rel="noopener" class="btn-rain-gmap">📍 Google Maps 導航此雨備 ↗</a>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function renderDayWeatherBannerHtml(displayDay) {
+    if (typeof WEATHER_DYNAMIC_GUIDE === 'undefined') return '';
+    const dataset = getActiveForecastDataset();
+    const analysis = analyzeDynamicWeatherPlan(dataset);
+    if (!analysis || !analysis.byDay[displayDay]) return '';
+
+    const { profile, fc } = analysis.byDay[displayDay];
+    if (!fc) return '';
+
+    const isSwapped = Array.isArray(state.weatherSwapPair) && state.weatherSwapPair.includes(displayDay);
+    const partnerDay = isSwapped
+      ? (state.weatherSwapPair[0] === displayDay ? state.weatherSwapPair[1] : state.weatherSwapPair[0])
+      : null;
+    const isRecDay = Array.isArray(analysis.recommendedSwapPair) && analysis.recommendedSwapPair.includes(displayDay);
+    const isOpenBackup = Boolean(state.openRainBackupDays[displayDay]);
+
+    const slotsHtml = ['09', '12', '15', '18'].map(hr => {
+      const s = fc.raw.slots && fc.raw.slots[hr];
+      if (!s) return '';
+      const sm = describeWmoWeather(s.pop <= 20 && s.wmo >= 50 ? 2 : s.wmo);
+      return `<span class="twb-slot">${hr}:00 ${sm.icon} ${s.pop}%</span>`;
+    }).join('');
+
+    let swapActionBtnHtml = '';
+    if (isSwapped) {
+      swapActionBtnHtml = `<button type="button" class="btn-twb-swap is-active" data-action="toggle-weather-swap" data-pair="">↩️ 已與 Day ${partnerDay} 晴雨對調・點此還原</button>`;
+    } else if (isRecDay) {
+      const recPairStr = JSON.stringify(analysis.recommendedSwapPair);
+      swapActionBtnHtml = `<button type="button" class="btn-twb-swap" data-action="toggle-weather-swap" data-pair="${escapeHtml(recPairStr)}">🔄 套用晴雨對調（Day ${analysis.recommendedSwapPair[0]} ↔ Day ${analysis.recommendedSwapPair[1]}）</button>`;
+    }
+
+    return `
+      <section class="timeline-weather-banner is-${escapeHtml(fc.level)}">
+        <div class="twb-top">
+          <div class="twb-title-wrap">
+            <span class="twb-kicker">${state.weatherSource === 'live' ? '🟢 即時氣象監測' : '📦 2026/12/07 氣象監測'} · ${escapeHtml(profile.date)} (${escapeHtml(profile.weekday)})</span>
+            <div class="twb-headline">
+              <span class="twb-temp">${fc.icon} ${fc.raw.tMin.toFixed(0)}–${fc.raw.tMax.toFixed(0)}°C</span>
+              <span class="twb-pop-pill">白天降雨 ${fc.daytimePop}% · ${fc.raw.rainSum}mm · 風速 ${fc.raw.windMax}km/h</span>
+              <span class="twb-crowd-pill is-${escapeHtml(profile.crowdLevel)}">${escapeHtml(profile.crowdLabel)}</span>
+            </div>
+          </div>
+          <span class="twb-status-tag is-${escapeHtml(fc.level)}">${escapeHtml(fc.badgeText)}</span>
+        </div>
+
+        <div class="twb-slots">${slotsHtml}</div>
+
+        <div class="twb-advice">
+          <strong>🌤️ 動態評估 ＆ 節假日人潮：</strong>${escapeHtml(profile.fixedWarning)}
+        </div>
+
+        <div class="twb-actions">
+          ${swapActionBtnHtml}
+          <button type="button" class="btn-twb-rain" data-action="toggle-day-rain-backup" data-day="${displayDay}" aria-expanded="${isOpenBackup}">
+            ${isOpenBackup ? '▲ 收合本日雨備方案' : `☔ 展開本日雨備／好天氣調度方案（${(profile.rainBackups || []).length} 個方案）`}
+          </button>
+          <button type="button" class="btn-twb-panel" data-action="jump-weather-panel">📊 5 天氣象＆一鍵排程調整 ➔</button>
+        </div>
+
+        ${isOpenBackup ? `
+          <div class="timeline-rain-drawer">
+            <div class="rain-backup-grid">${renderRainBackupCardsHtml(profile)}</div>
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
+  function renderWeatherMonitorBoard() {
+    const board = document.getElementById('weather-monitor-board');
+    if (!board || typeof WEATHER_DYNAMIC_GUIDE === 'undefined') return;
+
+    const dataset = getActiveForecastDataset();
+    const analysis = analyzeDynamicWeatherPlan(dataset);
+    if (!analysis) return;
+
+    const isSwapped = Array.isArray(state.weatherSwapPair) && state.weatherSwapPair.length === 2;
+    const recPair = analysis.recommendedSwapPair;
+    const checkedLabel = state.weatherSource === 'live' && state.weatherLastChecked
+      ? `🟢 Open-Meteo 即時同步（更新於 ${state.weatherLastChecked}）`
+      : `📦 已載入 2026/12/07 最新氣象快照（開網即時更新）`;
+
+    const dayCardsHtml = WEATHER_DYNAMIC_GUIDE.dayProfiles.map(profile => {
+      const entry = analysis.byDay[profile.day];
+      const fc = entry && entry.fc;
+      if (!fc) return '';
+      const slotMiniHtml = ['09', '12', '15', '18'].map(hr => {
+        const s = fc.raw.slots && fc.raw.slots[hr];
+        if (!s) return '';
+        const sm = describeWmoWeather(s.pop <= 20 && s.wmo >= 50 ? 2 : s.wmo);
+        return `<span class="w5-slot">${hr}時 ${sm.icon}${s.pop}%</span>`;
+      }).join('');
+
+      const swappedFrom = isSwapped && state.weatherSwapPair.includes(profile.day)
+        ? (state.weatherSwapPair[0] === profile.day ? state.weatherSwapPair[1] : state.weatherSwapPair[0])
+        : null;
+
+      return `
+        <article class="weather-day-card is-${escapeHtml(fc.level)}${swappedFrom ? ' is-swapped' : ''}">
+          <div class="w5-head">
+            <div>
+              <div class="w5-day-label">Day ${profile.day} · ${escapeHtml(profile.date.slice(5))} (${escapeHtml(profile.weekday)})</div>
+              <div class="w5-weather-main">${fc.icon} ${escapeHtml(fc.weatherLabel)}</div>
+            </div>
+            <div class="w5-temp-box">${fc.raw.tMin.toFixed(0)}–${fc.raw.tMax.toFixed(0)}°C</div>
+          </div>
+          <div class="w5-metrics">
+            <span>💧 白天降雨 ${fc.daytimePop}% (${fc.raw.rainSum}mm)</span>
+            <span>💨 陣風 ${fc.raw.windMax}km/h</span>
+            <span>🏠 原定室內度 ${profile.indoorRatioPct}%</span>
+          </div>
+          <div class="w5-slots-row">${slotMiniHtml}</div>
+          <div class="w5-badges">
+            <span class="weather-crowd-pill is-${escapeHtml(profile.crowdLevel)}">${escapeHtml(profile.crowdLabel)}</span>
+            ${swappedFrom ? `<span class="weather-swap-tag">🔄 已對調（目前執行原 Day ${swappedFrom}）</span>` : ''}
+          </div>
+          <p class="w5-note">${escapeHtml(profile.crowdNote)}</p>
+          <button type="button" class="btn-w5-jump" data-jump-weather-day="${profile.day}">查看 Day ${profile.day} 時間軸＆雨備 →</button>
+        </article>
+      `;
+    }).join('');
+
+    const backupDirectoryHtml = WEATHER_DYNAMIC_GUIDE.dayProfiles.map(profile => `
+      <div class="rain-day-group">
+        <div class="rain-day-group-head">
+          <h4>Day ${profile.day}（${escapeHtml(profile.date)} ${escapeHtml(profile.weekday)}）室內雨備 ＆ 晴雨調度</h4>
+          <span class="weather-crowd-pill is-${escapeHtml(profile.crowdLevel)}">${escapeHtml(profile.crowdLabel)}</span>
+        </div>
+        <div class="rain-backup-grid">${renderRainBackupCardsHtml(profile)}</div>
+      </div>
+    `).join('');
+
+    let swapBtnHtml = '';
+    if (isSwapped) {
+      swapBtnHtml = `<button type="button" class="btn-weather-swap is-applied" data-action="apply-swap-btn" data-pair="">✅ 已套用晴雨對調預覽（Day ${state.weatherSwapPair[0]} ↔ Day ${state.weatherSwapPair[1]}）· 點此還原原行程</button>`;
+    } else if (recPair) {
+      swapBtnHtml = `<button type="button" class="btn-weather-swap" data-action="apply-swap-btn" data-pair="${escapeHtml(JSON.stringify(recPair))}">🔄 套用推薦晴雨對調（Day ${recPair[0]} 週一室內 ↔ Day ${recPair[1]} 週二晴天出海景）</button>`;
+    }
+
+    board.innerHTML = `
+      <div class="weather-monitor-shell">
+        <div class="weather-live-topbar">
+          <span class="weather-source-status">${escapeHtml(checkedLabel)}</span>
+          <button type="button" class="btn-refresh-weather" data-action="refresh-weather" ${state.weatherLoading ? 'disabled' : ''}>
+            ${state.weatherLoading ? '⏳ 正在連線氣象局／Open-Meteo...' : '🔄 立即重新監測最新 5 日預報'}
+          </button>
+        </div>
+
+        <div class="weather-swap-hero">
+          <div class="weather-swap-kicker">🌦️ AI 氣象 × 節假日人潮 動態行程調度引擎</div>
+          <h3 class="weather-swap-title">${escapeHtml(analysis.headline)}</h3>
+          <p class="weather-swap-summary">${escapeHtml(analysis.summary)}</p>
+          <div class="weather-swap-crowd"><strong>👥 假日人潮評估：</strong>${escapeHtml(analysis.crowdVerdict)}</div>
+          ${analysis.planBNote ? `<div class="weather-swap-planb"><strong>🍽️ 若餐廳訂位不改期之「方案 B」：</strong>${escapeHtml(analysis.planBNote)}</div>` : ''}
+          <div class="weather-swap-actions">
+            ${swapBtnHtml}
+            <button type="button" class="btn-weather-scroll-backups" data-action="scroll-rain-directory">☔ 查看 5 天完整室內雨備與晴天加碼卡片 ↓</button>
+          </div>
+        </div>
+
+        <h3 class="weather-sub-heading">📅 2026/12/12–12/16 每日逐時天氣 × 假日人潮預警</h3>
+        <div class="weather-5day-grid">${dayCardsHtml}</div>
+
+        <h3 class="weather-sub-heading" data-rain-directory-anchor>☔ 每日對應室內雨備 ＆ 好天氣移轉備案總覽（附 MapCode＋導航）</h3>
+        <div class="rain-directory-stack">${backupDirectoryHtml}</div>
+      </div>
+    `;
+
+    const refreshBtn = board.querySelector('[data-action="refresh-weather"]');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => fetchLiveOkinawaWeather(true));
+    }
+
+    const swapBtn = board.querySelector('[data-action="apply-swap-btn"]');
+    if (swapBtn) {
+      swapBtn.addEventListener('click', () => {
+        const rawPair = swapBtn.dataset.pair;
+        applyWeatherSwapPair(rawPair ? JSON.parse(rawPair) : null);
+      });
+    }
+
+    const scrollBtn = board.querySelector('[data-action="scroll-rain-directory"]');
+    if (scrollBtn) {
+      scrollBtn.addEventListener('click', () => {
+        const target = board.querySelector('[data-rain-directory-anchor]');
+        if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    board.querySelectorAll('[data-jump-weather-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = parseInt(btn.dataset.jumpWeatherDay, 10);
+        if (!isNaN(dNum)) {
+          switchItineraryMode('official');
+          state.openRainBackupDays[dNum] = true;
+          selectOfficialDay(dNum, true);
+        }
+      });
+    });
+  }
+
   function renderAllEventsToolkitBoard() {
     const board = document.getElementById('events-advisory-board');
     if (!board || typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) return;
@@ -2320,22 +2771,42 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const dayInfo = DAY_SUMMARIES.find(d => d.day === state.activeDay);
         if (dayInfo) {
+          const effSourceDay = getEffectiveSourceDay(dayInfo.day);
+          const swappedDayInfo = effSourceDay !== dayInfo.day ? DAY_SUMMARIES.find(d => d.day === effSourceDay) : null;
+          const displayTitle = swappedDayInfo
+            ? `Day ${dayInfo.day}（🔄 已晴雨對調：執行原 Day ${effSourceDay}）· ${swappedDayInfo.title}`
+            : `Day ${dayInfo.day} · ${dayInfo.title}`;
+          const displayTagline = swappedDayInfo
+            ? `原訂日期 ${dayInfo.date} (${dayInfo.dayOfWeek})｜目前內容已調換為：${swappedDayInfo.tagline}`
+            : dayInfo.tagline;
           const eventJumpBtnHtml = `<button type="button" class="btn-event-jump" data-action="jump-day-events" title="查看當日大型活動與是否需提早出門評估">🎪 活動預警</button>`;
+          const weatherJumpBtnHtml = `<button type="button" class="btn-event-jump btn-weather-jump" data-action="jump-day-weather" title="查看本日即時天氣、假日人潮與雨備行程">🌦️ 天氣＆雨備</button>`;
           bannerContainer.innerHTML = `
             <div>
-              <div class="day-header-title">Day ${dayInfo.day} · ${escapeHtml(dayInfo.title)}</div>
-              <div class="day-header-tagline">${escapeHtml(dayInfo.tagline)}</div>
+              <div class="day-header-title">${escapeHtml(displayTitle)}</div>
+              <div class="day-header-tagline">${escapeHtml(displayTagline)}</div>
             </div>
             <div class="day-header-actions">
               <div class="day-header-meta">
                 <span>📅 ${dayInfo.date} (${dayInfo.dayOfWeek})</span>
                 <span>📍 ${filtered.length} 站</span>
               </div>
+              ${weatherJumpBtnHtml}
               ${eventJumpBtnHtml}
               ${densityBtnHtml}
             </div>
           `;
         }
+      }
+
+      const jumpWeatherBtn = bannerContainer.querySelector('[data-action="jump-day-weather"]');
+      if (jumpWeatherBtn) {
+        jumpWeatherBtn.addEventListener('click', () => {
+          state.openRainBackupDays[state.activeDay] = true;
+          renderTimeline();
+          const wb = listContainer.querySelector('.timeline-weather-banner');
+          if (wb) highlightDeepLinkTarget(wb, 'is-deeplink-highlight', 2000);
+        });
       }
 
       const jumpEventsBtn = bannerContainer.querySelector('[data-action="jump-day-events"]');
@@ -2421,6 +2892,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let html = '';
+    if (state.activeDay >= 1 && state.activeDay <= 5) {
+      html += renderDayWeatherBannerHtml(state.activeDay);
+    } else if (state.activeDay === 0 && typeof WEATHER_DYNAMIC_GUIDE !== 'undefined') {
+      const ds = getActiveForecastDataset();
+      const ana = analyzeDynamicWeatherPlan(ds);
+      if (ana && (ana.recommendedSwapPair || state.weatherSwapPair)) {
+        const isSwappedAll = Array.isArray(state.weatherSwapPair) && state.weatherSwapPair.length === 2;
+        const pBtn = isSwappedAll
+          ? `<button type="button" class="btn-twb-swap is-active" data-action="toggle-weather-swap" data-pair="">↩️ 已套用 Day ${state.weatherSwapPair[0]}↔${state.weatherSwapPair[1]} 晴雨對調・還原</button>`
+          : `<button type="button" class="btn-twb-swap" data-action="toggle-weather-swap" data-pair="${escapeHtml(JSON.stringify(ana.recommendedSwapPair))}">🔄 套用推薦晴雨對調（Day ${ana.recommendedSwapPair[0]}↔${ana.recommendedSwapPair[1]}）</button>`;
+        html += `
+          <div class="timeline-weather-banner is-rain" style="margin-bottom:1rem;">
+            <div class="twb-top">
+              <div class="twb-title-wrap">
+                <span class="twb-kicker">🌦️ 5 天全景即時天氣預警</span>
+                <div class="twb-headline" style="font-size:0.95rem;font-weight:800;">${escapeHtml(ana.headline)}</div>
+              </div>
+            </div>
+            <div class="twb-actions">
+              ${pBtn}
+              <button type="button" class="btn-twb-panel" data-action="jump-weather-panel">📊 查看完整 5 日氣象＆雨備 ➔</button>
+            </div>
+          </div>
+        `;
+      }
+    }
     let lastRenderedDay = null;
     for (let index = 0; index < filtered.length; index++) {
       const item = filtered[index];
@@ -2626,6 +3123,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     listContainer.innerHTML = html;
+
+    // Attach Day Weather Banner listeners
+    listContainer.querySelectorAll('[data-action="toggle-day-rain-backup"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dNum = parseInt(btn.dataset.day, 10);
+        if (!isNaN(dNum)) {
+          state.openRainBackupDays[dNum] = !state.openRainBackupDays[dNum];
+          renderTimeline();
+        }
+      });
+    });
+
+    listContainer.querySelectorAll('[data-action="toggle-weather-swap"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rawPair = btn.dataset.pair;
+        applyWeatherSwapPair(rawPair ? JSON.parse(rawPair) : null);
+      });
+    });
+
+    listContainer.querySelectorAll('[data-action="jump-weather-panel"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabBtn = document.querySelector('.toolkit-tab-btn[data-target="panel-weather"]');
+        if (tabBtn) tabBtn.click();
+        const tkEl = document.getElementById('toolkit-section');
+        if (tkEl && typeof tkEl.scrollIntoView === 'function') {
+          tkEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
 
     // Attach Day Divider & Day Pagination listeners
     listContainer.querySelectorAll('[data-focus-day]').forEach(btn => {
@@ -5062,6 +5588,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderAllEventsToolkitBoard();
     renderTaxFreeGuideBoard();
+    renderWeatherMonitorBoard();
+    fetchLiveOkinawaWeather(false);
 
     const jumpTaxBtn = document.getElementById('btn-jump-taxfree-guide');
     if (jumpTaxBtn) {
