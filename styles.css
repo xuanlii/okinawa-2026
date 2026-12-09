@@ -11195,12 +11195,23 @@ body {
    Baby Care (Diaper, Nursing & Wash Bottom) Cards & Toolkit Tab
    ========================================================================== */
 .spot-babycare-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0.7rem 0 0.35rem;
   border-radius: 11px;
   border: 1px solid var(--border);
   border-left: 4px solid var(--ok);
   background: var(--bg-subtle);
   overflow: hidden;
+}
+
+.timeline-card.is-lazy-card .spot-babycare-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin: 0.45rem 0 0.1rem;
 }
 
 .spot-babycare-box.is-good {
@@ -11234,10 +11245,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .spot-babycare-arrow {
   margin-left: auto;
+  flex-shrink: 0;
   font-size: 0.85rem;
   color: var(--text-subtle);
 }
@@ -11258,6 +11272,9 @@ body {
 .babycare-tier-pill {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.3;
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 0.72rem;
