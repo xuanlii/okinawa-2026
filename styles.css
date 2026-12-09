@@ -11183,7 +11183,310 @@ body {
   .btn-twb-panel,
   .weather-topbar-actions,
   .btn-jma-official-link,
-  .btn-refresh-weather {
+  .btn-refresh-weather,
+  .babycare-stop-actions,
+  .btn-babycare-jump,
+  .btn-babycare-nav {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Baby Care (Diaper, Nursing & Wash Bottom) Cards & Toolkit Tab
+   ========================================================================== */
+.spot-babycare-box {
+  margin: 0.7rem 0 0.35rem;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ok);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.spot-babycare-box.is-good {
+  border-left-color: var(--primary);
+}
+
+.spot-babycare-box.is-nearby {
+  border-left-color: #D97706;
+}
+
+.spot-babycare-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0.52rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.spot-babycare-summary::-webkit-details-marker {
+  display: none;
+}
+
+.spot-babycare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.spot-babycare-arrow {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+}
+
+.spot-babycare-box[open] .spot-babycare-arrow {
+  transform: rotate(180deg);
+}
+
+.spot-babycare-body {
+  padding: 0.55rem 0.75rem 0.75rem;
+  border-top: 1px dashed var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.babycare-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.babycare-tier-pill.is-good {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.babycare-tier-pill.is-nearby {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.babycare-primary-spot {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+.babycare-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.babycare-row {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.babycare-row.is-backup {
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.btn-babycare-nav,
+.btn-babycare-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-babycare-nav {
+  background: var(--btn-indigo-bg);
+  color: #FFFFFF;
+  width: fit-content;
+  margin-top: 2px;
+}
+
+.btn-babycare-jump {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+/* Modal Baby-Care Card */
+.modal-babycare-card {
+  margin-top: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-babycare-card.is-good {
+  border-left-color: var(--primary);
+}
+
+.modal-babycare-card.is-nearby {
+  border-left-color: #D97706;
+}
+
+.modal-babycare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-babycare-head h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* Toolkit Tab Baby Care Board */
+.babycare-kit-banner {
+  background: linear-gradient(135deg, rgba(27, 94, 58, 0.08), rgba(30, 58, 95, 0.08));
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ok);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.babycare-kit-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.babycare-kit-head p {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.babycare-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.babycare-kit-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+.babycare-kit-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.babycare-kit-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.46;
+}
+
+.babycare-days-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.babycare-day-heading {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.babycare-day-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.babycare-stop-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ok);
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.babycare-stop-card.is-good {
+  border-left-color: var(--primary);
+}
+
+.babycare-stop-card.is-nearby {
+  border-left-color: #D97706;
+}
+
+.babycare-stop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.babycare-stop-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.babycare-stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+[data-theme="dark"] .babycare-tier-pill.is-excellent {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .babycare-tier-pill.is-nearby {
+  color: #FDBA74;
+}
+
+@media (max-width: 900px) {
+  .babycare-kit-grid,
+  .babycare-day-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

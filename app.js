@@ -2065,6 +2065,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span class="alt-meta-chip">⏱️ ${escapeHtml(itemA.duration)}</span>
                   ${itemA.tags.slice(0, 3).map(t => `<span class="alt-meta-chip">#${escapeHtml(t)}</span>`).join('')}
                 </div>
+                ${renderSpotBabyCareHtml(itemA, false)}
               </div>
 
               <div class="alt-card-actions spot-gmap-actions-bar">
@@ -2138,6 +2139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span class="alt-meta-chip">⏱️ ${escapeHtml(itemB.duration)}</span>
                   ${itemB.tags.slice(0, 3).map(t => `<span class="alt-meta-chip">#${escapeHtml(t)}</span>`).join('')}
                 </div>
+                ${renderSpotBabyCareHtml(itemB, false)}
               </div>
 
               <div class="alt-card-actions spot-gmap-actions-bar">
@@ -2864,6 +2866,121 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ==========================================================================
+     Baby Care (Diaper Changing, Nursing & Warm-Water Wash Bottom) Module
+     ========================================================================== */
+  function getSpotBabyCare(item) {
+    if (typeof BABY_CARE_GUIDE === 'undefined' || !BABY_CARE_GUIDE.bySpot || !item) return null;
+    const key = item.spotId || item.id;
+    return BABY_CARE_GUIDE.bySpot[key] || BABY_CARE_GUIDE.bySpot[item.id] || null;
+  }
+
+  function renderSpotBabyCareHtml(item, isModal = false) {
+    const bc = getSpotBabyCare(item);
+    if (!bc) return '';
+    const tierCls = bc.tier === 'excellent' ? 'is-excellent' : (bc.tier === 'nearby' ? 'is-nearby' : 'is-good');
+
+    const rowsHtml = `
+      <div class="babycare-row"><strong>🧷 換尿布：</strong>${escapeHtml(bc.diaper)}</div>
+      <div class="babycare-row"><strong>🍼 餵奶／熱水：</strong>${escapeHtml(bc.feeding)}</div>
+      <div class="babycare-row"><strong>🚿 洗屁屁攻略：</strong>${escapeHtml(bc.washBottom)}</div>
+      ${bc.backupNear ? `<div class="babycare-row is-backup"><strong>🔁 最近完整備援：</strong>${escapeHtml(bc.backupNear)}</div>` : ''}
+      ${bc.gmapUrl ? `<a href="${escapeHtml(bc.gmapUrl)}" target="_blank" rel="noopener" class="btn-babycare-nav">📍 開啟最近哺乳／洗屁屁據點導航 ↗</a>` : ''}
+    `;
+
+    if (isModal) {
+      return `
+        <div class="modal-babycare-card ${tierCls}">
+          <div class="modal-babycare-head">
+            <h4>🍼 親子照護指南（換尿布・餵奶・洗屁屁）</h4>
+            <span class="babycare-tier-pill ${tierCls}">${escapeHtml(bc.tierLabel)}</span>
+          </div>
+          <div class="babycare-primary-spot">📍 推薦據點：${escapeHtml(bc.primarySpot)}</div>
+          <div class="babycare-rows-stack">${rowsHtml}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <details class="spot-babycare-box ${tierCls}">
+        <summary class="spot-babycare-summary">
+          <span class="spot-babycare-label">🍼 換尿布・餵奶・洗屁屁</span>
+          <span class="babycare-tier-pill ${tierCls}">${escapeHtml(bc.tierLabel)}</span>
+          <span class="spot-babycare-arrow">▾</span>
+        </summary>
+        <div class="spot-babycare-body">
+          <div class="babycare-primary-spot">📍 <strong>推薦據點：</strong>${escapeHtml(bc.primarySpot)}</div>
+          <div class="babycare-rows-stack">${rowsHtml}</div>
+        </div>
+      </details>
+    `;
+  }
+
+  function renderBabyCareToolkitBoard() {
+    const board = document.getElementById('babycare-guide-board');
+    if (!board || typeof BABY_CARE_GUIDE === 'undefined' || typeof SCHEDULE_ITEMS === 'undefined') return;
+
+    const kitCardsHtml = (BABY_CARE_GUIDE.carKitTips || []).map(tip => `
+      <div class="babycare-kit-card">
+        <div class="babycare-kit-title">${escapeHtml(tip.icon)} ${escapeHtml(tip.title)}</div>
+        <p class="babycare-kit-desc">${escapeHtml(tip.desc)}</p>
+      </div>
+    `).join('');
+
+    const dayGroupsHtml = [1, 2, 3, 4, 5].map(dayNum => {
+      const items = SCHEDULE_ITEMS.filter(x => x.day === dayNum);
+      const dayMeta = (typeof DAY_SUMMARIES !== 'undefined') ? DAY_SUMMARIES.find(d => d.day === dayNum) : null;
+      const cardsHtml = items.map(it => {
+        const bc = getSpotBabyCare(it);
+        if (!bc) return '';
+        const tierCls = bc.tier === 'excellent' ? 'is-excellent' : (bc.tier === 'nearby' ? 'is-nearby' : 'is-good');
+        return `
+          <article class="babycare-stop-card ${tierCls}">
+            <div class="babycare-stop-head">
+              <div class="babycare-stop-name">${it.icon} ${escapeHtml(it.nameZh)}</div>
+              <span class="babycare-tier-pill ${tierCls}">${escapeHtml(bc.tierLabel)}</span>
+            </div>
+            <div class="babycare-primary-spot">📍 ${escapeHtml(bc.primarySpot)}</div>
+            <div class="babycare-row"><strong>🧷 尿布：</strong>${escapeHtml(bc.diaper)}</div>
+            <div class="babycare-row"><strong>🍼 餵奶：</strong>${escapeHtml(bc.feeding)}</div>
+            <div class="babycare-row"><strong>🚿 洗屁：</strong>${escapeHtml(bc.washBottom)}</div>
+            <div class="babycare-stop-actions">
+              <button type="button" class="btn-babycare-jump" data-jump-babycare-spot="${escapeHtml(it.id)}">🔎 檢視此站攻略</button>
+              ${bc.gmapUrl ? `<a href="${escapeHtml(bc.gmapUrl)}" target="_blank" rel="noopener" class="btn-babycare-nav">📍 導航育嬰點 ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section class="babycare-day-section">
+          <h4 class="babycare-day-heading">Day ${dayNum}${dayMeta ? `（${escapeHtml(dayMeta.date)} ${escapeHtml(dayMeta.dayOfWeek)}）· ${escapeHtml(dayMeta.title)}` : ''}</h4>
+          <div class="babycare-day-grid">${cardsHtml}</div>
+        </section>
+      `;
+    }).join('');
+
+    board.innerHTML = `
+      <div class="babycare-kit-banner">
+        <div class="babycare-kit-head">
+          <h3>${escapeHtml(BABY_CARE_GUIDE.title)}</h3>
+          <p>${escapeHtml(BABY_CARE_GUIDE.subtitle)}</p>
+        </div>
+        <div class="babycare-kit-grid">${kitCardsHtml}</div>
+      </div>
+      <div class="babycare-days-wrapper">${dayGroupsHtml}</div>
+    `;
+
+    board.querySelectorAll('[data-jump-babycare-spot]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sId = btn.dataset.jumpBabycareSpot;
+        if (sId && typeof window.appOpenModal === 'function') {
+          window.appOpenModal(sId);
+        }
+      });
+    });
+  }
+
   function renderAllEventsToolkitBoard() {
     const board = document.getElementById('events-advisory-board');
     if (!board || typeof LOCAL_EVENTS_ADVISORY === 'undefined' || !Array.isArray(LOCAL_EVENTS_ADVISORY)) return;
@@ -3236,6 +3353,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${item.tags.map(tag => `<span class="tag-badge">#${escapeHtml(tag)}</span>`).join('')}
               </div>
             </div>
+
+            ${renderSpotBabyCareHtml(item, false)}
 
             <div class="card-footer">
               <div class="card-location-row">
@@ -4551,7 +4670,9 @@ document.addEventListener('DOMContentLoaded', () => {
                   </div>
                 ` : ''}
 
-                <div class="card-footer">
+                ${renderSpotBabyCareHtml(stop, false)}
+
+            <div class="card-footer">
                   <div class="card-location-row">
                     ${isStopSensLocked
                       ? `<button type="button" class="card-address-locked-btn" data-action="unlock-privacy" title="點擊輸入密碼解鎖民宿詳細地址"><span>🔒 ${escapeHtml(stop.address || '沖縄県糸満市')}</span></button>`
@@ -5390,6 +5511,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${escapeHtml(harmonyAdvice || '全體各取所需，長輩在舒適座位喝茶看海，年輕人前往打卡拍照，約定集合時間皆大歡喜。')}
           </p>
         </div>
+        ${renderSpotBabyCareHtml(item, true)}
       </div>
     `;
 
@@ -5740,6 +5862,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAllEventsToolkitBoard();
     renderTaxFreeGuideBoard();
     renderWeatherMonitorBoard();
+    renderBabyCareToolkitBoard();
     fetchLiveOkinawaWeather(false);
 
     const jumpTaxBtn = document.getElementById('btn-jump-taxfree-guide');

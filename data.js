@@ -5087,3 +5087,357 @@ const WEATHER_DYNAMIC_GUIDE = {
     }
   ]
 };
+
+const BABY_CARE_GUIDE = {
+  "title": "🍼 沖繩 5 天 4 夜「換尿布・餵奶・洗屁屁」逐站親子地圖",
+  "subtitle": "嚴格核對這趟 36 個行程站點與備案商場之實際親子設施：含獨立授乳室位置、調乳 70°C 熱水、大水槽／人工肛門槽溫水洗屁屁與隨車救急備品。",
+  "carKitTips": [
+    {
+      "icon": "🧴",
+      "title": "隨車「溫水洗屁屁瓶 ＋ 保溫瓶」",
+      "desc": "沖繩神社、文青小店（EIBUN／漁民食堂／小やじ／WORKMAN）無獨立哺乳室！務必車上常備 40°C 溫水保溫瓶＋沖洗瓶／彎頭洗屁壺，炸屎時於車後座或停車旁即可立刻沖洗乾淨。"
+    },
+    {
+      "icon": "🛏️",
+      "title": "防水拋棄式隔尿墊 ＆ 純水厚濕紙巾",
+      "desc": "多數商場或日本公共多目的廁所均有折疊換尿布台（おむつ交換台），鋪上防水墊在車後座也能直接應急。"
+    },
+    {
+      "icon": "🍼",
+      "title": "70°C 熱水瓶 ＋ 冷卻水自備原則",
+      "desc": "大型百貨商場（PARCO CITY／AEON／Ryubo／Main Place／DFS／那霸機場）皆有免費調乳給湯器；但 COSTCO、那霸 OPA「mamaro」與路邊餐廳無給湯機，自備溫熱水最保險。"
+    },
+    {
+      "icon": "🗑️",
+      "title": "日本「BOS 驚異防臭袋」＋ 尿布帶走袋",
+      "desc": "大型百貨育嬰室均有專用尿布垃圾桶；但波上宮、瀨長島或小型餐廳一般垃圾桶不可丟臭尿布，請先密封入防臭袋帶回車上或旅宿處。"
+    },
+    {
+      "icon": "📱",
+      "title": "搭配日本媽媽神 App「ママパパマップ」",
+      "desc": "若臨時遇商場哺乳室客滿，打開「ママパパマップ（MamaPapaMap）」可直接地圖篩選「有調乳熱水／爸爸可進／尿布台」最近設施。"
+    }
+  ],
+  "bySpot": {
+    "spot-toyota": {
+      "tier": "good",
+      "tierLabel": "🟡 營業所簡易台・機場站完整設施",
+      "primarySpot": "Day 1 取還車優先善用「那霸機場 1F/2F」或營業所多目的廁所",
+      "diaper": "Toyota 那霸機場店營業所內設有無障礙／多目的廁所，配備折疊式尿布台可快速更換。",
+      "feeding": "營業所本身無獨立授乳室與調乳給湯器；建議下機先在「那霸機場 1F 抵達大廳授乳室」喝飽奶再搭接駁車取車（還車時先至鄰近 AEON 那霸 3F 餵奶完再去加油）。",
+      "washBottom": "取還車尖峰時段建議直接在機場航廈大洗手台或車上保溫溫水瓶＋沖洗壺清理，營業所僅供洗手台簡易擦洗。",
+      "backupNear": "車程 6 分鐘即達那霸機場航廈各樓層育嬰室 / AEON 那霸店 3F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Toyota+Rent+a+Car+Naha+Airport"
+    },
+    "spot-depo-island-parking": {
+      "tier": "excellent",
+      "tierLabel": "🟢 美國村＋過街 AEON 北谷超齊全",
+      "primarySpot": "Depo D 停車場旁步行 3 分鐘「AEON 北谷 1F 育嬰室」＆觀光情報中心",
+      "diaper": "AEON 北谷 1F 藥妝/超市出入口側「赤ちゃん休憩室」設有多座尿布台＋專用尿布垃圾桶；北谷町觀光情報中心與 Seaside 館 2F/3F 多目的廁所亦有尿布台。",
+      "feeding": "首推「AEON 北谷 1F」帶鎖獨立哺乳室（備身高體重計、熱水可洽詢）；美國村內「THE CALIF KITCHEN (Seaside 3F)」亦設專屬哺乳室＋可要熱水（限內用消費）。",
+      "washBottom": "AEON 北谷 1F 育嬰室有獨立洗手台；或使用北谷町觀光情報中心的多目的廁所（含人工肛門深槽沖洗設計），炸屎清潔超輕鬆。",
+      "backupNear": "停車場過馬路即達 AEON 北谷 1F（吹冷氣免曬太陽）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+Chatan+Shopping+Center"
+    },
+    "spot-american-village": {
+      "tier": "excellent",
+      "tierLabel": "🟢 推薦「AEON 北谷 1F」＋「CALIF KITCHEN 3F」",
+      "primarySpot": "AEON 北谷 1F 嬰兒休息室 / THE CALIF KITCHEN (Seaside 3F)",
+      "diaper": "Depo Island Seaside 大樓 2F/3F、北谷觀光情報中心及各區多目的廁所皆有尿布台；想要冷氣舒適大台面推薦直接走 3 分鐘進 AEON 北谷 1F。",
+      "feeding": "美國村戶外商店多無隔間，請優先赴「AEON 北谷 1F 授乳室」或「THE CALIF KITCHEN (Seaside 3F)」內用兼使用乾淨授乳室與熱水調乳。",
+      "washBottom": "重度炸屎請走 3 分鐘至北谷町觀光情報中心人工肛門多目的洗槽，或進 AEON 北谷 1F 育嬰室洗手台用自備溫水沖洗。",
+      "backupNear": "AEON 北谷 1F 藥妝/寶寶用品區（可現買日本尿布與副食品）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+Chatan+Shopping+Center"
+    },
+    "spot-ocean-tree": {
+      "tier": "excellent",
+      "tierLabel": "🟢 下榻旅宿・獨立衛浴廚具 100% 滿分",
+      "primarySpot": "Ocean Tree 旅宿私密專屬衛浴＆開放式廚房",
+      "diaper": "旅宿客廳大桌面與臥室床鋪隨時輕鬆更換，完全免排隊、免扛大包小包。",
+      "feeding": "備有廚房熱水壺與乾淨奶瓶清洗台，24 小時隨時調乳與溫奶；長輩亦可一同照看。",
+      "washBottom": "旅宿獨立浴室設有恆溫溫水蓮蓬頭，外出一整天回到住處或午休回房時可讓寶寶徹底溫水洗淨屁屁，最舒適衛生！",
+      "backupNear": "出發前請務必在此洗完澡／換乾淨尿布＋裝滿保溫壺再出門",
+      "gmapUrl": ""
+    },
+    "spot-costco-nanjo": {
+      "tier": "good",
+      "tierLabel": "🟡 館內有 1 間滑門個室・記得自備熱水",
+      "primarySpot": "COSTCO 沖繩南城倉庫店 廁所旁「滑門式獨立授乳室（1間）」",
+      "diaper": "授乳室內備有大型嬰兒換尿布台；一般男女廁所內亦各設有尿布換穿台。",
+      "feeding": "授乳室為滑門隱私個室（附哺乳椅），但全館「只有 1 間」遇到假日可能需等候；⚠️ **館內無調乳給湯器**，務必自備保溫瓶熱開水。",
+      "washBottom": "獨立授乳室內設有**專屬洗手台**，可搭配自備溫水與柔紙巾現場清理洗屁屁；人多等候時可退回自家大型車廂更換。",
+      "backupNear": "回程 10–15 分鐘直達 Ocean Tree 或車程 12 分至道之驛糸滿",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Okinawa+Nanjo+Warehouse"
+    },
+    "spot-itoman-fish": {
+      "tier": "excellent",
+      "tierLabel": "🟢 緊鄰步行 1 分鐘「情報館」超完整設施",
+      "primarySpot": "道之驛糸滿 敷地內「情報館（Information Center）」授乳室",
+      "diaper": "魚市場旁即有寬敞的「情報館」與多目的廁所，內部設置專用尿布交換台與移動式嬰兒照護空間，乾淨又好推推車。",
+      "feeding": "情報館設有安靜獨立授乳室，吃海鮮早餐時不用在外吹海風；建議搭配隨車保溫熱水調乳。",
+      "washBottom": "情報館旁多目的廁所配備**人工肛門（オストメイト）深水洗槽**＋一般洗手台，若寶寶在車上炸屎，停在道之驛立刻洗淨最方便！",
+      "backupNear": "車程 5 分鐘即達「SAN-A 潮崎購物城」大型哺乳室＋超市",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Itoman+Information+Center"
+    },
+    "spot-kokusai-dori": {
+      "tier": "excellent",
+      "tierLabel": "🟢 街頭 Ryubo 8F / 街中 Tenbusu 1F / 街尾 OPA 2F",
+      "primarySpot": "「てんぶす那霸 1F 觀光案內所」＆「デパートリウボウ (Ryubo) 8F」",
+      "diaper": "中段逛街走 1 分鐘進「てんぶす那霸 1F」（近星巴克／本案 D-Parking 旁）；縣廳側則進「Ryubo 百貨 8F」或多樓層尿布台；旭橋側進「那霸 OPA 2F」或「牧志公園多目的廁所」。",
+      "feeding": "最推「Ryubo 百貨 8F 嬰兒休憩室」：帶鎖隔間、爸爸等候區、免費調乳熱水；「那霸 OPA 2F」設有完全個室「mamaro」（男女皆可用，無熱水）；「てんぶす 1F」亦可免費哺乳。",
+      "washBottom": "「Ryubo 百貨 8F」備有**大型嬰兒調乳＆洗手洗屁水槽**；「第一牧志市場 2F」與「てんぶす那霸 1F」多目的廁所亦可搭配隨身溫水清潔。",
+      "backupNear": "三點包圍國際通全段（街頭・街中・街尾皆 3–5 分鐘內可達）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Tenbusu+Naha+Kokusai+Dori"
+    },
+    "spot-makishi-market": {
+      "tier": "excellent",
+      "tierLabel": "🟢 2023 全新改建館內 2F 設授乳室＆乾淨廁所",
+      "primarySpot": "第一牧志公設市場 2F（食堂同樓層）新設授乳室＆無障礙廁所",
+      "diaper": "市場 2F 全新改建完成後設有清潔的尿布交換台與推車友善無障礙廁所，吃午餐不怕沒地方換。",
+      "feeding": "市場 2F 備有獨立授乳室可使用；若遇用餐尖峰 12:30 滿房，出後門步行 4 分鐘即達「てんぶす那霸 1F 觀光案內所」哺乳室。",
+      "washBottom": "市場 2F 多目的廁所洗手台空間足（建議自備溫水瓶混合清洗）；若須熱水請備妥保溫瓶。",
+      "backupNear": "步行 4 分鐘：てんぶす那霸 1F 觀光案內所",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Naha"
+    },
+    "spot-itoman-gyomin": {
+      "tier": "nearby",
+      "tierLabel": "🟠 在地獨立食堂無設施・餐前於鄰近據點處理",
+      "primarySpot": "車程 4 分鐘：Ocean Tree 旅宿 或 道之驛糸滿情報館 / SAN-A 潮崎",
+      "diaper": "漁民食堂屬在地小型熱門餐廳，店內廁所空間極為有限且無嬰兒換尿布台。",
+      "feeding": "因本行程排定「回 Ocean Tree 休整後 17:30 才出發吃漁民食堂」，務必先於旅宿泡好奶餵完再出發；店內熱開水僅供飲用或向店員客氣詢問溫水。",
+      "washBottom": "無專用清洗設施；若用餐時突發炸屎，立刻抱回車後座以隔尿墊＋40°C 溫水沖洗瓶處理，或餐後 4 分鐘回道之驛糸滿情報館／Ocean Tree 徹底洗淨。",
+      "backupNear": "車程 4 分鐘：SAN-A 潮崎購物城（有嬰兒室） / 道之驛糸滿",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Itoman+Information+Center"
+    },
+    "spot-naminoue-shrine": {
+      "tier": "nearby",
+      "tierLabel": "🟠 僅女廁簡易尿布台・無哺乳室與熱水",
+      "primarySpot": "參拜後車程 6–8 分鐘：「Ryubo 百貨 8F」或下一站「T 廣場 DFS 2F」",
+      "diaper": "神社旁公共廁所部分女性廁間設有折疊尿布床，數量極少且為半戶外較老舊（男廁無台）；若天氣濕冷不建議長時間逗留更換。",
+      "feeding": "⛩️ **無獨立授乳室與調乳熱水**：本行程僅停留 40 分鐘，建議早餐後於 Ocean Tree 餵飽再出門，或參拜完立刻開車直奔下一站「DFS 2F 超級授乳室」。",
+      "washBottom": "⛩️ **無溫水洗屁槽**：請勿將髒尿布留置於神社一般垃圾桶（自備 BOS 防臭袋帶回車上），緊急炸屎請先以車內防水墊＋溫水瓶應急。",
+      "backupNear": "車程 6 分鐘：パレットくもじ / デパートリウボウ (Ryubo 8F)",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Palette+Kumoji+Department+Ryubo"
+    },
+    "spot-dfs-okinawa": {
+      "tier": "excellent",
+      "tierLabel": "🟢 館內 2F 精品級獨立育嬰室（含微波爐・熱水）",
+      "primarySpot": "T 廣場 by DFS 2F「帶鎖獨立授乳室（冷氣超強・可推進推車）」",
+      "diaper": "2F 授乳室與多目的廁所內設潔淨換尿布台與專用尿布丟棄桶，人少安靜不用搶。",
+      "feeding": "2F 為豪華單人獨立包廂（可反鎖），備有柔軟長沙發、小桌、**飲水機熱水、微波爐與冰箱**，泡奶溫副食品皆超優雅！",
+      "washBottom": "2F 館內多目的廁所＋過個馬路即達「SAN-A 那霸 Main Place 1F/2F 嬰兒室」（設有專屬大洗槽可洗奶瓶與洗屁屁）。",
+      "backupNear": "步行 3 分鐘對面即 SAN-A 那霸 Main Place（可順買尿布）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=T+Galleria+Okinawa+by+DFS"
+    },
+    "spot-eibun-soba": {
+      "tier": "nearby",
+      "tierLabel": "🟠 巷弄文青小店無設施・餐前先在 DFS 或牧志處理",
+      "primarySpot": "上一站 DFS 2F 哺乳室，或步行 5–6 分鐘「第一牧志公設市場 2F」",
+      "diaper": "EIBUN 為壺屋住宅區特色拉麵店，店內走廊與洗手間狹小，無設置換尿布台。",
+      "feeding": "無哺乳室或給湯機；候位時可派 1 位大人帶寶寶在步行 5 分鐘內的「牧志市場 2F」或「てんぶす那霸 1F」舒適用完奶與換尿布再入座。",
+      "washBottom": "店內不適合清洗嬰兒屁屁；若在車內備妥 40°C 保溫水沖洗瓶，或直接前往車程 5 分鐘內的「那霸 Main Place 2F 嬰兒室」。",
+      "backupNear": "步行 5 分鐘：第一牧志公設市場 2F / てんぶす那霸 1F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Naha"
+    },
+    "spot-sports-depo": {
+      "tier": "good",
+      "tierLabel": "🟡 館內可換尿布・完整哺乳過馬路進 Main Place",
+      "primarySpot": "店內多目的廁所尿布台 ／ 車程 3 分鐘「SAN-A 那霸 Main Place 1F/2F」",
+      "diaper": "Sports Depo 天久樂市商場區內多目的廁所配有基礎尿布台；同行旁有超市與 Best 電器，停車寬敞好帶推車。",
+      "feeding": "Sports Depo 專賣店內無專用哺乳包廂與調乳機；如需安靜哺乳＋70°C 熱水，開車僅 3 分鐘即達同區「那霸 Main Place 1F/2F 育嬰室」。",
+      "washBottom": "商場洗手台水溫偏涼，需要徹底溫水洗屁屁與奶瓶建議直接進 3 分鐘距離的「那霸 Main Place 2F 嬰兒室」。",
+      "backupNear": "車程 3 分鐘（同新都心商圈）：SAN-A 那霸 Main Place 1F/2F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=San-A+Naha+Main+Place"
+    },
+    "spot-senagajima": {
+      "tier": "good",
+      "tierLabel": "🟡 各樓層有尿布台・⚠️ 無獨立哺乳室（備援 iias 8分）",
+      "primarySpot": "Umikaji Terrace 1F/2F/3F 多目的廁所 ／ 車程 8 分「iias 豐崎」",
+      "diaper": "瀨長島園區 **1F・2F・3F 多目的廁所皆各配有 1 座尿布換穿台**（事務局可洽借嬰兒推車）；戶外海風強請選較低遮蔽處。",
+      "feeding": "⚠️ **島上商業區無專用獨立授乳室與調乳熱水**！建議事前備妥熱水保溫瓶於車內／遮蔽座餵奶，或就近洽詢島頂「琉球溫泉瀨長島飯店」。",
+      "washBottom": "多目的廁所僅有冷水洗手台；若遇嚴重炸屎或需要完整溫水洗屁屁與吹暖氣換洗，開車 **8 分鐘往南即達 iias 沖繩豐崎（美食區旁頂級嬰兒室）**。",
+      "backupNear": "往南僅 8 分鐘車程：iias 沖繩豐崎（順路回 Ocean Tree！）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=iias+Okinawa+Toyosaki"
+    },
+    "spot-maxvalu": {
+      "tier": "good",
+      "tierLabel": "🟡 24H 超市設無障礙廁所尿布台＋可現買尿布",
+      "primarySpot": "MaxValu 豐見城店 多目的廁所（日用品區可急補尿布濕紙巾）",
+      "diaper": "店內設有推車可進的無障礙多目的廁所與簡易尿布台，可滿足睡前最後一次換尿布。",
+      "feeding": "無獨立授乳室與熱水機（晚間買晚餐食材停留時間短）；建議於車內後座使用自備保溫熱水或撐 10 分鐘回 Ocean Tree。",
+      "washBottom": "無專用熱水洗槽；因此站距 Ocean Tree 僅約 10 分鐘車程，急況可用車上溫水壺擦洗後立刻回住宿浴室淋浴洗淨。",
+      "backupNear": "車程 10 分鐘回 Ocean Tree / 車程 6 分鐘 iias 豐崎 (營業至21:00)",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=MaxValu+Tomigusuku+Okinawa"
+    },
+    "spot-daruma-temple": {
+      "tier": "nearby",
+      "tierLabel": "🟠 傳統清幽古寺無嬰兒室・結束直奔 PARCO",
+      "primarySpot": "出發前於 Ocean Tree 處理好 → 參拜完車程 15 分「PARCO CITY」",
+      "diaper": "達磨寺為山坡住宅區古剎，廟內僅一般信徒用洗手間，**無設置尿布台**。",
+      "feeding": "🛕 **無授乳室與熱水**：早晨 08:45 出發前請先於旅宿餵完換好，停留約 35 分鐘後即將前往沖繩設備最強的 PARCO CITY。",
+      "washBottom": "無清洗設施，請在隨車行李箱備妥防水尿布墊與溫水壺以備不時之需（或停至附近公園公廁＋車內清潔）。",
+      "backupNear": "車程 15 分鐘直達 SAN-A 浦添 PARCO CITY（1F–3F 滿分育嬰室）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY"
+    },
+    "spot-seven-eleven-shuri": {
+      "tier": "nearby",
+      "tierLabel": "🟠 便利商店有客廁／可購熱水・建議速停進 PARCO",
+      "primarySpot": "可買熱水瓶開水應急 ／ 15 分鐘後直抵「PARCO CITY 1F–3F」",
+      "diaper": "首里 7-11 僅有一般客人洗手間，無專用尿布台，停車快買即走為主。",
+      "feeding": "如需急補礦泉水、常溫鮮奶、嬰兒飲料或索取／購買熱開水非常方便，車上可直接調乳。",
+      "washBottom": "無嬰兒洗槽；如剛好炸屎請在車內以隔尿墊＋濕巾／隨車溫水先緊急擦清，15 分鐘後進入 PARCO CITY 1F 大水槽徹底水洗。",
+      "backupNear": "下一站 15 分鐘車程：SAN-A 浦添 PARCO CITY（逛足 5 小時）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY"
+    },
+    "spot-jojoen": {
+      "tier": "excellent",
+      "tierLabel": "🟢 同處 PARCO CITY 3F・步出門即五星級育嬰室",
+      "primarySpot": "PARCO CITY 3F ベビーケアルーム（木育廣場／敘敘苑同樓層側）",
+      "diaper": "3F 兒童親子區附近即設寬敞「ベビーケアルーム」，吃敘敘苑前後隨時能換乾淨尿布（亦設有兒童專用小馬桶）。",
+      "feeding": "3F 育嬰室具備 **70°C 調乳給湯器** 與 **獨立帶鎖哺乳室**，爸爸也能在共用區調乳、坐等！",
+      "washBottom": "3F 與 1F 育嬰室均配備寬大清洗槽＋溫室空調，烤肉用餐中途隨時離席 3 分鐘就能把寶寶洗得乾爽香噴噴。",
+      "backupNear": "同棟 1F・2F（近 Akachan Honpo 阿卡將）亦有同等級大型育嬰室",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY"
+    },
+    "spot-parco-city": {
+      "tier": "excellent",
+      "tierLabel": "🟢 全沖繩最強親子聖地・1F/2F/3F 全設調乳＆洗台",
+      "primarySpot": "PARCO CITY 1F・2F（Akachan Honpo 旁最寬敞）・3F（親子區旁）育嬰室",
+      "diaper": "1F、2F、3F 皆設大型「ベビーケアルーム」，配 4–6 座軟墊尿布台、專用尿布除臭垃圾桶、體重身高計，男爸爸可進外區共換尿布！",
+      "feeding": "每層皆有 **帶鎖女性專用哺乳包廂（推車可直入）** ＆ **70°C 調乳用給湯器**；2F「阿卡將 Akachan Honpo」更可現買各國嬰兒奶粉、副食品泥、濕巾與尿布。",
+      "washBottom": "1F–3F 育嬰室俱全 **大型調乳與清潔水槽**（水溫適中、空間寬敞），加上空調恆溫，是這 5 天最適合徹底清洗與照顧寶寶的滿分大本營！",
+      "backupNear": "1F/2F 橘色＆綠色區靠阿卡將最齊全，如遇 3F 排隊可搭電梯下樓",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=SAN-A+Urasoe+West+Coast+PARCO+CITY"
+    },
+    "spot-workman-plus": {
+      "tier": "nearby",
+      "tierLabel": "🟠 街邊專門店無設施・離開 PARCO 前先處理完",
+      "primarySpot": "車程 10 分鐘回「SAN-A 那霸 Main Place」或出發前於 PARCO CITY 完成",
+      "diaper": "WORKMAN Plus 為戶外工裝服飾獨立門市（空間緊湊），通常無嬰兒尿布台或僅極簡易顧客洗手間。",
+      "feeding": "⚠️ **無哺乳室與熱水**：建議大人分批快速採購 25 分鐘，寶寶由家人於車內照顧，或上車前已在 PARCO CITY 完成喝奶換尿布。",
+      "washBottom": "店內無清洗設施；若需換洗可開往下一站「那霸 Main Place (1F/2F 完整嬰兒室)」，車程約 10 分鐘。",
+      "backupNear": "下一站 10 分鐘車程：SAN-A 那霸 Main Place (かつ乃屋同館)",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=San-A+Naha+Main+Place"
+    },
+    "spot-katsunoya": {
+      "tier": "excellent",
+      "tierLabel": "🟢 位於「那霸 Main Place」館內 1F/2F 雙育嬰室",
+      "primarySpot": "SAN-A 那霸 Main Place 1F ＆ 2F ベビールーム（推 2F 給湯機較多）",
+      "diaper": "用餐前後直接在同棟 1F 或 2F 嬰兒休息室換尿布，備多張換洗台與幼兒馬桶；館內超市區亦可購買尿布與嬰兒水。",
+      "feeding": "1F・2F 皆有帶鎖哺乳個室與沙發，且備 **調乳用給湯器（網友實測 2F 多台給湯機更穩不易故障）**。",
+      "washBottom": "嬰兒休息室內設有專屬洗手台可協助清洗屁屁與手部清潔；地下室內停車場動線直達電梯不怕夜間吹風。",
+      "backupNear": "對面過街步行 3 分鐘即「T 廣場 DFS 2F 獨立授乳室（含微波爐）」",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=San-A+Naha+Main+Place"
+    },
+    "spot-tonkatsu-koyaji": {
+      "tier": "nearby",
+      "tierLabel": "🟠 小巷名店無設施・餐前先至牧志市場／Tenbusu 處理",
+      "primarySpot": "步行 4–5 分鐘「第一牧志公設市場 2F」或「てんぶす那霸 1F」",
+      "diaper": "職人炸豬排餐廳座位與洗手間空間小，無尿布台。",
+      "feeding": "無哺乳室與給湯器；建議先於「第一牧志市場 2F 授乳室」或「てんぶす那霸 1F」完成換洗餵奶再走過來用餐。",
+      "washBottom": "無專用清洗槽；若餐中突發狀況，請在附近停車場上車用自備溫水瓶清理或步行 4 分鐘進牧志市場 2F 多目的廁所。",
+      "backupNear": "步行 4 分鐘：第一牧志公設市場 2F / てんぶす那霸 1F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Naha"
+    },
+    "spot-toyosaki-roadside": {
+      "tier": "excellent",
+      "tierLabel": "🟢 情報中心有哺乳＆尿布台・過街 iias 豐崎超豪華",
+      "primarySpot": "道之驛豐崎 觀光情報中心 ／ 過馬路車程 2 分「iias 沖繩豐崎」",
+      "diaper": "道之驛豐崎觀光情報中心旁設有尿布交換台與多目的廁所；若遇人多想找更大空間，往南開 2 分鐘即達 iias 豐崎。",
+      "feeding": "情報中心備有授乳空間；若要 **調乳用 70°C 給湯器** ＆ 寬敞沙發包廂，強烈推薦直接轉進僅隔 2 分鐘的「iias 沖繩豐崎 美食街旁嬰兒室」。",
+      "washBottom": "⚠️ 需要大幅溫水沖洗屁屁或購買離境備品（有西松屋），開車 **2 分鐘進 iias 豐崎** 設有多間帶大水槽的一流哺乳室！",
+      "backupNear": "車程 2 分鐘（600 公尺）：iias 沖繩豐崎（內有西松屋嬰兒專賣）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=iias+Okinawa+Toyosaki"
+    },
+    "spot-aeon-naha": {
+      "tier": "excellent",
+      "tierLabel": "🟢 3F「赤ちゃん休憩室 ＋ 爸爸可進家庭室」返台前大整裝",
+      "primarySpot": "AEON 那霸店 3F 兒童樓層「赤ちゃん休憩室＆ファミリールーム」",
+      "diaper": "3F 設有**最新改裝「ファミリールーム（家庭室）」**＋多台軟墊尿布台，螢幕直接顯示空位，爸爸推著大車也能進去幫忙換！",
+      "feeding": "備多間推車直入帶鎖哺乳包廂、**調乳用給湯器（熱水免費無限用）** ＆ 稀有身高體重計；旁有嬰兒用品／副食品賣場可塞進托運行李。",
+      "washBottom": "3F 嬰兒休息室內設有**大洗手台與專屬清理空間**，搭機前可在這裡幫寶寶從頭到腳徹底洗屁屁、換上最乾爽的新衣服再還車！",
+      "backupNear": "同處小祿站旁，吃通堂拉麵前／後走路都能馬上進來用",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+Naha+Shopping+Center"
+    },
+    "spot-tondo-ramen": {
+      "tier": "good",
+      "tierLabel": "🟡 拉麵本店空間小・過馬路走 2 分即「AEON 那霸 3F」",
+      "primarySpot": "步行 2 分鐘過馬路即達「AEON 那霸店 3F 嬰兒休息室」",
+      "diaper": "通堂拉麵小祿本店木造和風座位為主、一般廁所無大型尿布台；直接停 AEON 或拉麵後走 2 分鐘到對面 AEON 3F 最快。",
+      "feeding": "店內可詢問店員協助提供溫水，但強烈建議進食前後**步行 2 分鐘到 AEON 那霸 3F** 使用免費調乳給湯機與獨立哺乳包廂。",
+      "washBottom": "吃飽後準備開車前往還車／機場前，過馬路到 **AEON 那霸 3F 嬰兒室大水槽** 洗好屁屁、換最後一片超乾爽尿布最完美！",
+      "backupNear": "正對面過一條馬路（步行 2 分鐘）：AEON 那霸店 3F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=AEON+Naha+Shopping+Center"
+    },
+    "spot-naha-airport": {
+      "tier": "excellent",
+      "tierLabel": "🟢 航廈 1F/2F/3F/4F 全配育嬰室（男女共用＋帶鎖個室）",
+      "primarySpot": "那霸機場 國際線／國內線各樓層「ベビールーム」（推薦 3F 報到／4F 美食街＆安檢後）",
+      "diaper": "1F 抵達、2F 出發、3F 報到大廳、4F 國際線美食街與管制區登機門附近皆設尿布交換台與專用垃圾桶（前室男女均可進入協助）。",
+      "feeding": "每間皆配備 **調乳用給湯器（70°C以上熱水）** ＆ **可反鎖獨立哺乳個室**，記得登機前將隨身保溫水倒掉（安檢後於免稅區育嬰室或洽咖啡廳再裝熱水）。",
+      "washBottom": "航廈各樓層育嬰室均設獨立大洗手台與紙巾，過關前最後清場一次、安檢後登機前再檢查一次，一路舒爽飛回台灣！",
+      "backupNear": "管制區內（出境安檢過後）登機門旁亦設有育嬰室可最終換洗",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Naha+Airport+International+Terminal"
+    },
+    "spot-san-a-shiozaki": {
+      "tier": "excellent",
+      "tierLabel": "🟢 南部購物城・館內完善授乳室與給湯器",
+      "primarySpot": "SAN-A 潮崎購物城 1F「ベビー休憩室」",
+      "diaper": "大型超市附設寬敞清潔尿布台與推車友善無障礙廁所，糸滿市區臨時找換尿布極佳。",
+      "feeding": "備獨立授乳空間與調乳熱水機，超市亦可現購奶粉尿布與嬰兒麥茶。",
+      "washBottom": "嬰兒休息室內洗手台完善，距 Ocean Tree 與漁民食堂皆僅 4 分鐘車程。",
+      "backupNear": "車程 4 分鐘：道之驛糸滿 情報館",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=San-A+Shiozaki+City"
+    },
+    "spot-iias-toyosaki": {
+      "tier": "excellent",
+      "tierLabel": "🟢 雨備首選・各樓層頂級育嬰室＋西松屋",
+      "primarySpot": "iias 沖繩豐崎 1F/2F/3F（美食街旁最寬敞）ベビールーム",
+      "diaper": "每層多座換尿布台、站立換尿布台與專用垃圾桶，帶鎖哺乳個室環境極新乾淨。",
+      "feeding": "備專用調乳用給湯器（冷水／熱水齊全）、獨立微波爐與多組舒適哺乳椅，館內還有「西松屋」可隨時補貨。",
+      "washBottom": "設有大型調乳清潔水槽與兒童專用廁所，Day 3 雨備或 Day 5 離境前洗屁屁超級推薦！",
+      "backupNear": "館內即達 DMM Kariyushi 水族館（同棟全室內聯通）",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=iias+Okinawa+Toyosaki"
+    },
+    "spot-dmm-aquarium": {
+      "tier": "excellent",
+      "tierLabel": "🟢 同處 iias 豐崎館內・全平緩室內冷氣授乳室",
+      "primarySpot": "DMM Kariyushi 水族館館內 ＆ iias 豐崎共構樓層育嬰室",
+      "diaper": "水族館內與共構商場 iias 皆配多座寬敞尿布台，全館無階梯推車順行無阻。",
+      "feeding": "直通 iias 豐崎育嬰室備 70°C 給湯器與帶鎖哺乳包廂，餵完奶看樹懶企鵝超療癒。",
+      "washBottom": "出入口多目的廁所與商場育嬰室洗手槽齊備，完美替代下雨天的戶外海景時段。",
+      "backupNear": "同棟 iias 豐崎西松屋／美食區育嬰室",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=DMM+Kariyushi+Aquarium"
+    },
+    "spot-chura-sun-beach": {
+      "tier": "good",
+      "tierLabel": "🟡 沙灘公園無障礙廁所有尿布台・洗洗進 iias 2分",
+      "primarySpot": "海灘公園管理棟無障礙廁所 ／ 步行・車程 2 分鐘「iias 豐崎」",
+      "diaper": "園區公共無障礙廁所配有尿布台，但無獨立冷氣哺乳室與熱水。",
+      "feeding": "哺乳／泡奶請直接移步旁邊 2 分鐘的「iias 沖繩豐崎」或「道之驛豐崎」。",
+      "washBottom": "沙灘旁淋浴水柱多為常溫海水/冷水，給嬰兒洗屁屁請回旁邊 iias 豐崎清潔間。",
+      "backupNear": "正後方過街即達 iias 沖繩豐崎",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Toyosaki+Chura+SUN+Beach"
+    },
+    "spot-gokoku-shrine": {
+      "tier": "nearby",
+      "tierLabel": "🟠 公園綠地無室內設施・建議過橋進小祿 AEON/Ryubo",
+      "primarySpot": "奧武山公園站旁公廁多目的室 ／ 車程 5 分「AEON 那霸 3F」",
+      "diaper": "奧武山公園站周邊公共無障礙廁所設有基礎尿布床，無冷氣授乳個室。",
+      "feeding": "無獨立授乳室與給湯機，建議先於住宿處理完或驅車 5 分鐘至 AEON 那霸 3F。",
+      "washBottom": "公廁僅一般洗手台，緊急請以隨車溫水瓶清潔後轉進 AEON 那霸 3F。",
+      "backupNear": "車程 5 分鐘：AEON 那霸店 3F / Ryubo 百貨 8F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Okinawa+Gokoku+Shrine"
+    },
+    "spot-inaka-soba": {
+      "tier": "nearby",
+      "tierLabel": "🟠 老字號小店無設施・緊鄰「牧志公設市場 2F」",
+      "primarySpot": "步行 2–3 分鐘「第一牧志公設市場 2F 授乳室」",
+      "diaper": "400 日圓傳統市場老店內無廁所／尿布台，請先在隔壁新蓋好的「牧志公設市場 2F」換完尿布再來點餐。",
+      "feeding": "無店內哺乳區；步行 3 分即達「第一牧志市場 2F」或「てんぶす那霸 1F」免費授乳室。",
+      "washBottom": "市場 2F 多目的廁所可做基礎擦洗（建議隨身帶溫水瓶混合清洗）。",
+      "backupNear": "步行 3 分鐘：第一牧志公設市場 2F / てんぶす那霸 1F",
+      "gmapUrl": "https://www.google.com/maps/search/?api=1&query=Makishi+Public+Market+Naha"
+    }
+  }
+};
