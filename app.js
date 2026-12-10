@@ -778,7 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
     weatherLastChecked: '',
     jmaReportTime: '',
     weatherLoading: false,
-    weatherSwapPair: JSON.parse(safeStorageGet('okinawa_weather_swap_pair_v1', 'null') || 'null'),
+    weatherSwapPair: JSON.parse(safeStorageGet('okinawa_weather_swap_pair_v2', 'null') || 'null'),
     openRainBackupDays: {}
   };
 
@@ -1461,7 +1461,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'spot-american-village': '北谷美國村',
       'spot-costco-nanjo': 'COSTCO 好市多',
       'spot-itoman-fish': '糸滿魚市場',
-      'spot-kokusai-dori': '週日國際通',
+      'spot-kokusai-dori': '國際通商店街',
+      'spot-shabu-nakama': '島涮涮鍋 NAKAMA',
       'spot-makishi-market': '第一牧志市場',
       'spot-itoman-gyomin': '糸滿漁民食堂',
       'spot-naminoue-shrine': '波上宮',
@@ -1494,9 +1495,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const shortThemeMap = {
       1: '北谷美國村 × 好市多',
-      2: '魚市場 × 週日國際通',
-      3: '波上宮 × DFS × 瀨長島',
-      4: '敘敘苑 × PARCO 5H',
+      2: 'DFS × MainPlace × 漁民食堂',
+      3: '敘敘苑 × PARCO 5H',
+      4: '魚市場 × NAKAMA × 瀨長島',
       5: '永旺 × 通堂 × 返台'
     };
 
@@ -2544,10 +2545,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const d5 = byDay[5];
 
     let recommendedSwapPair = null;
-    let headline = '✅ 原始行程順序已符合目前日本氣象廳預報分布';
-    let summary = '各天降雨風險均溫和，維持原定 5 天順序即可；若臨時飄雨可隨時展開各日室內雨備。';
-    let crowdVerdict = '假日人潮集中於 Day 1（週六美國村）與 Day 2（週日國際通）；Day 3–5 平日（週一～三）商場與海景景點人潮明顯較少。';
-    let planBNote = '';
+    let headline = '✅ 行程已完成晴雨最佳化（方案 B）：雨天全室內、晴天跑海景與魚市場！';
+    let summary = '日本氣象廳（471000）預報週日 12/13（DFS 等室內）與週一 12/14（PARCO 室內）降雨機率皆為 80%，而週二 12/15 全天 0.0mm 無雨転晴正好安排糸滿魚市場、波上宮、國際通 NAKAMA 13:30 與瀨長島夕陽，無須再對調！';
+    let crowdVerdict = '週日（12/13）避開國道 331 航空祭塞車與國際通封街改逛新都心全室內；週一（12/14）PARCO CITY 平日人最少；週二（12/15）國際通無封街好停車＋魚市場全開，動線與人潮皆為最優解！';
+    let planBNote = '僅需留意 2 個預定提醒：①「敘敘苑 PARCO CITY 店」原 12/15 訂位請確認改為 12/14（週一）11:15；② 12/15（週二）13:30「島しゃぶしゃぶ NAKAMA」（午間 L.O. 14:00），糸滿漁民食堂已留於週日傍晚（避開週二公休）。';
 
     if (d3 && d3.fc && d4 && d4.fc) {
       const r3 = d3.fc.raw.rainSum;
@@ -2555,18 +2556,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const dr4 = d4.fc.daytimeRain;
       const p4 = d4.fc.pop;
       const d2Pop = d2 && d2.fc ? d2.fc.pop : 80;
-      const d2Rain = d2 && d2.fc ? d2.fc.raw.rainSum : 9.1;
+      const d2Rain = d2 && d2.fc ? d2.fc.raw.rainSum : 15.6;
       const d5Rain = d5 && d5.fc ? d5.fc.daytimeRain : 0;
       if ((p3 >= 50 || r3 >= 4) && dr4 <= 0.3 && (p4 <= 35 || (p3 - p4 >= 30))) {
+        recommendedSwapPair = null;
+        headline = `✅ 行程已完全吻合最新日本氣象廳預報（全 5 日信賴度 A）！`;
+        summary = `12/13(週日) 那霸降雨率 ${d2Pop}% (累計 ${d2Rain}mm) 已安排 DFS/MainPlace 全室內，12/14(週一) ${p3}% (${r3}mm) 已安排 PARCO CITY 5H 全室內；12/15(週二) 為乾爽日（${d4.fc.weatherLabel} ${p4}%・日間 ${dr4}mm 完全無雨），完美承接魚市場、波上宮、國際通 NAKAMA 與瀨長島夕陽！`;
+        crowdVerdict = `人潮＆餐廳最佳化：週日新都心室內群避開國道 331 航空祭塞車＋保留週日夜間開門的糸滿漁民食堂（避開週二公休）；週一商場人最少最適合逛 PARCO 5 小時；週二國際通免封街停縣廳前走 1 分鐘即達 13:30 NAKAMA 涮涮鍋！`;
+        planBNote = `若 12/15(週二) 傍晚突然偶遇海邊局部雲雨，可隨時縮短瀨長島並就近進駐 8 分鐘車程外的全室內「DMM 水族館＋iias 豐崎」；12/16(週三) 上午同樣是 ${d5Rain}mm 晴時多雲好天氣（JMA 201 30% A）可供彈性補拍海景。`;
+      } else if ((p4 >= 55 || dr4 >= 2) && d3.fc.daytimeRain <= 0.3 && p3 <= 35) {
         recommendedSwapPair = [3, 4];
-        headline = `🚨 日本氣象廳最新預警（全 5 日信賴度 A）：強烈建議 Day 3 (12/14 週一) ↔ Day 4 (12/15 週二) 對調！`;
-        summary = `日本氣象廳官方（471000）預報 12/14 週一那霸「${d3.fc.weatherLabel}」降雨機率已達 ${p3}%（JMA GSM 估累計 ${r3}mm、午後強風 ${d3.fc.raw.windMax}km/h），極不利波上宮與瀨長島看海；反觀 12/15 週二已降為「${d4.fc.weatherLabel}（降雨率 ${p4}%、日間 ${dr4}mm 完全無雨）」。對調後週一去 PARCO CITY 全室內吹暖氣，週二乾爽看海景夕陽最完美！`;
-        crowdVerdict = `人潮加分考量：12/14(週一) 與 12/15(週二) 同屬平日低人潮時段，把 90% 室內商場移到週一不僅避雨、逛街更悠閒；Day 2 (12/13 週日) 逢「週日限定步行者天國＋航空祭」，日本氣象廳預估降雨率 ${d2Pop}%（信賴度 A、累計 ${d2Rain}mm ＆ 上午強風），建議照舊週日去但改逛全有頂棚的「平和通＋市場本通＋第一牧志公設市場 2F」，吃逛與換尿布全程不濕身！`;
-        planBNote = `若 12/15 週二敘敘苑／PARCO 訂位已鎖定不可改期（方案 B）：12/14 週一下午放棄吹風的瀨長島，改用全室內「DMM Kariyushi 水族館 ＋ iias 沖繩豐崎」或「玉泉洞＋DFS」；把「瀨長島看海看飛機」移到 12/16 週三上午 10:00（JMA 官方 201 陰時多雲晴 30% A・白天 ${d5Rain}mm、距豐崎僅 8 分鐘車程）！`;
-      } else if ((p4 >= 55 || d4.fc.daytimeRain >= 2) && d3.fc.daytimeRain <= 0.3 && p3 <= 35) {
-        recommendedSwapPair = [3, 4];
-        headline = `🔄 日本氣象廳預報反轉：建議把波上宮＋瀨長島改放較晴朗的日期`;
-        summary = `目前 12/14(週一) 白天較乾爽，12/15(週二) 降雨風險升高；優先把戶外海景排在晴天，雨天進室內 PARCO CITY。`;
+        headline = `🚨 日本氣象廳預報反轉：建議將 Day 3 (週一較乾) ↔ Day 4 (週二降雨升高) 對調！`;
+        summary = `最新預報顯示 12/14(週一) 轉乾爽（${p3}%・${d3.fc.daytimeRain}mm），而 12/15(週二) 降雨風險升高（${p4}%・${dr4}mm）；點擊下方按鈕即可預覽將「魚市場＋波上宮＋國際通＋瀨長島」切回週一、「PARCO 5H」放週二。`;
       }
     }
 
@@ -2576,11 +2577,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyWeatherSwapPair(pair) {
     state.weatherSwapPair = Array.isArray(pair) && pair.length === 2 ? pair : null;
     if (state.weatherSwapPair) {
-      safeStorageSet('okinawa_weather_swap_pair_v1', JSON.stringify(state.weatherSwapPair));
+      safeStorageSet('okinawa_weather_swap_pair_v2', JSON.stringify(state.weatherSwapPair));
       showToast(`✅ 已套用晴雨動態對調（Day ${state.weatherSwapPair[0]} ↔ Day ${state.weatherSwapPair[1]}）！時間軸與地圖導航已同步切換`);
     } else {
-      safeStorageRemove('okinawa_weather_swap_pair_v1');
-      showToast('↺ 已還原為原定 Day 1–5 行程順序');
+      safeStorageRemove('okinawa_weather_swap_pair_v2');
+      showToast('↺ 已還原為最新方案 B Day 1–5 行程順序');
     }
     renderWeatherMonitorBoard();
     renderTimeline();
@@ -2797,7 +2798,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isSwapped) {
       swapBtnHtml = `<button type="button" class="btn-weather-swap is-applied" data-action="apply-swap-btn" data-pair="">✅ 已套用晴雨對調預覽（Day ${state.weatherSwapPair[0]} ↔ Day ${state.weatherSwapPair[1]}）· 點此還原原行程</button>`;
     } else if (recPair) {
-      swapBtnHtml = `<button type="button" class="btn-weather-swap" data-action="apply-swap-btn" data-pair="${escapeHtml(JSON.stringify(recPair))}">🔄 套用推薦晴雨對調（Day ${recPair[0]} 週一室內 ↔ Day ${recPair[1]} 週二晴天出海景）</button>`;
+      swapBtnHtml = `<button type="button" class="btn-weather-swap" data-action="apply-swap-btn" data-pair="${escapeHtml(JSON.stringify(recPair))}">🔄 預報反轉緊急調整（Day ${recPair[0]} 週一 ↔ Day ${recPair[1]} 週二對調預覽）</button>`;
     }
 
     const jmaUrl = WEATHER_DYNAMIC_GUIDE.jmaWebUrl || 'https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=471000';
@@ -3029,7 +3030,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bannerContainer.innerHTML = `
           <div>
             <div class="day-header-title">🌟 5天4夜自駕行程 全景縱覽</div>
-            <div class="day-header-tagline">從北谷美國村、南城好市多、週日國際通、波上宮到浦添PARCO CITY，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
+            <div class="day-header-tagline">從北谷美國村、DFS 免稅、PARCO CITY 5H 到週二晴天魚市場＆國際通 NAKAMA 13:30，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
           </div>
           <div class="day-header-actions">
             <div class="day-header-meta">
@@ -3634,6 +3635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'spot-naminoue-shrine': '波上宮',
     'spot-dfs-okinawa': 'Tギャラリア 沖縄 by DFS',
     'spot-kokusai-dori': '国際通り 那覇',
+    'spot-shabu-nakama': '島しゃぶしゃぶ NAKAMA 国際通り',
     'spot-inaka-soba': '田舎 公設市場南店 ソーキそば',
     'spot-eibun-soba': 'OKINAWA SOBA EIBUN',
     'spot-sports-depo': 'スポーツデポ 天久店',
@@ -5469,7 +5471,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h4>💡 實用攻略與注意事項</h4>
         <p>${escapeHtml(item.tips || '自駕導航請優先輸入MapCode，進入停車場請遵從引導。')}</p>
       </div>
-      ${(item.spotId === 'spot-kokusai-dori' || item.spotId === 'spot-makishi-market') ? renderKokusaiParkingHtml(true) : ''}
+      ${(item.spotId === 'spot-kokusai-dori' || item.spotId === 'spot-makishi-market' || item.spotId === 'spot-shabu-nakama') ? renderKokusaiParkingHtml(true) : ''}
 
       <div style="margin-bottom: 1.15rem;">
         <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem;">景點介紹與特色亮點</h4>
@@ -6030,9 +6032,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.shoppingView === 'by-stop') {
       const stopFilters = [
         { key: 'all', label: '✨ 全部站點 (10)' },
-        { key: 'd2', label: 'Day 2 國際通' },
-        { key: 'd3', label: 'Day 3 天久／MaxValu' },
-        { key: 'd4', label: 'Day 4 7-11／PARCO／MainPlace' },
+        { key: 'd2', label: 'Day 2 MainPlace／Depo' },
+        { key: 'd3', label: 'Day 3 7-11／PARCO' },
+        { key: 'd4', label: 'Day 4 國際通／MaxValu' },
         { key: 'd5', label: 'Day 5 豐崎／AEON／機場' },
         { key: 'anytime', label: '沿途全家超商' }
       ];

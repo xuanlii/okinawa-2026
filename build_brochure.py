@@ -1344,28 +1344,37 @@ a {
 .day-stops-7 .stop-tips { font-size: 6.8pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; line-height: 1.25; }
 .day-stops-7 .transit-leg { height: 3.3mm; }
 
-.day-stops-8 .stop-card { padding: 1.65mm 2.35mm; }
-.day-stops-8 .stop-card-thumb-wrap { width: 26mm; height: 17mm; }
-.day-stops-8 .stop-desc { font-size: 7.05pt; line-height: 1.26; margin-bottom: 0.5mm; }
-.day-stops-8 .stop-tips { font-size: 6.7pt; padding: 0.42mm 1.6mm; margin-bottom: 0.5mm; }
-.day-stops-8 .transit-leg { height: 3.1mm; }
+.day-stops-8 .day-banner { padding: 1.9mm 3mm; margin-bottom: 1.4mm; }
+.day-stops-8 .stop-card { padding: 1.3mm 2.15mm; }
+.day-stops-8 .stop-card-thumb-wrap { width: 24mm; height: 15.5mm; }
+.day-stops-8 .stop-desc { font-size: 6.8pt; line-height: 1.22; margin-bottom: 0.4mm; }
+.day-stops-8 .stop-tips { font-size: 6.45pt; padding: 0.32mm 1.45mm; margin-bottom: 0.38mm; line-height: 1.2; }
+.day-stops-8 .transit-leg { height: 2.6mm; }
 
-.day-stops-9 .day-banner { padding: 1.8mm 3mm; margin-bottom: 1.25mm; }
-.day-stops-9 .day-num-val { font-size: 14pt; }
-.day-stops-9 .day-banner-title { font-size: 10pt; }
-.day-stops-9 .stop-anchor-bar { padding: 0.9mm 2mm; }
-.day-stops-9 .stop-anchor-thumb { width: 26px; height: 18px; }
-.day-stops-9 .stop-card { padding: 1.22mm 2.1mm; gap: 2mm; }
-.day-stops-9 .stop-card-thumb-wrap { width: 22.5mm; height: 15.2mm; }
-.day-stops-9 .stop-card-top { margin-bottom: 0.4mm; }
-.day-stops-9 .stop-time { font-size: 7.4pt; padding: 0.5px 5px; }
-.day-stops-9 .stop-titles { margin-bottom: 0.35mm; }
-.day-stops-9 .stop-name-zh { font-size: 8.05pt; }
-.day-stops-9 .stop-name-ja { font-size: 6.4pt; }
-.day-stops-9 .stop-desc { font-size: 6.8pt; line-height: 1.22; margin-bottom: 0.4mm; }
-.day-stops-9 .stop-tips { font-size: 6.5pt; padding: 0.35mm 1.5mm; margin-bottom: 0.42mm; line-height: 1.2; }
-.day-stops-9 .stop-card-foot { padding-top: 0.45mm; }
-.day-stops-9 .transit-leg { height: 2.7mm; }
+.day-stops-9 .day-banner { padding: 1.4mm 2.6mm; margin-bottom: 1mm; }
+.day-stops-9 .day-num-val { font-size: 13pt; }
+.day-stops-9 .day-banner-title { font-size: 9.5pt; }
+.day-stops-9 .day-banner-tagline { font-size: 6.5pt; }
+.day-stops-9 .stop-anchor-bar { padding: 0.65mm 1.8mm; }
+.day-stops-9 .stop-anchor-thumb { width: 24px; height: 16px; }
+.day-stops-9 .stop-card { padding: 0.9mm 1.85mm; gap: 1.8mm; }
+.day-stops-9 .stop-card-thumb-wrap { width: 20mm; height: 13.2mm; }
+.day-stops-9 .stop-card-top { margin-bottom: 0.3mm; }
+.day-stops-9 .stop-time { font-size: 7pt; padding: 0.4px 4.5px; }
+.day-stops-9 .stop-titles { margin-bottom: 0.25mm; }
+.day-stops-9 .stop-name-zh { font-size: 7.75pt; }
+.day-stops-9 .stop-name-ja { font-size: 6.1pt; }
+.day-stops-9 .stop-desc { font-size: 6.4pt; line-height: 1.17; margin-bottom: 0.3mm; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.day-stops-9 .stop-tips { font-size: 6.1pt; padding: 0.22mm 1.3mm; margin-bottom: 0.3mm; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.day-stops-9 .stop-card-foot { padding-top: 0.3mm; font-size: 6pt; }
+.day-stops-9 .transit-leg { height: 2.15mm; }
+.day-stops-9 .day2-parking-box { margin-top: 1mm; padding: 1.1mm 1.8mm; }
+.day-stops-9 .day2-parking-head { margin-bottom: 0.8mm; }
+.day-stops-9 .day2-event-route-strip { padding: 0.85mm 1.6mm; margin-bottom: 0.9mm; font-size: 5.85pt; line-height: 1.22; }
+.day-stops-9 .day2-park-card { padding: 1mm 1.4mm; gap: 0.3mm; }
+.day-stops-9 .day2-park-name { font-size: 6.7pt; }
+.day-stops-9 .day2-park-stats { font-size: 5.75pt; }
+.day-stops-9 .day2-park-why { font-size: 5.65pt; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .ab-choice-box {
   border: 1.2px dashed var(--persimmon);
@@ -2376,7 +2385,7 @@ def build_cover_page(data):
       <span class="cover-eyebrow">跨世代自駕慢活手冊 · 去趣最新路線同步</span>
     </div>
     <h1 class="cover-title">2026/12 沖繩 <span class="accent-word">冬日自駕行程手冊</span></h1>
-    <p class="cover-subtitle">北谷美國村 × 糸滿魚市場 × 週日國際通與牧志市場 × 波上宮 × 瀨長島夕陽 × PARCO CITY</p>
+    <p class="cover-subtitle">北谷美國村 × 新都心 DFS 與漁民食堂 × PARCO CITY 5H × 週二晴天魚市場・國際通 NAKAMA・瀨長島</p>
   </div>
 
   <div class="cover-collage">
@@ -2774,7 +2783,23 @@ def build_day_page(data, day_summary, page_num):
         """
 
     extra_day2 = ""
-    if day_num == 2 and data.get("KOKUSAI_PARKING_GUIDE"):
+    if day_num == 2:
+        extra_day2 = """
+        <div class="day-event-callout">
+          <strong>12/13（週日）方案 B 全室內避雨＆避塞路線：</strong>JMA 預報週日降雨 80%（15.6mm）＋同日「那霸基地航空祭」（國道 331 易大塞）＋「國際通 12–18 時封街」。已全面切換至新都心全室內（DFS 2F 帶鎖育嬰室 → Main Place かつ乃屋＆Cosme Kitchen → Sports Depo）；去回程皆走內陸<strong>「縣道 7 號 → 國道 329／330 號」</strong>避開 331，晚上照常吃<strong>週二公休的糸滿漁民食堂</strong>！
+        </div>
+        """
+
+    extra_day3 = ""
+    if day_num == 3:
+        extra_day3 = """
+        <div class="day-event-callout">
+          <strong>12/14（週一）雨天低人潮商場＆訂位提醒：</strong>今日同樣降雨 80%，已安排「敘敘苑＋PARCO CITY 5 小時全室內」（週一商場人最少）！<strong>注意：原 12/15 敘敘苑訂位請確認改為 12/14（一）11:15</strong>；若上午首里下雨或「令和首里城正殿」新開幕車潮塞車，可略過達磨寺直往 7-11 與 PARCO。17:30–19:00 避開國道 58 號左側「公車專用道」（罰 ¥6,000），豚かつ小やじ平日 L.O. 19:00。
+        </div>
+        """
+
+    extra_day4 = ""
+    if day_num == 4 and data.get("KOKUSAI_PARKING_GUIDE"):
         pkg = data["KOKUSAI_PARKING_GUIDE"]
         p_cards = []
         for opt in pkg.get("options", [])[:3]:
@@ -2791,33 +2816,17 @@ def build_day_page(data, day_summary, page_num):
                 </div>
                 """
             )
-        extra_day2 = f"""
+        extra_day4 = f"""
         <div class="day2-parking-box">
           <div class="day2-parking-head">
-            <span class="day2-parking-title">{svg_icon('car', 9)} {h(pkg.get('title', 'Day 2 週日國際通停車 TOP 3'))}</span>
-            <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}（kokoni-okinawa.com/parking）</span>
+            <span class="day2-parking-title">{svg_icon('car', 9)} {h(pkg.get('title', 'Day 4 週二國際通 ＆ NAKAMA 停車 TOP 3'))}</span>
+            <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}</span>
           </div>
           <div class="day2-event-route-strip">
-            <div><strong>活動與封路預警：</strong>12/13 無馬拉松（前週 12/6），但逢「國際通 12–18 時步行者天國封街」＋同日「那霸基地航空祭」（臨停美麗 SUN 海灘，西岸國道 331 易大塞）＋「東口蔡溫廣場百攤跳蚤市場」（#46 易滿，改推西／南側 #01 縣民廣場 200 格地下場）。</div>
-            <div><strong>必提早＆避塞路線：建議 10:50–11:00 提早 15 分離魚市場</strong>，去回程皆避開西岸國道 331 號！改走內陸「縣道 7 號 → 豐見城／真玉橋 → 國道 329／330 號（古波藏・壺川）→ 泉崎／松尾南側」進出，15:40 原線南返最順暢。</div>
+            <div><strong>0.0mm 晴朗週二無封街：</strong>今天沒有步行者天國封街與航空祭！停 #01 縣民廣場或 #06 縣廳前，<strong>步行 1–3 分鐘即達 13:30 預約「島しゃぶしゃぶ NAKAMA（L.O. 14:00）」</strong>＆對面 Ryubo 百貨 7F/8F 完整育嬰室。</div>
+            <div><strong>避尖峰順行去瀨長島：</strong>建議 16:10 結束牧志市場散步出發，16:15 走「那霸海空隧道」南下瀨長島（趕在 17:30 市區公車專用道管制前出城），16:35 剛好迎接無雲夕陽與 MaxValu 採買！</div>
           </div>
           <div class="day2-parking-grid">{''.join(p_cards)}</div>
-        </div>
-        """
-
-    extra_day3 = ""
-    if day_num == 3:
-        extra_day3 = """
-        <div class="day-event-callout">
-          <strong>12/14（週一）活動與公車專用道預警：</strong>全日無大型封路活動；請特別留意平日 <strong>07:30–09:00 ＆ 17:30–19:00 那霸國道 58 號「公車專用道」管制</strong>（一般租車誤入最左側罰 ¥6,000），早晨赴波上宮走「那霸海空隧道」最快！晚間推薦開車 5 分鐘至美々ビーチ看平日人少清幽的糸滿和平燈節。
-        </div>
-        """
-
-    extra_day4 = ""
-    if day_num == 4:
-        extra_day4 = """
-        <div class="day-event-callout">
-          <strong>12/15（週二）首里城重開熱潮・強烈建議提早出門：</strong>「令和首里城正殿」2026/11/23 剛復元開幕，平日 09:30–11:30 修學旅行與參拜車流易回堵（入正殿須先至 Webket 預約 30 分時段 ¥1,000）。建議 <strong>08:45–08:50 提早出發、10:50 前離首里</strong>赴 PARCO 敘敘苑！17:39 往 Main Place 正值下班尖峰請留 15 分緩衝。
         </div>
         """
 
@@ -2912,14 +2921,14 @@ def render_shop_card_pdf(item, dense=False):
 def build_shopping_guide_page_1(data):
     items = data.get("SHOPPING_WISHLIST_DATA", [])[:10]
     matrix_rows_left = [
-        ("D2 11:30", "那霸國際通", "塩屋雪鹽、邊銀辣椒油、南風堂蝦餅、札幌藥妝 8VC／Nature Conc 足跟滾珠／津村藥湯"),
-        ("D3 15:03", "Sports Depo 天久店", "露營區找「堀西白松露金瓶／沖繩香檬版」；同商場天久樂市有 UNIQLO"),
-        ("D3 17:37", "MaxValu 豐見城店", "24H 超市掃 6 款神級調味料、AGF 抹茶、明治濃抹茶、Ginbis 雙重巧克力蘆筍餅"),
-        ("D4 10:36", "7-11 首里城下町店", "買鮮奶茶＋掃貨 7-11 限定「砂糖樹夾心餅乾・楓糖布蕾（3入）」"),
+        ("D2 12:05", "那霸 Main Place", "1F 有全沖繩唯一 Cosme Kitchen（提前逛 SNIDEL）、超市與藥妝補齊"),
+        ("D2 14:05", "Sports Depo 天久店", "露營區找「堀西白松露金瓶／沖繩香檬版」；同商場天久樂市有 UNIQLO"),
+        ("D3 10:30", "7-11 首里城下町店", "買鮮奶茶＋掃貨 7-11 限定「砂糖樹夾心餅乾・楓糖布蕾（3入）」"),
+        ("D3 12:20", "PARCO CITY (5小時)", "2F Fruit GATHERING 買 SNIDEL；Loft/藥妝買 Biodance、CEZANNE/CANMAKE；UNIQLO"),
     ]
     matrix_rows_right = [
-        ("D4 12:21", "PARCO CITY (5小時)", "2F Fruit GATHERING 買 SNIDEL；Loft/藥妝買 Biodance、CEZANNE/CANMAKE；UNIQLO"),
-        ("D4 18:52", "那霸 Main Place", "1F 有全沖繩唯一 Cosme Kitchen（SNIDEL 備援）、超市與藥妝可補齊"),
+        ("D4 11:35", "那霸國際通＆牧志", "塩屋雪鹽、邊銀辣椒油、南風堂蝦餅、札幌藥妝 8VC／Nature Conc 足跟滾珠／津村藥湯"),
+        ("D4 18:05", "MaxValu 豐見城店", "24H 超市掃 6 款神級調味料、AGF 抹茶、明治濃抹茶、Ginbis 雙重巧克力蘆筍餅"),
         ("D5 10–11", "道之驛豐崎 / AEON", "豐崎補香檬鹽／辣油（旁 3 分鐘 iias 有札幌藥妝）；AEON B1 補貨湊免稅"),
         ("沿途 / D5", "全家超商 / 那霸機場", "沿途全家買 Famimaru 7種海鮮仙貝；機場入關前補禮盒，液體記得託運"),
     ]
@@ -3013,15 +3022,18 @@ def build_gourmet_and_harmony_page(data):
     rules = data["CROSS_GEN_GUIDELINES"]["rules"]
 
     food_map = {
-        "沖繩麵 EIBUN": ("spot-eibun-soba", "Day 3 · 12:50"),
-        "現剖生魚片與焗烤龍蝦": ("spot-itoman-fish", "Day 2 · 09:06"),
-        "敘敘苑海景午間燒肉": ("spot-jojoen", "Day 4 · 11:17"),
-        "奶油香煎時令鮮魚": ("spot-itoman-gyomin", "Day 2 · 17:12"),
+        "島しゃぶしゃぶ NAKAMA 阿古豬涮涮鍋": ("spot-shabu-nakama", "Day 4 · 13:30 預約"),
+        "現剖生魚片與焗烤龍蝦": ("spot-itoman-fish", "Day 4 · 09:06"),
+        "敘敘苑海景午間燒肉": ("spot-jojoen", "Day 3 · 11:15 (改週一)"),
+        "奶油香煎時令鮮魚": ("spot-itoman-gyomin", "Day 2 · 17:15"),
+        "沖繩阿古豬炸豬排雙吃": ("spot-tonkatsu-koyaji", "Day 2 午 / Day 3 晚"),
         "琉球新麵 通堂": ("spot-tondo-ramen", "Day 5 · 14:23"),
-        "沖繩阿古豬炸豬排": ("spot-tonkatsu-koyaji", "Day 4 · 晚餐 A/B"),
         "南城好市多限定熟食": ("spot-costco-nanjo", "Day 1 · 17:19"),
+        "沖繩麵 EIBUN（自由替換選單）": ("spot-eibun-soba", "景點庫備選 · 至20:00"),
     }
-    spot_by_id = {it["spotId"]: it for it in items}
+    spot_by_id = {it["id"]: it for it in data.get("SPOTS_CATALOG", [])}
+    for it in items:
+        spot_by_id[it["spotId"]] = it
 
     food_cards_html = []
     for idx, food in enumerate(foods):
@@ -3090,7 +3102,7 @@ def build_gourmet_and_harmony_page(data):
 
   <div class="sheet-body">
     <div class="sec-title-row">
-      <h2 class="sec-title">老饕必吃 7 大美食圖鑑</h2>
+      <h2 class="sec-title">老饕必吃 8 大美食圖鑑</h2>
       <span class="sec-title-sub">兼顧長輩清甜鮮湯與年輕人炙燒厚切的人氣名店清單</span>
     </div>
 
