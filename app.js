@@ -2546,9 +2546,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let recommendedSwapPair = null;
     let headline = '✅ 行程已完成晴雨最佳化（方案 B）：雨天全室內、晴天跑海景與魚市場！';
-    let summary = '日本氣象廳（471000）預報週日 12/13（DFS 等室內）與週一 12/14（PARCO 室內）降雨機率皆為 80%，而週二 12/15 全天 0.0mm 無雨転晴正好安排糸滿魚市場、波上宮、國際通 NAKAMA 13:30 與瀨長島夕陽，無須再對調！';
+    let summary = '日本氣象廳（471000）預報週日 12/13（DFS 等室內）與週一 12/14（PARCO 室內）降雨機率皆為 80%，而週二 12/15 全天 0.0mm 無雨転晴正好安排糸滿魚市場、波上宮、國際通 NAKAMA 13:00 與瀨長島夕陽，無須再對調！';
     let crowdVerdict = '週日（12/13）避開國道 331 航空祭塞車與國際通封街改逛新都心全室內；週一（12/14）PARCO CITY 平日人最少；週二（12/15）國際通無封街好停車＋魚市場全開，動線與人潮皆為最優解！';
-    let planBNote = '僅需留意 2 個預定提醒：①「敘敘苑 PARCO CITY 店」原 12/15 訂位請確認改為 12/14（週一）11:15；② 12/15（週二）13:30「島しゃぶしゃぶ NAKAMA」（午間 L.O. 14:00），糸滿漁民食堂已留於週日傍晚（避開週二公休）。';
+    let planBNote = '預定狀態提醒：①「敘敘苑 PARCO CITY 店」原 12/15 訂位請確認改為 12/14（週一）11:15；② 12/15（週二）13:00「島しゃぶしゃぶ NAKAMA」已確定預約（8位：大人7、小孩1・已備註寶寶座敷席 · 午間 L.O. 14:00），糸滿漁民食堂留於週日傍晚避開週二公休。';
 
     if (d3 && d3.fc && d4 && d4.fc) {
       const r3 = d3.fc.raw.rainSum;
@@ -2562,7 +2562,7 @@ document.addEventListener('DOMContentLoaded', () => {
         recommendedSwapPair = null;
         headline = `✅ 行程已完全吻合最新日本氣象廳預報（全 5 日信賴度 A）！`;
         summary = `12/13(週日) 那霸降雨率 ${d2Pop}% (累計 ${d2Rain}mm) 已安排 DFS/MainPlace 全室內，12/14(週一) ${p3}% (${r3}mm) 已安排 PARCO CITY 5H 全室內；12/15(週二) 為乾爽日（${d4.fc.weatherLabel} ${p4}%・日間 ${dr4}mm 完全無雨），完美承接魚市場、波上宮、國際通 NAKAMA 與瀨長島夕陽！`;
-        crowdVerdict = `人潮＆餐廳最佳化：週日新都心室內群避開國道 331 航空祭塞車＋保留週日夜間開門的糸滿漁民食堂（避開週二公休）；週一商場人最少最適合逛 PARCO 5 小時；週二國際通免封街停縣廳前走 1 分鐘即達 13:30 NAKAMA 涮涮鍋！`;
+        crowdVerdict = `人潮＆餐廳最佳化：週日新都心室內群避開國道 331 航空祭塞車＋保留週日夜間開門的糸滿漁民食堂（避開週二公休）；週一商場人最少最適合逛 PARCO 5 小時；週二國際通免封街停縣廳前走 1 分鐘即達已預約 13:00 NAKAMA（8位：大人7、小孩1）！`;
         planBNote = `若 12/15(週二) 傍晚突然偶遇海邊局部雲雨，可隨時縮短瀨長島並就近進駐 8 分鐘車程外的全室內「DMM 水族館＋iias 豐崎」；12/16(週三) 上午同樣是 ${d5Rain}mm 晴時多雲好天氣（JMA 201 30% A）可供彈性補拍海景。`;
       } else if ((p4 >= 55 || dr4 >= 2) && d3.fc.daytimeRain <= 0.3 && p3 <= 35) {
         recommendedSwapPair = [3, 4];
@@ -3030,7 +3030,7 @@ document.addEventListener('DOMContentLoaded', () => {
         bannerContainer.innerHTML = `
           <div>
             <div class="day-header-title">🌟 5天4夜自駕行程 全景縱覽</div>
-            <div class="day-header-tagline">從北谷美國村、DFS 免稅、PARCO CITY 5H 到週二晴天魚市場＆國際通 NAKAMA 13:30，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
+            <div class="day-header-tagline">從北谷美國村、DFS 免稅、PARCO CITY 5H 到週二晴天魚市場＆國際通 NAKAMA 13:00，${SCHEDULE_ITEMS.length} 個精彩停留時刻！</div>
           </div>
           <div class="day-header-actions">
             <div class="day-header-meta">

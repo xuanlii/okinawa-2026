@@ -2823,7 +2823,7 @@ def build_day_page(data, day_summary, page_num):
             <span class="day2-parking-source">參考：{h(pkg.get('sourceName', 'kokoni-okinawa.com/parking'))}</span>
           </div>
           <div class="day2-event-route-strip">
-            <div><strong>0.0mm 晴朗週二無封街：</strong>今天沒有步行者天國封街與航空祭！停 #01 縣民廣場或 #06 縣廳前，<strong>步行 1–3 分鐘即達 13:30 預約「島しゃぶしゃぶ NAKAMA（L.O. 14:00）」</strong>＆對面 Ryubo 百貨 7F/8F 完整育嬰室。</div>
+            <div><strong>0.0mm 晴朗週二無封街：</strong>今天沒有步行者天國封街與航空祭！停 #01 縣民廣場或 #06 縣廳前，<strong>步行 1–3 分鐘即達已預約 13:00「島しゃぶしゃぶ NAKAMA」（8位：大人7、小孩1 · L.O. 14:00）</strong>＆對面 Ryubo 百貨 7F/8F 完整育嬰室。</div>
             <div><strong>避尖峰順行去瀨長島：</strong>建議 16:10 結束牧志市場散步出發，16:15 走「那霸海空隧道」南下瀨長島（趕在 17:30 市區公車專用道管制前出城），16:35 剛好迎接無雲夕陽與 MaxValu 採買！</div>
           </div>
           <div class="day2-parking-grid">{''.join(p_cards)}</div>
@@ -3022,7 +3022,7 @@ def build_gourmet_and_harmony_page(data):
     rules = data["CROSS_GEN_GUIDELINES"]["rules"]
 
     food_map = {
-        "島しゃぶしゃぶ NAKAMA 阿古豬涮涮鍋": ("spot-shabu-nakama", "Day 4 · 13:30 預約"),
+        "島しゃぶしゃぶ NAKAMA 阿古豬涮涮鍋": ("spot-shabu-nakama", "Day 4 · 13:00 已預約 (8位)"),
         "現剖生魚片與焗烤龍蝦": ("spot-itoman-fish", "Day 4 · 09:06"),
         "敘敘苑海景午間燒肉": ("spot-jojoen", "Day 3 · 11:15 (改週一)"),
         "奶油香煎時令鮮魚": ("spot-itoman-gyomin", "Day 2 · 17:15"),
