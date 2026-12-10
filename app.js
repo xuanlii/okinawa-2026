@@ -2554,13 +2554,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const p3 = d3.fc.pop;
       const dr4 = d4.fc.daytimeRain;
       const p4 = d4.fc.pop;
-      if ((p3 >= 45 || r3 >= 4) && dr4 <= 0.3 && p4 <= 25) {
+      const d2Pop = d2 && d2.fc ? d2.fc.pop : 80;
+      const d2Rain = d2 && d2.fc ? d2.fc.raw.rainSum : 9.1;
+      const d5Rain = d5 && d5.fc ? d5.fc.daytimeRain : 0;
+      if ((p3 >= 50 || r3 >= 4) && dr4 <= 0.3 && (p4 <= 35 || (p3 - p4 >= 30))) {
         recommendedSwapPair = [3, 4];
-        headline = `🚨 日本氣象廳預警：強烈建議將 Day 3 (12/14 週一) 與 Day 4 (12/15 週二) 對調！`;
-        summary = `日本氣象廳官方（471000）預報 12/14 週一那霸為「${d3.fc.weatherLabel}」，降雨機率 ${p3}%（JMA GSM 估計累計 ${r3}mm、陣風高達 ${d3.fc.raw.windMax}km/h），去波上宮與瀨長島吹海風看夕陽容易淋雨又起風；反觀 JMA GSM 顯示 12/15 週二白天 09:00–18:00 降水量 0.0mm 完全放晴！對調後週一進 PARCO CITY 吹暖氣逛街、週二大晴天出海景夕陽最完美！`;
-        crowdVerdict = '人潮加分考量：12/14(週一) 與 12/15(週二) 同屬平日低人潮時段，把 90% 室內商場移到週一避雨同時逛街更悠閒；Day 2 (12/13 週日) 逢「週日限定步行者天國＋基地航空祭」，日本氣象廳亦估計當日明顯降雨（50%／累計 25–33mm），建議照舊週日去但全線改逛「平和通＋市場本通＋第一牧志公設市場」有頂棚拱廊，吃逛完全不淋雨！';
-        planBNote = `若 12/15 週二敘敘苑／PARCO 訂位已鎖定不可改期（方案 B）：12/14 週一下午放棄吹風的瀨長島，改用全室內「DMM Kariyushi 水族館 ＋ iias 沖繩豐崎」或「玉泉洞＋DFS」；把「瀨長島晴空看飛機」移到 12/16 週三上午 10:00（JMA GSM 白天 ${d5 && d5.fc ? d5.fc.daytimeRain : 0}mm 放晴、距豐崎僅 8 分鐘車程）！`;
-      } else if ((p4 >= 55 || d4.fc.daytimeRain >= 2) && d3.fc.daytimeRain <= 0.3 && p3 <= 25) {
+        headline = `🚨 日本氣象廳最新預警（全 5 日信賴度 A）：強烈建議 Day 3 (12/14 週一) ↔ Day 4 (12/15 週二) 對調！`;
+        summary = `日本氣象廳官方（471000）預報 12/14 週一那霸「${d3.fc.weatherLabel}」降雨機率已達 ${p3}%（JMA GSM 估累計 ${r3}mm、午後強風 ${d3.fc.raw.windMax}km/h），極不利波上宮與瀨長島看海；反觀 12/15 週二已降為「${d4.fc.weatherLabel}（降雨率 ${p4}%、日間 ${dr4}mm 完全無雨）」。對調後週一去 PARCO CITY 全室內吹暖氣，週二乾爽看海景夕陽最完美！`;
+        crowdVerdict = `人潮加分考量：12/14(週一) 與 12/15(週二) 同屬平日低人潮時段，把 90% 室內商場移到週一不僅避雨、逛街更悠閒；Day 2 (12/13 週日) 逢「週日限定步行者天國＋航空祭」，日本氣象廳預估降雨率 ${d2Pop}%（信賴度 A、累計 ${d2Rain}mm ＆ 上午強風），建議照舊週日去但改逛全有頂棚的「平和通＋市場本通＋第一牧志公設市場 2F」，吃逛與換尿布全程不濕身！`;
+        planBNote = `若 12/15 週二敘敘苑／PARCO 訂位已鎖定不可改期（方案 B）：12/14 週一下午放棄吹風的瀨長島，改用全室內「DMM Kariyushi 水族館 ＋ iias 沖繩豐崎」或「玉泉洞＋DFS」；把「瀨長島看海看飛機」移到 12/16 週三上午 10:00（JMA 官方 201 陰時多雲晴 30% A・白天 ${d5Rain}mm、距豐崎僅 8 分鐘車程）！`;
+      } else if ((p4 >= 55 || d4.fc.daytimeRain >= 2) && d3.fc.daytimeRain <= 0.3 && p3 <= 35) {
         recommendedSwapPair = [3, 4];
         headline = `🔄 日本氣象廳預報反轉：建議把波上宮＋瀨長島改放較晴朗的日期`;
         summary = `目前 12/14(週一) 白天較乾爽，12/15(週二) 降雨風險升高；優先把戶外海景排在晴天，雨天進室內 PARCO CITY。`;
